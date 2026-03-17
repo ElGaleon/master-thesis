@@ -17,9 +17,6 @@ La generazione dei carichi di lavoro (fino a $N$ risorse simultanee) è stata de
             start-time: "${CURRENT_TIME}"
 \end{lstlisting}
 \vspace{0.25cm}
-\begin{comment}
-I campi \verb|batch| e \verb|seq| verranno poi utilizzati per raccogliere e aggregare le metriche ai fini di test.
-\end{comment}
 Per garantire un confronto prestazionale oggettivo e quantitativo, il codice sorgente di entrambe le soluzioni è stato strumentato attraverso l'inserimento di marcatori temporali (\textit{timestamp}) strategici, collocati nei punti critici del ciclo di vita dell'evento, dalla sua creazione fino al completamento dell'elaborazione.
 I marker acquisiti durante l'esecuzione sono descritti nella Tabella \ref{tab:timestamp-definition}.
 
@@ -35,8 +32,6 @@ I marker acquisiti durante l'esecuzione sono descritti nella Tabella \ref{tab:ti
     \hline
     tsReconciliationStart & Istante di inizio esecuzione della logica (Handler) \\
     \hline
-    % tsResourceFound & Istante in cui la risorsa Custom è stata recuperata \\
-    % \hline
     tsReconciliationEnd & Istante in cui l'esecuzione del codice termina \\
     \hline                                        
     \end{tabular}
@@ -74,16 +69,8 @@ A partire dai valori grezzi registrati, sono state derivate matematicamente le m
     appInitLatencyMs & tsReconciliationStart - tsProcessStart & Tempo di inizializzazione applicativa (overhead) & ms \\
     \hline
     queueLatencyMs & tsReconciliationStart - tsResourceCreation & Latenza totale percepita prima dell'esecuzione & ms \\
-    % \hline
-    % resourceFoundLatencyUs & tsResourceFound - tsReconciliationStart & Durata recupero risorsa (Cache/API) & microsecondi \\
-    % \hline
-    % LogPrintLatencyUs & tsReconciliationEnd - tsResourceFound & Durata operazione di logging & microsecondi \\
     \hline
     executionLatency$\mu$s & tsReconciliationEnd - tsReconciliationStart & Durata totale esecuzione funzione (business logic) & $\mu$s \\
-    %\hline
-    % batchDuration & tsReconciliationEnd - tsResourceCreation & Durata totale test & s \\
-    %\hline
-   %throughputRps & $\frac{count}{batchDuration}$ & Numero di risorse gestite al secondo & s \\
     \hline
     \end{tabular}
     \caption{Tabella delle metriche di latenza.}

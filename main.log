@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  16 MAR 2026 18:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  17 MAR 2026 18:08
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -912,12 +912,12 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count505
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count506
-) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.statistics.code.tex)
+) (./style/style.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.statistics.code.tex)
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'italian'.
- (./main.aux (./frontespizio.aux))
+ (./main.aux (./src/frontespizio.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
@@ -991,9 +991,9 @@ Package pgfplots Warning: running in backwards compatibility mode (unsuitable ti
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-\openout2 = `frontespizio.aux'.
+\openout2 = `src/frontespizio.aux'.
 
-(./frontespizio.tex
+(./src/frontespizio.tex
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <17.28> on input line 8.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -1006,7 +1006,7 @@ File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 [1
 
 
-{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (./abstract.tex)
+{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (./src/chapters/abstract.tex)
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
@@ -1413,7 +1413,7 @@ Package pdftex.def Info: Immagini/knative-flow-diagram.png  used on input line 8
 <Immagini/kubebuilder-sequence-diagram.png, id=1378, 1003.75pt x 1115.16624pt>
 File: Immagini/kubebuilder-sequence-diagram.png Graphic file (type png)
 <use Immagini/kubebuilder-sequence-diagram.png>
-Package pdftex.def Info: Immagini/kubebuilder-sequence-diagram.png  used on input line 52.
+Package pdftex.def Info: Immagini/kubebuilder-sequence-diagram.png  used on input line 47.
 (pdftex.def)             Requested size: 426.59576pt x 473.94789pt.
 
 
@@ -1421,22 +1421,22 @@ Package pdftex.def Info: Immagini/kubebuilder-sequence-diagram.png  used on inpu
 <Immagini/knative-sequence-diagram.png, id=1383, 1486.55376pt x 1393.205pt>
 File: Immagini/knative-sequence-diagram.png Graphic file (type png)
 <use Immagini/knative-sequence-diagram.png>
-Package pdftex.def Info: Immagini/knative-sequence-diagram.png  used on input line 59.
+Package pdftex.def Info: Immagini/knative-sequence-diagram.png  used on input line 54.
 (pdftex.def)             Requested size: 445.96957pt x 417.96472pt.
 
 
 [92 <./Immagini/kubebuilder-sequence-diagram.png>]
-Overfull \hbox (1.26627pt too wide) in paragraph at lines 72--72
+Overfull \hbox (1.26627pt too wide) in paragraph at lines 67--67
 []|\T1/cmr/m/n/12 infrastructuralLatencyMs|  
  []
 
 
-Overfull \hbox (2.18408pt too wide) in paragraph at lines 74--74
+Overfull \hbox (2.18408pt too wide) in paragraph at lines 69--69
 []|\T1/cmr/m/n/12 tsReconciliationStart 
  []
 
 
-Overfull \hbox (2.18408pt too wide) in paragraph at lines 76--76
+Overfull \hbox (2.18408pt too wide) in paragraph at lines 71--71
 []|\T1/cmr/m/n/12 tsReconciliationStart 
  []
 
@@ -1807,7 +1807,7 @@ Overfull \hbox (6.7206pt too wide) in paragraph at lines 428--428
 
 [146]
 
-[147])) (./sviluppi_futuri.tex
+[147])) (./src/chapters/conclusioni.tex
 
 [148]
 Capitolo 7.
@@ -1857,12 +1857,12 @@ Overfull \hbox (43.5285pt too wide) in paragraph at lines 8--8
 
 
 [158]
-Overfull \hbox (6.63873pt too wide) in paragraph at lines 265--265
+Overfull \hbox (6.63873pt too wide) in paragraph at lines 61--61
 []\T1/cmr/m/n/12 Lumír Ba-lhar. \T1/cmr/m/it/12 Build Smal-ler Con-tai-ner Ima-ges using s2i\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / developers .
  []
 
 
-Overfull \hbox (23.30576pt too wide) in paragraph at lines 265--265
+Overfull \hbox (23.30576pt too wide) in paragraph at lines 61--61
 []\T1/cmr/m/it/12 Configuring en-v-te-st for in-te-gra-tion tests\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / book -[] v2 . book . kubebuilder .
  []
 
@@ -1871,47 +1871,47 @@ Overfull \hbox (23.30576pt too wide) in paragraph at lines 265--265
 [159
 
 ]
-Overfull \hbox (30.2723pt too wide) in paragraph at lines 265--265
+Overfull \hbox (30.2723pt too wide) in paragraph at lines 61--61
 []\T1/cmr/m/it/12 Cos'è BaaS? []$\T1/pcr/m/n/12 https : / / www . cloudflare . com / it -[] it / learning / serverless /
  []
 
 
-Overfull \hbox (17.78606pt too wide) in paragraph at lines 265--265
+Overfull \hbox (17.78606pt too wide) in paragraph at lines 61--61
 \T1/pcr/m/n/12 resources / cloud -[] computing -[] dictionary / what -[] is -[] cloud -[] computing$[]\T1/cmr/m/n/12 . 
  []
 
 
 
 [160]
-Overfull \hbox (23.1124pt too wide) in paragraph at lines 265--265
+Overfull \hbox (23.1124pt too wide) in paragraph at lines 61--61
 []\T1/cmr/m/n/12 knative.dev. \T1/cmr/m/it/12 Kna-ti-ve Con-tai-ner-Sour-ce\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / knative . dev / docs / eventing /
  []
 
 
-Overfull \hbox (1.77649pt too wide) in paragraph at lines 265--265
+Overfull \hbox (1.77649pt too wide) in paragraph at lines 61--61
 []\T1/cmr/m/it/12 NATS Con-su-mers\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / docs . nats . io / nats -[] concepts / jetstream /
  []
 
 
 
 [161]
-Overfull \hbox (5.32298pt too wide) in paragraph at lines 265--265
+Overfull \hbox (5.32298pt too wide) in paragraph at lines 61--61
 \T1/pcr/m/n/12 openshift _ container _ platform / 3 . 11 / html / using _ images / source -[]
  []
 
 
 
 [162]
-Overfull \hbox (17.28606pt too wide) in paragraph at lines 265--265
+Overfull \hbox (17.28606pt too wide) in paragraph at lines 61--61
 \T1/pcr/m/n/12 com / blog / learning -[] center / kubernetes -[] controllers -[] vs -[] operators$[]\T1/cmr/m/n/12 .
  []
 
 
 
 [163]
-runsystem(latexminted cleantemp  --timestamp 20260316183144 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20260317180825 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
 
- (./main.aux (./frontespizio.aux))
+ (./main.aux (./src/frontespizio.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1923,10 +1923,10 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 53890 strings out of 473190
- 1266424 string characters out of 5715801
- 2183495 words of memory out of 5000000
- 75388 multiletter control sequences out of 15000+600000
+ 53894 strings out of 473190
+ 1266647 string characters out of 5715801
+ 2184989 words of memory out of 5000000
+ 75387 multiletter control sequences out of 15000+600000
  582891 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  95i,19n,101p,1892b,2848s stack positions out of 10000i,1000n,20000p,200000b,200000s
