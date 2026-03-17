@@ -1,0 +1,41 @@
+\section{Kubebuilder Operator}
+Lo sviluppo dell'Operator è stato condotto utilizzando \textbf{Kubebuilder}, un framework ufficiale basato sulla libreria \textit{controller-runtime} \cite{what-is-a-controller}. La scelta di questo strumento ha garantito la standardizzazione del codice e la rigorosa aderenza alle \textit{best practice} di sviluppo cloud-native.
+
+Grazie ai suoi avanzati meccanismi di \textit{scaffolding}, Kubebuilder ha permesso di abbattere notevolmente i tempi della fase di implementazione iniziale. Il framework ha automatizzato la generazione della struttura di base del progetto in linguaggio Go e ha prodotto automaticamente i manifest necessari al deployment. Nello specifico, lo strumento si è fatto carico di generare le \textbf{Custom Resource Definition (CRD)}, le regole \textbf{RBAC} (Role-Based Access Control) per garantire i corretti permessi di esecuzione al controller, e tutto il codice \textit{boilerplate} necessario per l'interazione sicura con il Kubernetes API Server.
+
+Il nucleo architetturale dell'Operator così generato è rappresentato dal \textbf{ciclo di riconciliazione} (\textit{reconciliation loop}). Questo pattern asincrono monitora costantemente gli eventi all'interno del cluster, reagendo alle variazioni (creazione, aggiornamento, cancellazione) subite dalle risorse personalizzate. Nel contesto di questo lavoro, la logica di riconciliazione standard è stata estesa per intercettare i cambiamenti di stato delle CRD e innescare la conseguente logica di business, fungendo da ponte attivo tra le dinamiche interne di Kubernetes e il sistema di messaggistica esterno.
+
+La Figura \ref{fig:kubebuilder-flow-diagram} illustra nel dettaglio il flusso logico del controller implementato, evidenziando i passaggi che vanno dall'intercettazione dell'evento di mutazione fino all'esecuzione della routine di riconciliazione customizzata.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.275]{Immagini/kubebuilder-flow-diagram.png}
+\caption{Kubebuilder - Diagramma di flusso. Il ciclo mostra il comportamento monolitico del sistema durante la ricezione e l'elaborazione degli eventi realizzato da Kubebuilder.}
+\label{fig:kubebuilder-flow-diagram}
+\end{figure}
+
+\subsubsection{Codice}
+Per completezza viene riportato il codice dell'Operator di Kubebuilder, che verrà utilizzato in un secondo momento per la comparazione con Knative.
+
+\begin{lstlisting} [style=gostyle, caption={Reconciliation Loop in Kubebuilder}]
+	func (r *TestReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+		tsReconciliationStart := time.Now()
+	
+		var test benchmarkv1.Test
+		if err := r.Get(ctx, req.NamespacedName, &test); err != nil {
+			return ctrl.Result{}, client.IgnoreNotFound(err)
+		}
+	
+		tsResourceCreation := test.GetCreationTimestamp().Time
+		fmt.Printf("Hello World\n")
+	
+		// Calcolo timestamp e latenze
+		tsReconciliationEnd := time.Now()
+	
+		infrastructuralLatencyMs, appInitLatencyMs, queueLatencyMs, reconciliationDuration, totalDuration := calculateLatencies(tsResourceCreation, tsProcessStart, tsReconciliationStart, tsReconciliationEnd)
+	
+		printMetrics(test.Name, tsResourceCreation, tsProcessStart, tsReconciliationStart, tsReconciliationEnd, infrastructuralLatencyMs, appInitLatencyMs, queueLatencyMs, reconciliationDuration, totalDuration)
+	
+		return ctrl.Result{}, nil
+	}
+\end{lstlisting}

@@ -1,0 +1,178 @@
+\section{Knative}
+In linea con gli obiettivi di ricerca, l'analisi prestazionale si concentra sul confronto architetturale e operativo tra il framework Kubebuilder e l'ecosistema serverless Knative. Nello specifico, si intende replicare la logica di riconciliazione tipica di un Operator Kubernetes sfruttando i paradigmi \textit{event-driven} offerti da Knative, al fine di valutare i trade-off prestazionali, l'efficienza nell'utilizzo delle risorse e la scalabilità della soluzione.
+
+Di seguito viene mostrato il diagramma di flusso realizzato, che illustra l'integrazione tra i moduli \textit{Knative Eventing} e \textit{Knative Serving} per la gestione del ciclo di vita degli eventi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{Immagini/knative-flow-diagram.png}
+    \caption{Diagramma di Flusso della soluzione Knative. La soluzione si compone di due componenti che eseguono un compito specifico (separazione delle responsabilità).}
+    \label{fig:knative-flow-diagram}
+\end{figure}
+
+Per garantire la validità metodologica del confronto, l'architettura della soluzione basata su Knative è stata progettata per risultare il più possibile \textbf{speculare} a quella monolitica generata da Kubebuilder. Tuttavia, sono state introdotte le inevitabili variazioni architetturali dettate dalle specifiche implementative e dalle primitive offerte dalla piattaforma serverless. Queste ultime, infatti, impongono un netto disaccoppiamento tra la fase di intercettazione degli eventi e la loro effettiva elaborazione.
+
+Per l'implementazione sono stati impiegati i componenti nativi offerti dall'ecosistema Knative:
+\begin{itemize}
+    \item \textbf{ContainerSource}: componente di Knative Eventing che permette di creare una sorgente di eventi personalizzata a partire da una immagine container fornita dall'utente. Nel contesto di questo lavoro, tale componente incapsula la logica di \textit{watching} delle API di Kubernetes: intercetta le mutazioni applicate alle Custom Resource (CRD), le pacchettizza nel formato standard CloudEvents e le inoltra verso un \textit{sink} di destinazione (come un canale di messaggistica) \cite{knative-containersource};
+    \item \textbf{Functions}: un modello di programmazione e deployment semplificato che astrae le complessità di Knative Serving. Consente di implementare la logica di business (l'equivalente del \textit{reconciliation loop} dell'Operator) sotto forma di funzione serverless agnostica. Questa funzione viene istanziata all'arrivo dell'evento, beneficiando di funzionalità avanzate come lo \textit{scale-to-zero} quando il sistema è inattivo, ottimizzando così il consumo di risorse.
+\end{itemize}
+
+\subsection{CRD Watcher}
+Il componente \textit{CRD Watcher} ha lo scopo di ricreare e ottimizzare il comportamento di un tipico Operator generato tramite Kubebuilder. Nel contesto di questa architettura \textit{event-driven}, il servizio funge da ponte tra le dinamiche interne del cluster Kubernetes e il sistema di messaggistica esterno.
+
+L'architettura logica del servizio trova un riscontro diretto nell'implementazione reale del codice sorgente. La struttura dati principale in linguaggio Go (Listato \ref{lst:controller-struct}) definisce il nucleo del \textit{Controller}, incapsulando i tre componenti fondamentali necessari per la gestione sicura ed efficiente del ciclo di vita degli eventi.
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle, caption={Struttura dati del Controller in linguaggio Go}, label=lst:controller-struct]
+type Controller struct {
+    informer   cache.SharedIndexInformer
+    workqueue  workqueue.TypedRateLimitingInterface[WorkItem]
+    dispatcher *dispatcher.Client
+}
+\end{lstlisting}
+\vspace{0.25cm}
+Di seguito vengono analizzati nel dettaglio i ruoli dei tre componenti che costituiscono il servizio.
+
+\paragraph{Informer}
+Componente \textit{client-side} che raccoglie i dati dall'API di Kubernetes e trasmette in streaming gli aggiornamenti di una particolare risorsa del cluster. Agisce come una cache locale e come un notificatore di modifiche, mantenendo sempre una copia delle risorse più rilevanti e informando l'applicazione quando qualcosa sotto il cofano cambia. Invece di controllare continuamente l'API Server (\textit{polling}), l'applicazione riceve gli aggiornamenti tramite l'informer. In questo modo gli Informers semplificano la gestione degli eventi astraendo la complessità dell'API di Kubernetes, permettendo agli sviluppatori di concentrarsi sulla logica applicativa. \cite{kubernetes-informers}
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={Creazione dell'event handler e passaggio alla workqueue}]
+_, err := informer.AddEventHandler(cache.ResourceEventHandlerFuncs{
+	AddFunc: func(obj interface{}) {
+		c.enqueue(obj, "created")
+	},
+	UpdateFunc: func(old, new interface{}) {
+		oldObj := old.(*v1.PartialObjectMetadata)
+		newObj := new.(*v1.PartialObjectMetadata)
+		if oldObj.GetResourceVersion() == newObj.GetResourceVersion() || oldObj.GetGeneration() == newObj.GetGeneration() {
+			return
+		}
+		c.enqueue(newObj, "modified")
+	},
+	DeleteFunc: func(obj interface{}) {
+		c.enqueue(obj, "deleted")
+	},
+})
+\end{lstlisting}
+\vspace{0.25cm}
+\paragraph{Workqueue}
+La coda di lavoro (\textit{workqueue}) agisce da cuscinetto (\textit{buffer}) di disaccoppiamento tra l'informer e la successiva logica di spedizione. Nel pattern architetturale standard di Kubernetes, quando l'informer rileva un cambiamento di stato tramite le funzioni di callback (\textit{add}, \textit{update}, \textit{delete}), non innesca direttamente l'elaborazione dell'intero oggetto. Al contrario, si limita a inserire un riferimento ad esso (tipicamente la chiave univoca formata da \textit{namespace/name}) all'interno della coda. L'impiego di una coda tipizzata e con funzionalità di \textit{rate-limiting} rappresenta una \textit{best practice} fondamentale: assorbe eventuali picchi di traffico dall'API Server, implementa meccanismi di \textit{retry} sicuri (es. backoff esponenziale in caso di errori) e garantisce la deduplicazione degli eventi, assicurando che il sistema processi sempre lo stato più recente della risorsa.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={Estrazione della chiave univoca e inserimento nella workqueue}]
+func (c *Controller) enqueue(object interface{}, eventType string) {
+	// Questo metodo prende l'intero object ed estrae solo la chiave (riferimento name/namespace)
+	key, err := cache.DeletionHandlingMetaNamespaceKeyFunc(object)
+	if err != nil {
+		utilruntime.HandleError(err)
+		return
+	}
+	c.workqueue.Add(WorkItem{Key: key, EventType: eventType})
+}
+\end{lstlisting}
+\vspace{0.2cm}
+
+\paragraph{Dispatcher}
+Il eispatcher (o \textit{event publisher}) è il modulo di frontiera responsabile dell'integrazione con l'infrastruttura di messaggistica asincrona. Riceve le strutture dati normalizzate dal controller e ha il compito critico di trasformarle in eventi standardizzati prima della trasmissione. Nel contesto di questo progetto, il dispatcher converte l'evento nel formato standardizzato \textbf{CloudEvents}, serializzando il carico utile (\textit{payload}) e iniettando i metadati obbligatori per il corretto instradamento (come \textit{id}, \textit{type}, \textit{source} e \textit{specversion}). Questa separazione delle responsabilità garantisce che il formato del messaggio in uscita sia rigorosamente validato, evitando errori di interpretazione da parte dei consumatori a valle.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={Dispatcher - creazione CloudEvents e invio}]
+func (c *Client) Send(ctx context.Context, eventType string, obj *v1.PartialObjectMetadata, name, namespace string, gvk schema.GroupVersionKind) error {
+	event := cloudevents.NewEvent()
+
+	event.SetSpecVersion(cloudevents.VersionV1)
+	event.SetID(uuid.NewString())
+	event.SetSource(fmt.Sprintf("/apis/%s/%s/namespaces/%s/%s/%s", gvk.Group, gvk.Version, namespace, gvk.Kind, name))
+	event.SetType("dev.knative.k8s.event." + eventType)
+	event.SetSubject(name)
+	event.SetExtension("namespace", namespace)
+	event.SetExtension("gvk_Kind", gvk.Kind)
+
+	ctx = cloudevents.ContextWithTarget(ctx, c.sinkURL)
+	result := c.ceClient.Send(ctx, event)
+	if cloudevents.IsUndelivered(result) {
+		return fmt.Errorf("failed to deliver event: %s", result)
+	}
+	return nil
+}
+\end{lstlisting}
+\vspace{0.25cm}
+
+\subsubsection{La logica di riconciliazione (Sync Handler)}
+Il \textit{sync handler} rappresenta il nucleo esecutivo del controller, ovvero la funzione responsabile dell'elaborazione effettiva degli elementi estratti dalla \texttt{workqueue}. Analizzando il codice implementato, il ciclo di vita di questa funzione si articola in passaggi rigorosi e fortemente orientati all'ottimizzazione:
+\begin{enumerate}
+    \item \textbf{Estrazione della chiave}: Il processo inizia decodificando la chiave dell'evento estratto dalla coda per isolare il \textit{namespace} e il \textit{nome} della risorsa.
+    \item \textbf{Interrogazione della cache locale}: Il controller recupera lo stato più aggiornato dell'oggetto interrogando direttamente l'Informer (\texttt{GetIndexer}), evitando così chiamate di rete costose e sincrone verso l'API Server.
+    \item \textbf{Gestione delle cancellazioni}: Se l'oggetto non è più presente nella cache (poiché eliminato nel frattempo), il gestore verifica se l'evento originale era di tipo \textit{delete}. In tal caso, inoltra tempestivamente una notifica ai sistemi a valle tramite il dispatcher allegando un \textit{payload} nullo, segnalando l'avvenuta rimozione senza trasferire dati in eccesso.
+    \item \textbf{Ottimizzazione del payload}: Se l'oggetto esiste, viene effettuato un \textit{cast} a \texttt{v1.PartialObjectMetadata}. Per minimizzare il peso del messaggio in uscita, l'applicazione genera una copia profonda (\textit{deep copy}) dell'oggetto e rimuove i campi pesanti e operativamente irrilevanti. Nello specifico, vengono rimossi i \texttt{ManagedFields} e l'annotazione \texttt{last-applied-configuration}.
+    \item \textbf{Pubblicazione dell'evento}: Infine, l'oggetto ottimizzato viene passato al dispatcher, che si occuperà di incapsularlo nel formato standard e instradarlo verso il broker di destinazione.
+\end{enumerate}
+Questo approccio non solo garantisce un'elaborazione idempotente, ma riduce drasticamente l'occupazione di banda e i tempi di serializzazione, confermando l'efficienza architetturale del componente rispetto a soluzioni non ottimizzate. Nel Listato \ref{lst:serverless-reconciliation} si mostra la logica applicata in Go.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={Logica riconciliazione del Watcher. Per rendere più efficiente il recupero della risorsa, si interroga prima la cache.}, label={lst:serverless-reconciliation}]
+func (c *Controller) syncHandler(item WorkItem) error {
+	// 1. Estrazione della chiave
+	namespace, name, err := cache.SplitMetaNamespaceKey(item.Key)
+	targetGVK := schema.GroupVersionKind{Group: "benchmark.test.benchmark", Version: "v1", Kind: "Test"}
+
+	// 2. Interrogazione della cache locale
+	obj, exists, err := c.informer.GetIndexer().GetByKey(item.Key)
+
+	// 3. Gestione delle cancellazioni
+	if !exists {
+		if item.EventType == "deleted" {
+			return c.dispatcher.Send(context.Background(), item.EventType, nil, name, namespace, targetGVK)
+		}
+		return nil
+	}
+	metadataObj, ok := obj.(*v1.PartialObjectMetadata)
+	if !ok {
+		return fmt.Errorf("object stored in cache is not of type *unstructured.Unstructured")
+	}
+
+	// 4. Ottimizzazione del payload
+	optimizedObj := metadataObj.DeepCopy()
+	optimizedObj.ManagedFields = nil
+	if optimizedObj.Annotations != nil {
+		delete(optimizedObj.Annotations, "kubectl.kubernetes.io/last-applied-configuration")
+	}
+
+	// 5. Pubblicazione dell'evento
+	return c.dispatcher.Send(context.Background(), item.EventType, optimizedObj, name, namespace, targetGVK)
+}
+\end{lstlisting}
+\vspace{0.25cm}
+
+\subsection{Funzione Serverless}
+La \textit{serverless function} rappresenta il terminale esecutivo dell'architettura proposta e sostituisce integralmente il tradizionale ciclo di riconciliazione di un Kubebuilder Operator. Pur mantenendo intatta la logica di business finale, questo componente introduce una radicale variazione nel paradigma di interazione con il cluster.
+
+Nella sua implementazione classica, un controller Kubernetes opera secondo un modello di esecuzione attiva in cui la funzione di riconciliazione riceve in ingresso unicamente la chiave (\textit{namespace/name}) della risorsa mutata. Per poter operare, il controller deve attivamente richiedere (\textit{pull}) lo stato aggiornato, interrogando la cache locale o direttamente l'API Server. 
+
+L'architettura proposta, al contrario, ribalta questa dinamica adottando un paradigma puramente reattivo e basato su eventi (\textit{push}). Sfruttando l'azione del \textit{CRD Watcher}, la funzione serverless viene invocata esclusivamente quando si verifica un'effettiva mutazione. Inoltre, l'evento recapitato alla funzione (formattato secondo lo standard CloudEvents) contiene già nel proprio \textit{payload} i metadati ottimizzati della risorsa. 
+
+Questa scelta progettuale elimina del tutto la necessità di effettuare chiamate di rete a ritroso verso l'API di Kubernetes per recuperare lo stato dell'oggetto, riducendo le latenze di elaborazione e il carico sul \textit{control plane} del cluster.
+
+Infine, il disaccoppiamento totale tra la fase di rilevamento (delegata al Watcher) e quella di esecuzione porta con sé un vantaggio operativo fondamentale: la funzione serverless non richiede di essere costantemente in esecuzione. Sfruttando le primitive di Knative Serving, il servizio scala dinamicamente in base al volume degli eventi in ingresso e, soprattutto, azzera le proprie istanze (\textit{scale-to-zero}) nei periodi di inattività, abbattendo drasticamente il consumo complessivo di CPU e memoria.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={Codice della funzione serverless scritta in Knative. La variabile \texttt{tsProcessStart} viene assegnata nella funzione di \texttt{init} per calcolare le tempistiche di inizializzazione.}]
+	var tsProcessStart time.Time
+	func init() {
+		tsProcessStart = time.Now()
+	}
+	
+	func Handle(e event.Event) {
+		tsReconciliationStart := time.Now()
+		fmt.Println("Benchmark Test")
+		
+		tsReconciliationEnd := time.Now()
+		tsResourceCreation := e.Time()
+	
+		infrastructuralLatencyMs, appInitLatencyMs, queueLatencyMs, reconciliationDuration, totalDuration := calculateLatencies(tsResourceCreation, tsProcessStart, tsReconciliationStart, tsReconciliationEnd)
+	
+		printMetrics(e.Subject(), tsResourceCreation, tsProcessStart, tsReconciliationStart, tsReconciliationEnd, infrastructuralLatencyMs, appInitLatencyMs, queueLatencyMs, reconciliationDuration, totalDuration)
+	
+		return
+	}
+\end{lstlisting}

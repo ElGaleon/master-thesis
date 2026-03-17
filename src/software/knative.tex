@@ -1,0 +1,159 @@
+\section{Knative}
+
+Knative è una piattaforma basata su Kubernetes che fornisce un set completo di componenti middleware per la creazione, l'implementazione e la gestione di moderni carichi di lavoro serverless. Knative estende Kubernetes per fornire astrazioni di livello superiore che semplificano lo sviluppo e il funzionamento delle applicazioni cloud native. \cite{knative}
+
+Knative affronta diverse sfide fondamentali nello sviluppo e nella distribuzione delle applicazioni moderne:
+
+\paragraph{Application Deployment Complexity} Il Kubernetes tradizionale richiede una conoscenza approfondita di pod, servizi, distribuzioni e risorse di ingresso. Questi costrutti offrono una grande flessibilità e complessità che la maggior parte delle applicazioni non necessita. Knative fornisce astrazioni più semplici che gestiscono automaticamente questi dettagli.
+
+\paragraph{Operazioni serverless} il ridimensionamento manuale, gli avvii a freddo e l'instradamento del traffico sono complessi da implementare. Knative offre il ridimensionamento automatico da zero a migliaia di istanze, l'instradamento intelligente del traffico e un utilizzo efficiente delle risorse.
+
+\paragraph{Architettura basata sugli eventi} la creazione di sistemi affidabili basati sugli eventi richiede un'infrastruttura complessa per l'acquisizione, l'instradamento e la consegna degli eventi. L'integrazione dell'instradamento e della consegna degli eventi nella vostra applicazione limita la scelta della consegna degli eventi e dell'architettura; Knative fornisce funzionalità di elaborazione degli eventi standardizzate su più implementazioni di eventi utilizzando CloudEvents per la consegna e Kubernetes per la configurazione.
+
+\paragraph{Esperienza degli sviluppatori} Knative Functions offre un'esperienza di sviluppo semplificata e standardizzata per la creazione e la distribuzione di funzioni stateless come container standard: è possibile creare e testare localmente senza Kubernetes ed evitare di gestire dettagli di creazione come Dockerfile e risorse Kubernetes fino a quando non sono necessari.
+
+\paragraph{Vendor lock-in} le soluzioni serverless specifiche per il cloud creano un lock-in del fornitore. Knative funziona su qualsiasi cluster Kubernetes, offrendo portabilità tra fornitori di cloud e ambienti on-premise.
+
+\subsection{Architettura}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-architecture.png}
+    \caption{Architettura di Knative}
+    \label{Knative Architecture}
+\end{figure}
+
+\paragraph{Knative Serving} un runtime container con autoscaling attivato da HTTP che gestisce l'intero ciclo di vita dei servizi HTTP stateless, inclusi deployment, routing e scaling automatico.
+
+\paragraph{Knative Eventing} un livello di routing asincrono CloudEvents-over-HTTP che fornisce l'infrastruttura per il consumo e la produzione di eventi, consentendo un accoppiamento libero tra produttori e consumatori di eventi.
+
+\paragraph{Knative Functions} un framework di funzioni incentrato sugli sviluppatori che sfrutta i componenti Serving ed Eventing per fornire un'esperienza semplificata per la creazione e la distribuzione di funzioni stateless.
+
+Questi componenti possono essere utilizzati indipendentemente o insieme, consentendo di adottare Knative in modo incrementale in base alle proprie esigenze.
+
+\subsubsection{Interoperabilità di sistema}
+Sebbene ogni componente Knative possa essere utilizzato in modo indipendente, essi sono progettati per funzionare perfettamente insieme:
+
+\begin{itemize}
+    \item \textbf{Functions + Serving}: le funzioni vengono distribuite come servizi Knative, ereditando tutte le funzionalità di Serving come il ridimensionamento automatico e la gestione del traffico.
+    \item \textbf{Functions + Eventing}: le funzioni possono essere attivate da CloudEvents, consentendo l'esecuzione di funzioni basate sugli eventi e l'orchestrazione dei microservizi.
+    \item \textbf{Serving + Eventing}: i servizi possono fungere da sorgenti o sink di eventi, partecipando a flussi di lavoro complessi basati sugli eventi.
+\end{itemize}
+\subsection{Knative Serving}
+
+Knative Serving definisce un insieme di oggetti come definizioni di risorse personalizzate (CRD) di Kubernetes. Queste risorse vengono utilizzate per definire e controllare il comportamento del carico di lavoro serverless sul cluster.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-serving.png}
+    \caption{Knative Serving}
+    \label{Knative Serving}
+\end{figure}
+
+
+Le risorse principali di Knative Serving sono \verb|Services|, \verb|Configurations|,
+
+\verb|Routes|, e \verb|Revisions|.
+
+\begin{itemize}
+    \item \textbf{Services}: gestisce automaticamente l'intero ciclo di vita del carico di lavoro. Controlla la creazione di altri oggetti per garantire che l'app disponga di un percorso, una configurazione e una nuova revisione per ogni aggiornamento del servizio. Il servizio può essere definito in modo da indirizzare sempre il traffico alla revisione più recente o a una revisione fissata.
+    \item \textbf{Configurations}: mantiene lo stato desiderato per la distribuzione. Fornisce una netta separazione tra codice e configurazione e la sua modifica crea una nuova revisione.
+    \item \textbf{Routes}: mappa un endpoint di rete a una o più revisioni. È possibile gestire il traffico in diversi modi, tra cui il traffico frazionato e i percorsi denominati.
+    \item \textbf{Revisions}: è un'istantanea puntuale del codice e della configurazione per ogni modifica apportata al carico di lavoro. Le revisioni sono oggetti immutabili e possono essere conservate per tutto il tempo necessario. Le revisioni di Knative Serving possono essere scalate automaticamente in base al traffico in entrata.
+\end{itemize}
+
+\subsubsection{Architettura}
+Per comprendere al meglio come funziona un Knative Service, bisogna conoscere la sua architettura e i suoi componenti principali.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-serving-architecture.png}
+    \caption{Architettura Knative Serving}
+    \label{fig:knative-serving-architecture}
+\end{figure}
+
+\paragraph{Activator} Parte del data-plane. È il responsabile di accodare le richieste in ingresso (se il servizio è \textit{scale-to-zero}). Comunica con l'autoscaler per ripristinare i servizi ridotti a zero e inoltrare le richieste in coda. L'attivatore può anche fungere da buffer di richieste per gestire i picchi di traffico.
+\paragraph{Autoscaler} Responsabile per scalare i Knative Service in base alla configurazione, alle metriche e alle richieste in ingresso.
+\paragraph{Controller} Gestisce lo stato delle risorse Knative nel cluster. Controlla gli oggetti, ne gestisce il ciclio di vita delle risorse, e aggiorna lo stato della risorsa.
+\paragraph{Queue-Proxy} È il container sidecar del pod del Knative Service. Ha il compito di raccogliere le metriche e garantire la concorrenza desiderata durante l'inoltro delle richieste al contenitore dell'utente. Se necessario, può anche fungere da coda, in modo simile all'Activator.
+\paragraph{Webhooks} Knative Serving dispone di diversi webhook responsabili della convalida e della modifica delle risorse Knative.
+
+
+
+\subsubsection{Caratteristiche di Knative Serving}
+\begin{itemize}
+    \item \textbf{Scaling automatico}: i servizi vengono automaticamente scalati da zero per gestire il traffico in entrata e ridimensionati quando sono inattivi, ottimizzando l'utilizzo delle risorse e i costi.
+    \item \textbf{Gestione del traffico}: supporto integrato per distribuzioni blue-green, rilasci canary e suddivisione del traffico tra diverse revisioni dell'applicazione.
+    \item \textbf{Rete}: configurazione automatica dell'ingress con supporto per domini personalizzati, terminazione TLS e integrazione con tecnologie service mesh.
+    \item \textbf{Kubernetes Native}: Knative si basa sull'astrazione Kubernetes Pod, facilitando l'accesso a funzionalità quali account di servizio, accesso all'acceleratore e sandboxing dei container.
+\end{itemize}
+
+\subsection{Knative Eventing}
+Knative Eventing è un insieme di API che consentono di utilizzare un'architettura basata sugli eventi con le applicazioni. È possibile utilizzare queste API per creare componenti che instradano gli eventi dai produttori di eventi (noti come \verb|sources|) ai consumatori di eventi (noti come \verb|sink|) che ricevono gli eventi. I sink possono anche essere configurati per rispondere alle richieste HTTP inviando un evento di risposta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-eventing.png}
+    \caption{Knative Eventing}
+    \label{Knative Eventing}
+\end{figure}
+
+Knative Eventing è una piattaforma autonoma che fornisce supporto per vari tipi di carichi di lavoro, inclusi i servizi Kubernetes standard e i servizi Knative Serving.
+
+Knative Eventing utilizza richieste HTTP POST standard per inviare e ricevere eventi tra produttori e destinatari di eventi. Questi eventi sono conformi alle specifiche CloudEvents, che consentono di creare, analizzare, inviare e ricevere eventi in qualsiasi linguaggio di programmazione.
+
+I componenti di Knative Eventing sono debolmente accoppiati e possono essere sviluppati e distribuiti indipendentemente l'uno dall'altro (\textbf{comunicazione asincrona}): qualsiasi produttore può generare eventi prima che ci siano consumatori di eventi attivi che ascoltano tali eventi. Qualsiasi consumatore di eventi può esprimere interesse per una classe di eventi prima che ci siano produttori che creano tali eventi.
+
+\subsubsection{Concetti chiave Eventing}
+\paragraph{Event sources} componenti che generano eventi da sistemi esterni (\textit{database}, \textit{code di messaggi}, \textit{servizi cloud}, \textit{ecc}.) e li inviano alla rete di eventi Knative.
+
+\paragraph{Broker} router di eventi che ricevono eventi dalle origini e li inoltrano ai consumatori interessati in base agli attributi CloudEvents.
+
+\paragraph{Triggers} oggetti di configurazione che definiscono quali eventi devono essere consegnati a quali consumatori, utilizzando un filtro basato sui metadati degli eventi.
+
+\paragraph{Sink} consumatori di eventi che ricevono ed elaborano gli eventi. Questi possono essere servizi Knative, servizi Kubernetes o endpoint esterni.
+
+\paragraph{Channels} primitive di livello inferiore per la consegna di eventi punto a punto tra produttori e consumatori.
+
+Questi componenti possono essere utilizzati indipendentemente o insieme, consentendo di adottare Knative in modo incrementale in base alle proprie esigenze.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-eventing-flow.png}
+    \caption{Knative Eventing - Flusso di eventi}
+    \label{Knative Eventing Flow}
+\end{figure}
+
+\subsection{Knative Functions}
+Knative Functions fornisce un modello di programmazione semplice per l'utilizzo delle funzioni su Knative, senza richiedere una conoscenza approfondita di Knative, Kubernetes, container o dockerfile.
+
+Knative Functions consente di creare, compilare e distribuire facilmente funzioni \textit{stateless} ed \textit{event-driven} come Knative Services utilizzando la CLI func. Quando si crea o si esegue una funzione, viene generata automaticamente un'immagine container in formato Open Container Initiative (OCI), che viene memorizzata in un registro container. Ogni volta che si aggiorna il codice e poi lo si esegue o lo si distribuisce, anche l'immagine container viene aggiornata.
+È possibile creare funzioni e gestire i flussi di lavoro delle funzioni utilizzando la CLI func o il plugin kn func per la CLI Knative.
+
+\subsubsection{Linguaggi supportati e Runtime}
+Le funzioni supportano più linguaggi di programmazione tramite pacchetti linguistici:
+\begin{itemize}
+    \item \textbf{Node.js}: utilizzando framework popolari come Express;
+    \item \textbf{Python}: con supporto Flask e FastAPI;
+    \item \textbf{Go}: gestori HTTP Go nativi;
+    \item \textbf{Java}: utilizzando Spring Boot e Quarkus;
+    \item \textbf{TypeScript}: supporto completo TypeScript con Node.js.
+\end{itemize}
+
+È anche possibile creare pacchetti linguistici personalizzati per adattare il contenitore di output alle proprie specifiche.
+
+\subsubsection{Modello di sviluppo delle funzioni}
+Knative Functions fornisce un modello di programmazione semplificato che astrae le problematiche relative all'infrastruttura:
+\begin{itemize}
+    \item \textbf{Firma della funzione}: le funzioni seguono un semplice modello di firma che sfrutta librerie standard (come HTTP e CloudEvents) per evitare il lock-in.
+    \item \textbf{Modelli integrati}: i modelli specifici per linguaggio forniscono punti di partenza per modelli di funzioni comuni e si integrano con i framework più diffusi.
+    \item \textbf{Sviluppo locale}: le funzioni possono essere create, eseguite e testate localmente prima della distribuzione su Kubernetes
+    \item \textbf{Containerizzazione automatica}: la CLI \verb|func| crea automaticamente immagini container dal codice della funzione senza richiedere competenze specifiche su Dockerfile.
+    \item \textbf{Facile distribuzione}: i container delle funzioni possono essere eseguiti ovunque sia possibile eseguire un'applicazione HTTP. \verb|func| può anche distribuire il container su Knative Serving, dove è possibile gestirlo con la CLI \verb|kn| o lo standard Kubernetes YAML.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-function.png}
+    \caption{Knative Functions - Ciclo di vita}
+    \label{Knative Functions}
+\end{figure}

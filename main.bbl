@@ -1,0 +1,862 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nty/global//global/global/global}
+  \entry{serverless-minimizing-cold-start}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=A}{%
+         family={AnishmMore},
+         familyi={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {GitHub}%
+    }
+    \strng{namehash}{A1}
+    \strng{fullhash}{A1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+  \field{howpublished}{\url{https://github.com/AnishmMore/Cloud-serverless-Fast-Start-Minimizing-Cold-Start-Time}}
+    \field{title}{Cloud-serverless-Fast-Start-Minimizing-Cold-Start-Time
+  repository}
+  \endentry
+
+  \entry{docker-architecture}{misc}{}{}
+    \list{publisher}{1}{%
+      {Geek4Geek}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+  \field{howpublished}{\url{https://www.geeksforgeeks.org/devops/architecture-of-docker/}}
+    \field{title}{Architecture of Docker}
+    \field{year}{2026}
+  \endentry
+
+  \entry{s2i-builder}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=BL}{%
+         family={Balhar},
+         familyi={B\bibinitperiod},
+         given={Lumír},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BL1}
+    \strng{fullhash}{BL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+  \field{howpublished}{\url{https://developers.redhat.com/articles/2023/02/15/build-smaller-container-images-using-s2i\#2_ways_to_use_the_minimal_image}}
+    \field{title}{Build Smaller Container Images using s2i}
+    \field{year}{2025}
+  \endentry
+
+  \entry{cloud-native-buildpacks}{misc}{}{}
+    \list{publisher}{1}{%
+      {Buildpacks.io}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{howpublished}{\url{https://buildpacks.io/docs/}}
+    \field{title}{Buildpacks docs}
+  \endentry
+
+  \entry{kubernetes}{misc}{}{}
+    \list{publisher}{1}{%
+      {Kubernetes}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://kubernetes.io/it/docs/concepts/overview/what-is-kubernetes/}}
+    \field{title}{Che cos'è Kubernetes?}
+    \field{day}{13}
+    \field{month}{06}
+    \field{year}{2020}
+  \endentry
+
+  \entry{ibm-containerization}{misc}{}{}
+    \list{publisher}{1}{%
+      {IBM}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/containerization}}
+    \field{title}{Che cos'è la containerizzazione?}
+    \field{year}{2024}
+  \endentry
+
+  \entry{prometheus}{misc}{}{}
+    \list{publisher}{1}{%
+      {Google}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://cloud.google.com/discover/what-is-prometheus?hl=it}}
+    \field{title}{Che cos'è Prometheus}
+  \endentry
+
+  \entry{cloudevents}{misc}{}{}
+    \list{publisher}{1}{%
+      {Cloud Native Computing Foundation}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{howpublished}{\url{https://cloudevents.io}}
+    \field{title}{CloudEvents Homepage}
+    \field{year}{2024}
+  \endentry
+
+  \entry{what-is-orchestration}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/automation/what-is-orchestration}}
+    \field{title}{Come funziona l'orchestrazione?}
+    \field{year}{2024}
+  \endentry
+
+  \entry{kubernetes-communication}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://kubernetes.io/it/docs/concepts/architecture/control-plane-node-communication/}}
+    \field{title}{Comunicazione Control Plane - Nodo}
+    \field{year}{2020}
+  \endentry
+
+  \entry{kubebuilder-test}{misc}{}{}
+    \list{publisher}{1}{%
+      {Kubebuilder}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://book-v2.book.kubebuilder.io/reference/envtest}}
+    \field{title}{Configuring envtest for integration tests}
+  \endentry
+
+  \entry{iaas-vs-paas-vs-saas}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/cloud-computing/iaas-vs-paas-vs-saas}}
+    \field{title}{Confronto tra IaaS, PaaS e SaaS}
+    \field{year}{2025}
+  \endentry
+
+  \entry{kubernetes-controller}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://kubernetes.io/docs/concepts/architecture/controller/}}
+    \field{title}{Controllers}
+    \field{year}{2025}
+  \endentry
+
+  \entry{baas}{misc}{}{}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.cloudflare.com/it-it/learning/serverless/glossary/backend-as-a-service-baas/}}
+    \field{title}{Cos'è BaaS?}
+  \endentry
+
+  \entry{faas}{misc}{}{}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/faas}}
+    \field{title}{Cos'è FaaS?}
+  \endentry
+
+  \entry{azure-cloud-computing}{misc}{}{}
+    \list{publisher}{1}{%
+      {Microsoft Azure}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://azure.microsoft.com/it-it/resources/cloud-computing-dictionary/what-is-cloud-computing}}
+    \field{title}{Cos'è il cloud computing?}
+  \endentry
+
+  \entry{what-is-pub-sub}{misc}{}{}
+    \list{publisher}{1}{%
+      {AWS}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://aws.amazon.com/it/what-is/pub-sub-messaging/}}
+    \field{title}{Cos'è la messaggistica Pub/Sub?}
+  \endentry
+
+  \entry{container-linux}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/containers/whats-a-linux-container}}
+    \field{title}{Cos'è un container Linux?}
+    \field{day}{05}
+    \field{month}{10}
+    \field{year}{2023}
+  \endentry
+
+  \entry{iaas}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/cloud-computing/what-is-iaas}}
+    \field{title}{Cos'è un servizio IaaS?}
+    \field{year}{2026}
+  \endentry
+
+  \entry{paas}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/cloud-computing/what-is-paas}}
+    \field{title}{Cos'è un servizio PaaS?}
+    \field{year}{2023}
+  \endentry
+
+  \entry{saas}{misc}{}{}
+    \list{publisher}{1}{%
+      {RedHat}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://www.redhat.com/it/topics/cloud-computing/what-is-saas}}
+    \field{title}{Cos'è un servizio SaaS?}
+    \field{year}{2025}
+  \endentry
+
+  \entry{custom-resources}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+  \field{howpublished}{\url{https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/}}
+    \field{title}{Custom Resources}
+    \field{year}{2025}
+  \endentry
+
+  \entry{daemon-set}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+  \field{howpublished}{\url{https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/}}
+    \field{title}{DaemonSet}
+    \field{year}{2025}
+  \endentry
+
+  \entry{spin-serverless}{misc}{}{}
+    \list{publisher}{1}{%
+      {Fermyon}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{howpublished}{\url{https://www.fermyon.com/spin}}
+    \field{title}{Develop serverless WebAssembly apps with Spin}
+  \endentry
+
+  \entry{what-is-docker-daemon}{misc}{}{}
+    \list{publisher}{1}{%
+      {Geek4Geek}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+  \field{howpublished}{\url{https://www.geeksforgeeks.org/devops/what-is-docker-daemon/}}
+    \field{title}{Docker Daemon}
+    \field{year}{2026}
+  \endentry
+
+  \entry{docker-scratch}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker Hub}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{howpublished}{\url{https://hub.docker.com/_/scratch}}
+    \field{title}{Docker Scratch Image}
+  \endentry
+
+  \entry{dockerfile}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+  \field{howpublished}{\url{https://docs.docker.com/build/concepts/dockerfile/}}
+    \field{title}{Dockerfile}
+  \endentry
+
+  \entry{firebase}{misc}{}{}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{howpublished}{\url{https://firebase.google.com}}
+    \field{title}{Firebase}
+  \endentry
+
+  \entry{grafana}{misc}{}{}
+    \list{publisher}{1}{%
+      {GrafanaLabs}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{howpublished}{\url{https://grafana.com/docs/}}
+    \field{title}{Grafana Documentation}
+  \endentry
+
+  \entry{dev-ops}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=GLMK}{%
+         family={Gregg\bibnamedelima Lindemulder},
+         familyi={G\bibinitperiod\bibinitdelim L\bibinitperiod},
+         given={Matthew\bibnamedelima Kosinski},
+         giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GLMK1}
+    \strng{fullhash}{GLMK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/devops}}
+    \field{title}{Che cos'è DevOps?}
+  \endentry
+
+  \entry{helm}{misc}{}{}
+    \list{publisher}{1}{%
+      {Helm}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{howpublished}{\url{https://helm.sh/docs/}}
+    \field{title}{Helm Documentation}
+  \endentry
+
+  \entry{k3s}{misc}{}{}
+    \list{publisher}{1}{%
+      {K9s}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://k3s.io}}
+    \field{title}{K3s}
+  \endentry
+
+  \entry{keda-nats}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=K}{%
+         family={KEDA},
+         familyi={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{K1}
+    \strng{fullhash}{K1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+  \field{howpublished}{\url{https://keda.sh/docs/2.19/scalers/nats-jetstream/}}
+    \field{title}{Keda - NATS JetStream}
+  \endentry
+
+  \entry{knative-eventing}{misc}{}{}
+    \list{publisher}{1}{%
+      {Knative}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://knative.dev/docs/eventing/}}
+    \field{title}{Knative Eventing}
+  \endentry
+
+  \entry{knative-serving}{misc}{}{}
+    \list{publisher}{1}{%
+      {Knative}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://knative.dev/docs/serving/}}
+    \field{title}{Knative Serving}
+  \endentry
+
+  \entry{knative-containersource}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=k}{%
+         family={knative.dev},
+         familyi={k\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{k1}
+    \strng{fullhash}{k1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+  \field{howpublished}{\url{https://knative.dev/docs/eventing/custom-event-source/containersource/}}
+    \field{title}{Knative ContainerSource}
+  \endentry
+
+  \entry{knative-func}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=k}{%
+         family={knative.dev},
+         familyi={k\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{k1}
+    \strng{fullhash}{k1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://knative.dev/docs/functions/}}
+    \field{title}{Knative Functions overview}
+  \endentry
+
+  \entry{knative}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=k}{%
+         family={knative.dev},
+         familyi={k\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{k1}
+    \strng{fullhash}{k1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://knative.dev/docs/}}
+    \field{title}{Knative Technical Overview}
+  \endentry
+
+  \entry{kubebuilder}{misc}{}{}
+    \list{publisher}{1}{%
+      {Kubebuilder}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://book.kubebuilder.io/quick-start}}
+    \field{title}{Kubebuilder Quick Start}
+  \endentry
+
+  \entry{wasm-vs-docker}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=MS}{%
+         family={Maheshwar},
+         familyi={M\bibinitperiod},
+         given={Sohan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MS1}
+    \strng{fullhash}{MS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{howpublished}{\url{https://www.docker.com/blog/wasm-vs-docker/}}
+    \field{title}{Docker vs WASM}
+    \field{year}{2025}
+  \endentry
+
+  \entry{serverless-green-computing}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=MAMA}{%
+         family={Mohammed\bibnamedelima Akour},
+         familyi={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+         given={Mamdouh\bibnamedelima Alenezi},
+         giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MDPI}%
+    }
+    \strng{namehash}{MAMA1}
+    \strng{fullhash}{MAMA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+  \field{howpublished}{\url{https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/}}
+    \field{title}{Reducing Environmental Impact with Sustainable serverless
+  Computing}
+    \field{year}{2025}
+  \endentry
+
+  \entry{nats}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=N}{%
+         family={NATS},
+         familyi={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{N1}
+    \strng{fullhash}{N1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{howpublished}{\url{https://docs.nats.io}}
+    \field{title}{NATS Documentation}
+  \endentry
+
+  \entry{nats-consumers}{misc}{}{}
+    \list{publisher}{1}{%
+      {NATS}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+  \field{howpublished}{\url{https://docs.nats.io/nats-concepts/jetstream/consumers}}
+    \field{title}{NATS Consumers}
+  \endentry
+
+  \entry{nats-jetstream}{misc}{}{}
+    \list{publisher}{1}{%
+      {NATS}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{howpublished}{\url{https://docs.nats.io/nats-concepts/jetstream}}
+    \field{title}{NATS JetStream}
+  \endentry
+
+  \entry{nats-file-storage}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=N}{%
+         family={NATS.io},
+         familyi={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{N2}
+    \strng{fullhash}{N2}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+  \field{howpublished}{\url{https://docs.nats.io/using-nats/developer/develop_jetstream/model_deep_dive\#storage-overhead}}
+    \field{title}{JetStream Model Deep Dive}
+    \field{year}{2024}
+  \endentry
+
+  \entry{operator-pattern}{misc}{}{}
+    \list{publisher}{1}{%
+      {Kubernetes}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+  \field{howpublished}{\url{https://kubernetes.io/docs/concepts/extend-kubernetes/operator/}}
+    \field{title}{Operator Pattern}
+  \endentry
+
+  \entry{understanding-wasm-architecture}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SB}{%
+         family={Sancak},
+         familyi={S\bibinitperiod},
+         given={Bathuan},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SB1}
+    \strng{fullhash}{SB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+  \field{howpublished}{\url{https://aws.plainenglish.io/understanding-web-assembly-architecture-d65549e58014}}
+    \field{title}{Understanding Web Assembly Architecture}
+    \field{year}{2025}
+  \endentry
+
+  \entry{s2i}{misc}{}{}
+    \list{publisher}{1}{%
+      {Buildpacks.io}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+  \field{howpublished}{\url{https://docs.redhat.com/en/documentation/openshift_container_platform/3.11/html/using_images/source-to-image-s2i}}
+    \field{title}{Source-to-Image (S2I)}
+  \endentry
+
+  \entry{what-is-docker}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SSIS}{%
+         family={Stephanie\bibnamedelima Susnjara},
+         familyi={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Ian\bibnamedelima Smalley},
+         giveni={I\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {IBM}%
+    }
+    \strng{namehash}{SSIS1}
+    \strng{fullhash}{SSIS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/docker}}
+    \field{title}{Che cos'è Docker?}
+  \endentry
+
+  \entry{what-is-virtualization}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SSIS}{%
+         family={Stephanie\bibnamedelima Susnjara},
+         familyi={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Ian\bibnamedelima Smalley},
+         giveni={I\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {IBM}%
+    }
+    \strng{namehash}{SSIS1}
+    \strng{fullhash}{SSIS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+  \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/virtualization}}
+    \field{title}{Che cos'è la virtualizzazione?}
+  \endentry
+
+  \entry{what-is-vm}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SSIS}{%
+         family={Stephanie\bibnamedelima Susnjara},
+         familyi={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Ian\bibnamedelima Smalley},
+         giveni={I\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {IBM}%
+    }
+    \strng{namehash}{SSIS1}
+    \strng{fullhash}{SSIS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+  \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/virtual-machines}}
+    \field{title}{Che cos'è una macchina virtuale (VM)?}
+  \endentry
+
+  \entry{serverless-computing}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SSIS}{%
+         family={Stephanie\bibnamedelima Susnjara},
+         familyi={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Ian\bibnamedelima Smalley},
+         giveni={I\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SSIS1}
+    \strng{fullhash}{SSIS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+  \field{howpublished}{\url{https://www.ibm.com/it-it/think/topics/serverless}}
+    \field{title}{Cos'è il serverless Computing?}
+  \endentry
+
+  \entry{supabase}{misc}{}{}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{howpublished}{\url{hhttps://supabase.com}}
+    \field{title}{Supabase}
+  \endentry
+
+  \entry{wasm-in-kubernetes}{misc}{}{}
+    \list{publisher}{1}{%
+      {Fermyon}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+  \field{howpublished}{\url{https://www.fermyon.com/blog/history-and-evolution-of-webassembly-in-kubernetes}}
+    \field{title}{The History and Evolution of WebAssembly in Kubernetes}
+    \field{day}{16}
+    \field{month}{05}
+    \field{year}{2024}
+  \endentry
+
+  \entry{k3s-explained}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=T}{%
+         family={TraefikLabs},
+         familyi={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{T1}
+    \strng{fullhash}{T1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+    \field{howpublished}{\url{https://traefik.io/glossary/k3s-explained}}
+    \field{title}{K3s Explained: What is it and How Is It Different From Stock
+  Kubernetes (K8s)?}
+    \field{day}{11}
+    \field{month}{02}
+    \field{year}{2020}
+  \endentry
+
+  \entry{kubernetes-informers}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=WS}{%
+         family={Weaver},
+         familyi={W\bibinitperiod},
+         given={Sam},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WS1}
+    \strng{fullhash}{WS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{https://www.plural.sh/blog/manage-kubernetes-events-informers/}}
+    \field{title}{Kubernetes Informers: A Practical Guide for DevOps}
+    \field{year}{2025}
+  \endentry
+
+  \entry{what-is-docker-container}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/}}
+    \field{title}{What is a container?}
+  \endentry
+
+  \entry{what-is-docker-registry}{misc}{}{}
+    \list{publisher}{1}{%
+      {Docker}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{hhttps://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/}}
+    \field{title}{What is a registry?}
+  \endentry
+
+  \entry{what-is-a-controller}{misc}{}{}
+    \list{publisher}{1}{%
+      {Kubebuilder}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{https://book.kubebuilder.io/cronjob-tutorial/controller-overview.html}}
+    \field{title}{What's in a controller?}
+  \endentry
+
+  \entry{kubernetes-controller-vs-operator}{misc}{}{}
+    \list{publisher}{1}{%
+      {KongHQ}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{https://konghq.com/blog/learning-center/kubernetes-controllers-vs-operators}}
+    \field{title}{What's the Difference: Kubernetes Controllers vs Operators?}
+    \field{day}{21}
+    \field{month}{03}
+    \field{year}{2024}
+  \endentry
+
+  \entry{tinygo-spin}{misc}{}{}
+    \list{publisher}{1}{%
+      {Fermyon}%
+    }
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+  \field{howpublished}{\url{https://www.fermyon.com/blog/tinygo-webassembly-favicon-server}}
+    \field{title}{Writing a WebAssembly Service in TinyGo for Wagi and Spin}
+    \field{day}{16}
+    \field{month}{04}
+    \field{year}{2022}
+  \endentry
+\enddatalist
+\endinput

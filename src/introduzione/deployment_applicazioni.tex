@@ -1,0 +1,168 @@
+\section{Evoluzione deployment applicazioni}
+\label{sec:app-deployment-evolution}
+Il mondo dello sviluppo e della distribuzione del software è continuamente mutato nel corso degli anni e, se paragonato ai suoi albori, notiamo che il processo di evoluzione va di pari passo con un aumento della complessità del software, nonché di una significativa crescita nelle modalità di sviluppo, test e distribuzione del software. 
+Di seguito verrà proposta una breve panoramica sull'evoluzione di come avviene il deployment delle applicazioni, arrivando allo stato dell'arte dei giorni nostri. 
+
+\subsection{Virtualizzazione}
+\label{sub:virtualization}
+Una macchina virtuale (VM) \cite{what-is-vm} è un ambiente di elaborazione che funziona come un sistema autonomo dotato di CPU, memoria, interfaccia di rete e storage, creato da un pool di risorse hardware. Un software denominato hypervisor isola le risorse di elaborazione necessarie e consente la creazione e la gestione delle VM.
+\\
+La virtualizzazione \cite{what-is-virtualization} è una tecnologia che consente di creare rappresentazioni virtuali di server, archiviazione, reti e altre macchine fisiche. Il software virtuale imita le funzioni dell'hardware fisico per eseguire più macchine virtuali contemporaneamente su un'unica unità fisica. Le aziende sfruttano la virtualizzazione per utilizzare le risorse hardware in modo efficiente. 
+\\
+L'introduzione della virtualizzazione hardware ha risolto il problema dello sviluppo su macchine fisiche, permettendo di allocare e condensare i servizi su poche macchine server fisiche, portando ad una riduzione dei costi e migliorando soprattutto la manutenibilità di tali architetture. 
+\\
+I vantaggi di questo approccio sono i seguenti:
+\begin{itemize}
+    \item \textbf{Utilizzo efficiente delle risorse}: più macchine virtuali possono condividere le risorse di un singolo server, con un migliore utilizzo delle risorse;
+    \item \textbf{Isolamento}: le VM forniscono un livello di isolamento tra le applicazioni, assicurando che il guasto o il malfunzionamento di una macchina virtuale non si ripercuota sulle altre;
+    \item \textbf{Snapshot e clonazione}: lo stato di una macchina virtuale può essere salvato e clonato, rendendo più facile la replica degli ambienti per scopi di test o di scalabilità.
+\end{itemize}
+
+\subsection{Containerizzazione}
+\label{sub:containerization}
+La containerizzazione \cite{ibm-containerization} è la creazione di pacchetti del codice software con le sole librerie e dipendenze del sistema operativo (OS) necessarie per l'esecuzione del codice, allo scopo di creare un singolo eseguibile leggero, chiamato container, che viene eseguito in modo coerente su qualsiasi infrastruttura. 
+\\
+Con una migliore portabilità ed efficienza delle risorse rispetto alle macchine virtuali (VM), i container sono diventati di fatto le unità di calcolo delle moderne applicazioni cloud-native.
+\\
+Caratteristiche della containerizzazione:
+\begin{itemize}
+    \item \textbf{Process Isolation}: ogni processo agisce in modo isolato e ha una propria visione del mondo, usando namespaces del kernel Linux;
+    \item \textbf{Process Packing}: ogni container impacchetta un singolo processo insieme a tutte le sue dipendenze, librerie, variabili d’ambiente e configurazioni, formando un'unità eseguibile e trasportabile;
+    \item \textbf{Reproducible Environment}: grazie al punto precedente, l'ambiente di un container può essere facilmente riproducibile, indipendentemente da ciò che c'è al di sotto;
+    \item \textbf{Process Management}: i container possono essere avviati, fermati, riavviati e monitorati in modo controllato e automatizzato.
+\end{itemize}
+
+La figura \ref{fig:vm-vs-container} mostra la differenza architetturale tra la virtualizzazione e la containerizzazione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/vm-vs-container.png}
+    \caption{Confronto tra virtualizzazione e containerizzazione. Si noti come i container condividano il sistema operativo host, a differenza delle macchine virtuali che richiedono un Guest OS dedicato.}
+    \label{fig:vm-vs-container}
+\end{figure}
+
+\subsection{Docker}
+\label{sub:docker}
+Docker \cite{what-is-docker} è una piattaforma software che permette di creare, testare e distribuire applicazioni con la massima rapidità. Docker raccoglie il software in unità standardizzate chiamate container che offrono tutto il necessario per la loro corretta esecuzione, incluse librerie, strumenti di sistema, codice e runtime. Con Docker, è possibile distribuire e ricalibrare le risorse per un'applicazione in qualsiasi ambiente, tenendo sempre sotto controllo il codice eseguito.
+
+\subsubsection{Container Docker}
+\label{subsub:docker-container}
+Docker fornisce una modalità standard per eseguire il codice. Si tratta di un sistema operativo per container. Così come la macchina virtuale virtualizza i server hardware (ovvero elimina la necessità di gestirli direttamente), i container virtualizzano il sistema operativo di un server. Docker è installato su ogni server e fornisce semplici comandi con cui creare build, avviare o interrompere i container \cite{what-is-docker-container}.
+
+\subsubsection{Immagine Docker}
+Un’immagine è un modello di sola lettura con le istruzioni per la creazione di un contenitore Docker. Spesso un’immagine è basata su un’altra immagine, con qualche ulteriore personalizzazione. Per esempio, si può costruire un’immagine che si basa sull’immagine ubuntu, ma installa il server web Apache e la propria applicazione, così come i dettagli di configurazione necessari per far funzionare l’applicazione.
+
+\subsubsection{Architettura Docker}
+Docker utilizza un'architettura client-server. Il client Docker comunica con il daemon Docker, che svolge il lavoro pesante di creazione, esecuzione e distribuzione dei container Docker. Il client e il daemon Docker possono essere eseguiti sullo stesso sistema oppure è possibile connettere un client Docker a un daemon Docker remoto. Il client e il daemon Docker comunicano tramite un'API REST, su socket UNIX o un'interfaccia di rete \cite{docker-architecture}. 
+
+\subsubsection{Docker Client}
+Il client Docker (docker) è il mezzo principale con cui molti utenti Docker interagiscono con Docker. Quando si utilizzano comandi come docker run, il client invia questi comandi a dockerd, che li esegue. Il comando docker utilizza l'API Docker. Il client Docker può comunicare con più di un demone.
+
+\subsubsection{Docker Daemon}
+Il demone Docker (dockerd) ascolta le richieste API Docker e gestisce gli oggetti Docker quali immagini, container, reti e volumi. Un demone può anche comunicare con altri demoni per gestire i servizi Docker \cite{what-is-docker-daemon}.
+
+\subsubsection{Docker Registry}
+Un registro Docker memorizza le immagini Docker. Docker Hub è un registro pubblico che chiunque può utilizzare e Docker cerca le immagini su Docker Hub per impostazione predefinita. È anche possibile eseguire il proprio registro privato \cite{what-is-docker-registry}.
+
+La figura \ref{fig:architettura-docker} mostra l'architettura di Docker con tutti i componenti appena elencati.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.125]{Immagini/Docker.png}
+    \caption{Architettura Docker. Il client Docker comunica con il demone Docker, che svolge il lavoro pesante di creazione, esecuzione e distribuzione dei container Docker.}
+    \label{fig:architettura-docker}
+\end{figure}
+
+\subsection{Orchestrazione}
+\label{sezione 1.5.5}
+Con orchestrazione \cite{what-is-orchestration} si intende l'esecuzione coordinata di più attività o processi di automazione informatici. Di norma l'orchestrazione coinvolge diversi sistemi informatici, applicazioni e servizi allo scopo di garantire che il deployment, la gestione della configurazione e gli altri processi vengano eseguiti nell'ordine corretto. \\
+In generale con il termine orchestrazione si indicano i flussi di lavoro IT per specifici scenari di utilizzo e gli strumenti per gestirli. Kubernetes è una piattaforma per l'orchestrazione dei container che permette di automatizzare il deployment e la scalabilità delle applicazioni containerizzate.
+
+\subsection{Kubernetes}
+\label{sezione 1.5.6}
+Kubernetes, noto anche come k8s o kube, è una piattaforma di orchestrazione di container open source ideata per pianificare e automatizzare l'implementazione, la gestione e la scalabilità delle applicazioni containerizzate. È stato sviluppato inizialmente da Google e rilasciato come progetto open source nel 2014.
+
+Kubernetes aiuta a semplificare la gestione man mano che le applicazioni vengono scalate su più container e server. Esegue l'orchestrazione dei deployment con un'API open source, raggruppando i container in pod per la scalabilità in base alla domanda e alla disponibilità delle risorse. Kubernetes automatizza inoltre la \textit{service discovery}, il bilanciamento del carico e l'allocazione delle risorse, e monitora lo stato per consentire l'auto-riparazione tramite il riavvio o la replica dei container.
+
+Kubernetes automatizza gran parte delle attività ripetitive legate alla distribuzione e alla scalabilità delle applicazioni, aprendo la strada a metodi di sviluppo cloud native che consentono di risparmiare tempo e velocizzare il lancio sul mercato del software.
+
+\subsection{DevOps}
+\label{sezione 1.5.7}
+Con DevOps \cite{dev-ops} ci si riferisce all'insieme di procedure che, combinate allo sviluppo software, permettono di erogare le soluzioni software in modo più rapido, affidabile e stabile. Incentrato sulla cultura dell'organizzazione, sull'automazione e sulla progettazione di piattaforme nonché su cicli di feedback continui, DevOps è un approccio che permette di distribuire servizi di alta qualità, in tempi più veloci, generando un valore maggiore per l'azienda.
+DevOps è un'evoluzione della metodologia di sviluppo \textit{agile} del software, emersa come alternativa alla metodologia a cascata. Nell'approccio a cascata, i team di sviluppo software impiegavano mesi per sviluppare grandi quantità di codice, che poi veniva sottoposto a mesi di test prima del rilascio. Al contrario, lo sviluppo \textit{agile} adotta un approccio iterativo al ciclo di vita della distribuzione del software.
+DevOps accelera i processi che consentono a un progetto di passare dallo sviluppo al deployment in un ambiente di produzione, dove fornisce vantaggi all'utente.
+
+\subsubsection{Ciclo di vita DevOps}
+Il ciclo di vita DevOps è progettato per ottimizzare la rapida consegna di software di alta qualità. Include una serie di flussi di lavoro iterativi e automatizzati che funzionano all'interno di un ciclo di vita di sviluppo automatizzato e iterativo più ampio.
+
+La figura \ref{fig:devops-lifecycle} mostra nel dettaglio tutte le fasi previste nel ciclo di vita del DevOps.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{Immagini/devops-lifecycle.jpeg}
+    \caption{Ciclo di vita DevOps. Il ciclo di vita DevOps è progettato per ottimizzare la rapida consegna di software di alta qualità.}
+    \label{fig:devops-lifecycle}
+\end{figure}
+
+
+\begin{enumerate}
+    \item \textbf{Pianificazione}: L'obiettivo della fase di pianificazione è creare un documento di backlog. Il backlog è un elenco prioritario di nuove funzionalità, miglioramenti e correzioni di bug che verranno aggiunti al prodotto nel tempo;
+    \item \textbf{Codifica}: Il team DevOps codifica le funzionalità nuove e migliorate identificate nel backlog. Le pratiche di codifica comuni in DevOps includono:
+    \begin{itemize}
+        \item Sviluppo basato su test (TDD): gli sviluppatori creano prima test che il codice deve superare prima di scrivere il codice stesso;
+        \item Pair programming: due programmatori collaborano sulla stessa workstation, con un programmatore che scrive il codice e l'altro che lo valuta;
+        \item Revisione: i membri del team di sviluppo esaminano il codice degli altri per bug, errori o aree di miglioramento.
+    \end{itemize}
+    \item \textbf{Sviluppo}: Il nuovo codice viene integrato nella base di codice esistente, quindi testato e confezionato per il rilascio e l'implementazione. Le attività che sono spesso automatizzate in questa fase includono l'unione delle modifiche al codice in una copia master; il posizionamento del codice aggiornato in un repository; e la compilazione, il test e la pachettizzazione del codice in un file eseguibile;
+    \item \textbf{Test}: I team DevOps utilizzano test, in genere test automatizzati, per assicurarsi che l'applicazione aggiornata soddisfi gli standard e i requisiti appropriati. I test unitari, test di piccoli pezzi di codice isolati, potrebbero essere eseguiti durante la fase di codifica. Dopo aver integrato il nuovo codice, i programmi di linting potrebbero analizzarlo per errori;
+    \item \textbf{Rilascio}: La fase di rilascio è l'ultimo flusso di lavoro prima che gli utenti accedano all'applicazione. Questa fase include una serie di test finali per garantire che il software soddisfi gli standard di qualità, conformità e sicurezza e sia pronto per l'uso esterno.
+    Se vengono trovati errori o difetti, il team ha la possibilità di intercettare e rimediare a eventuali problemi prima che gli utenti li vedano. Quando tutti i problemi sono risolti e l'applicazione soddisfa tutti i requisiti, può essere rilasciata nell'ambiente di produzione. Nella maggior parte delle pipeline DevOps, questo processo è in gran parte automatizzato;
+    \item \textbf{Distribuzione}: In questa fase, il progetto si sposta in un ambiente di produzione in cui gli utenti possono accedere all'applicazione aggiornata.
+    Molte organizzazioni distribuiscono prima a un sottoinsieme di utenti finali per garantire che l'applicazione funzioni correttamente. Quando la stabilità è stabilita, l'applicazione può essere distribuita a tutti;
+    \item \textbf{Operativa}: In questa fase, i team DevOps controllano che le nuove funzionalità funzionino senza intoppi e siano disponibili per gli utenti senza interruzioni del servizio. Utilizzano strumenti di osservabilità e gestione automatizzati per monitorare e ottimizzare continuamente le operazioni;
+    \item \textbf{Monitoraggio}: In questa fase, i team raccolgono e analizzano il feedback degli utenti e le lezioni dei flussi di lavoro precedenti per aiutare a migliorare i processi e i prodotti in futuro. Questo monitoraggio continuo di caratteristiche, funzioni, prestazioni e valore aziendale informa la pianificazione per la prossima versione di nuove funzionalità e miglioramenti.
+\end{enumerate}
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item \textbf{Maggior collaborazione}: DevOps aiuta a ridurre il carico del lavoro, avvicinando il lavoro degli sviluppatori e degli operatori;
+    \item \textbf{Consegna accelerata}: I team DevOps possono fornire nuovo codice più velocemente attraverso una maggiore collaborazione e l'uso di architetture di microservizi, in cui ogni applicazione è composta da molti componenti o servizi liberamente accoppiati e distribuiti in modo indipendente;
+    \item \textbf{Maggiore affidabilità}: I test automatizzati aiutano a garantire la qualità e l'affidabilità degli aggiornamenti software e dell'infrastruttura. Il monitoraggio e la registrazione verificano le prestazioni dell'applicazione in tempo reale;
+    \item \textbf{Maggiore sicurezza}: Con DevSecOps, la sicurezza è integrata nel processo di sviluppo fin dall'inizio, piuttosto che adattata alla fine. I team creano test di sicurezza e audit nei flussi di lavoro per aiutare a far rispettare gli standard di sicurezza e monitorare la conformità ai mandati normativi.
+\end{itemize}
+
+\subsection{Operator Pattern}
+Il pattern Operator \cite{operator-pattern} mira a replicare un operatore umano che gestisce un servizio o un insieme di servizi. Gli operatori umani che si occupano di applicazioni e servizi specifici hanno una profonda conoscenza di come dovrebbe comportarsi il sistema, come implementarlo e come reagire in caso di problemi.
+
+Chi gestisce carichi di lavoro su Kubernetes spesso preferisce utilizzare l'automazione per occuparsi delle attività ripetitive. Il modello operatore cattura il modo in cui è possibile scrivere codice per automatizzare un'attività oltre a quanto offerto da Kubernetes stesso.
+
+Il concetto di modello operatore di Kubernetes consente di estendere il comportamento del cluster senza modificare il codice di Kubernetes stesso, collegando i controller a una o più risorse personalizzate. Gli operatori sono client dell'API Kubernetes che fungono da controller per una risorsa personalizzata.
+
+Il modo più comune per distribuire un operatore è aggiungere la CRD e il relativo controller al cluster. Il controller verrà normalmente eseguito al di fuori del control-plane, proprio come si farebbe con qualsiasi applicazione containerizzata. Ad esempio, è possibile eseguire il controller nel cluster come Deployment.
+
+\subsubsection{Perché usare l'Operator Pattern}
+\begin{itemize}
+    \item \textbf{Automazione}: ci consente di semplificare notevolmente l'installazione e la configurazione dei cluster. Anziché distribuire manualmente ogni componente, è sufficiente fornire una specifica per un cluster e l'operatore avvierà tutto;
+    \item \textbf{Resilienza}: in un sistema distribuito è inevitabile che si verifichino dei guasti. I pod potrebbero bloccarsi o i nodi potrebbero andare in tilt. Kubernetes riavvia automaticamente i pod, ma il modello fornisce un ulteriore livello di resilienza monitorando lo stato complessivo di una distribuzione. Se qualcosa si discosta dallo stato desiderato, l'operatore lo rileva e interviene;
+    \item \textbf{Semplicità}: possiamo generare sia una configurazione dell'operatore che una configurazione del cluster, applicarle e voilà: abbiamo un cluster funzionante. Tutto il lavoro pesante viene astratto dall'operatore. Ciò significa che gli utenti possono concentrarsi su esigenze di alto livello, senza preoccuparsi degli oggetti Kubernetes di basso livello per ottenere questo risultato.
+\end{itemize}
+
+\subsubsection{Operator Pattern come evoluzione del DevOps}
+Il paradigma DevOps nasce con l'obiettivo di abbattere le barriere tra lo sviluppo (Dev) e la gestione operativa (Ops), introducendo l'automazione nelle fasi di integrazione e rilascio del software (CI/CD). Tuttavia, nelle architetture tradizionali, l'automazione è spesso limitata alla fase di deployment: script imperativi o pipeline esterne configurano l'ambiente, installano l'applicazione e terminano la loro esecuzione.
+
+Il limite di questo approccio emerge durante il ciclo di vita dell'applicazione: scaling, backup, ripristino da guasti e aggiornamenti complessi richiedono ancora l'intervento umano o script esterni che non hanno visibilità diretta sullo stato interno del cluster.
+
+Il pattern operator rappresenta l'evoluzione naturale di questa filosofia: sposta l'automazione dall'esterno (pipeline CI/CD) all'interno del cluster stesso.
+
+Tradizionalmente, l'ingegnere DevOps redigeva manuali (\textit{runbook}) o script Bash per il ripristino manuale dei database in caso di guasto. Adottando l'Operator Pattern, questa logica operativa viene direttamente tradotta in codice (solitamente Go) e impacchettata in un Controller.
+Questo controller esegue un ciclo di riconciliazione continuo (\textit{reconcile loop}) per mantenere lo stato desiderato del sistema:
+
+\begin{itemize}
+    \item osserva lo stato attuale;
+    \item confronta con lo stato desiderato;
+    \item agisce per correggere la discrepanza.
+\end{itemize}
+
+In questo senso, l'Operator è l'implementazione tecnica più alta della cultura DevOps: trasforma le operazioni infrastrutturali in codice software che gestisce se stesso.
+
+
+
+

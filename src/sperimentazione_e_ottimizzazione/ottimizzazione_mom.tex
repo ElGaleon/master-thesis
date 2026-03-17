@@ -1,0 +1,464 @@
+\section{Strategia di Ottimizzazione MOM}
+Prima di procedere alla valutazione del sistema sotto carichi di lavoro massivi (\textit{batch processing}), si è reso necessario un adeguamento dell'architettura di test. Come evidenziato nella sezione precedente, i test di esecuzione singola sono stati condotti in una configurazione diretta, senza intermediari. Tale scelta metodologica è stata fondamentale per isolare le performance pure del runtime: l'assenza di un broker intermedio ha permesso di misurare la latenza di \textit{cold start} senza il bias introdotto dai tempi di network-hop e di accodamento tipici di un middleware.
+
+\subsection{Introduzione del Message-Oriented Middleware (MOM)}
+L'architettura proposta è stata evoluta per integrare i paradigmi delle \textit{event-driven architectures} (EDA), introducendo un \textit{Message-Oriented Middleware} (MOM) con l'obiettivo di disaccoppiare la fase di generazione degli eventi dalla loro effettiva elaborazione. Questa scelta permette di gestire in modo asincrono i picchi di traffico e di aumentare la resilienza complessiva del sistema.
+
+La scelta è ricaduta su questo broker in quanto rappresenta lo standard \textit{de facto} per la messaggistica AMQP in ambienti Kubernetes, offrendo garanzie robuste di delivery e persistenza. In questa configurazione, il Knative Eventing è stato configurato per utilizzare il RabbitMQ broker, delegando la gestione delle code e del dispatching degli eventi al cluster RabbitMQ.
+
+Per l'implementazione del sistema di messaggistica è stato adottato un broker RabbitMQ, distribuito all'interno del cluster tramite il \textit{RabbitMQ Cluster Operator}. L'integrazione del broker introduce uno strato di persistenza fondamentale: in presenza di \textit{cold start} elevati — come quelli riscontrati nelle analisi precedenti — il broker funge da polmone, trattenendo gli eventi nella coda finché la funzione non è pronta per l'esecuzione, evitando così la perdita di dati o il timeout dei client. Il nuovo diagramma di flusso della soluzione è illustrato nella Figura \ref{fig:knative-broker-flow-diagram}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/knative-broker-flow-diagram.png}
+    \caption{Knative - Diagramma di flusso aggiornato con MOM, che agisce da intermediario tra il Watcher e la funzione Knative.}
+    \label{fig:knative-broker-flow-diagram}
+\end{figure}
+
+\subsection{Analisi risultati intermedi}
+In questa sezione vengono analizzati i risultati ottenuti dai test di stress effettuati su un numero di risorse variabile da 500 a 50.000. L'obiettivo è validare l'ipotesi che l'architettura basata su Knative, Go/WASM e RabbitMQ offra vantaggi tangibili in termini di densità e scalabilità rispetto a un operatore tradizionale sviluppato con Kubebuilder.
+
+Per garantire l'equità del confronto, sono stati imposti i medesimi vincoli computazionali sia all'operatore Kubebuilder che ai componenti della soluzione proposta (CRD Watcher e Knative Service). La configurazione esatta delle risorse allocate è riassunta nella Tabella \ref{tab:resource-limits}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|c|c|}
+    \hline
+    \textbf{Configurazione} & \textbf{CPU} & \textbf{Memoria} \\
+    \hline
+    \textbf{Requests} & 10m & 64Mi \\
+    \hline
+    \textbf{Limits} & 500m & 128Mi \\
+    \hline
+    \end{tabular}
+    \caption{Configurazione delle risorse (Requests e Limits) applicata uniformemente ai pod in esame per garantire l'imparzialità dei test.}
+    \label{tab:resource-limits}
+\end{table}
+
+\subsubsection{Durata Totale di Elaborazione}
+Come evidenziato nel grafico seguente, le tempistiche di completamento dei batch di risorse risultano pressoché identiche tra le due soluzioni. Il delta temporale risulta pressoché costante e irrilevante (inferiore ai 10 ms) indipendentemente dal volume del carico, confermando l'alta scalabilità del sistema.
+
+A 25.000 risorse, Kubebuilder impiega 135,448 ms contro i 135,455 ms della soluzione WASM. Questo dato è di fondamentale importanza: dimostra che l'uso di una sandbox WebAssembly e l'introduzione di un broker di messaggistica non penalizzano la reattività complessiva del sistema su larga scala.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        bar width=0.8cm,
+        title={\textbf{Overhead Architetturale (Delta Wasm - Kubebuilder)}},
+        xlabel={Numero di Risorse generate},
+        ylabel={Ritardo Netto (ms)},
+        symbolic x coords={500, 1000, 2500, 5000, 10000, 15000, 25000},
+        xtick=data,
+        nodes near coords, % Mostra il numerino sopra la barra
+        nodes near coords style={font=\bfseries},
+        ymin=0, ymax=10, % Fissiamo il tetto a 10 ms per dare respiro al grafico
+        ymajorgrids=true,
+        grid style=dashed,
+        width=14cm,
+        height=7cm,
+        axis line style={-},
+        tick align=outside,
+    ]
+
+    \addplot[
+        fill=purple!40,      
+        draw=purple!80!black
+    ] coordinates {
+        (500, 3)
+        (1000, 3)
+        (2500, 6)
+        (5000, 2)
+        (10000, 3)
+        (15000, 2)
+        (25000, 7)
+    };
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Rappresentazione dell'overhead puro introdotto dalla soluzione serverless basata su WebAssembly rispetto all'elaborazione nativa di Kubebuilder. L'andamento non sembra seguire nessuna tendenza specifica.}
+    \label{fig:confronto-delta-overhead}
+\end{figure}
+
+\subsubsection{Utilizzo della CPU}
+L'analisi dei consumi di CPU mostrato in figura \ref{fig:confronto-cpu} evidenzia un assorbimento complessivamente superiore per l'architettura serverless. Nello specifico, l'esecuzione del modulo Wasm presenta un andamento che, pur rimanendo lineare, è caratterizzato da un coefficiente angolare marcatamente più ripido rispetto al controller nativo. Al contrario, il componente CRD Watcher mostra un profilo di consumo pressoché sovrapponibile a quello di Kubebuilder, confermando l'alta efficienza e la leggerezza di questo strato di intercettazione. 
+
+La curva tratteggiata rappresenta il costo computazionale complessivo dell'architettura proposta, ottenuto aggregando il consumo del CRD Watcher e della funzione in WebAssembly. Osservando le proiezioni in condizioni di massimo carico ($25.000$ risorse), l'approccio \textit{event-driven} raggiunge un picco di circa $90\text{ millicore}$, risultando approssimativamente tre volte più oneroso in termini di vCPU rispetto alla soluzione monolitica (che si assesta sotto i $30\text{ millicore}$). Questo divario quantifica il \textit{trade-off} architetturale imposto dal disaccoppiamento dei componenti, dalla gestione della rete e dall'\textit{overhead} di elaborazione del \textit{runtime} Wasm.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo CPU}},
+        xlabel={N. Risorse},
+        ylabel={Utilizzo CPU (millicore)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, % Allontana l'etichetta per evitare sovrapposizioni
+        xmin=0, xmax=26000,
+        ymin=0, ymax=100, % Range adattato in base ai valori in millicore
+        xtick={500, 2500, 5000, 10000, 15000, 25000},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=8cm
+    ]
+
+    % Dati Kubebuilder (Monolite)
+    \addplot[
+        color=blue,
+        mark=square,
+        thick
+    ]
+    coordinates {
+        (500,3.78)(1000,6.90)(2500,4.28)(5000,7.82)(10000,13.80)(15000,20.80)(25000,28.10)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati Func (Wasm/Knative)
+    \addplot[
+        color=red,
+        mark=triangle,
+        thick
+    ]
+    coordinates {
+        (500,2.61)(1000,6.20)(2500,8.38)(5000,16.30)(10000,25.60)(15000,37.90)(25000,57.00)
+    };
+    \addlegendentry{Func (Wasm)}
+
+    % Dati CRD Watcher
+    \addplot[
+        color=green!70!black,
+        mark=circle,
+        thick
+    ]
+    coordinates {
+        (500,2.36)(1000,5.81)(2500,3.08)(5000,6.54)(10000,14.20)(15000,21.30)(25000,32.80)
+    };
+    \addlegendentry{CRD Watcher}
+
+    % NUOVO: Dati Somma (Func + CRD Watcher)
+    \addplot[
+        color=purple,
+        mark=diamond,
+        thick,
+        dashed % Tratteggiata per far capire che è un dato aggregato
+    ]
+    coordinates {
+        (500,4.97)   
+        (1000,12.01)  
+        (2500,11.46)  
+        (5000,22.84)  
+        (10000,39.80) 
+        (15000,59.20) 
+        (25000,89.80) 
+    };
+    \addlegendentry{Totale (Wasm + Watcher)}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento dell'utilizzo CPU al variare del carico. Si nota come le due soluzioni, sebbene con consumi diversi, seguano la stessa tendenza.}
+    \label{fig:confronto-cpu}
+\end{figure}
+
+\subsubsection{Efficienza di utilizzo della Memoria}
+L'analisi dell'allocazione della memoria (Figura \ref{fig:confronto-memoria}) evidenzia dinamiche architetturali contrapposte. Kubebuilder manifesta una crescita proporzionale del consumo di RAM all'aumentare del carico, imputabile alla necessità di mantenere sincronizzata una cache locale integrale degli oggetti all'interno del cluster. Al contrario, la funzione \textit{stateless} in WebAssembly (Wasm) conserva un profilo di consumo pressoché stazionario e indipendente dalla mole di eventi, concludendo lo \textit{stress test} a 25.000 risorse con soli 42,6 MiB allocati, a fronte degli 87,1 MiB richiesti dal monolite. Occorre tuttavia evidenziare l'andamento fluttuante e crescente del componente CRD Watcher (che raggiunge un picco di 80,1 MiB), un comportamento fisiologico dettato dalla medesima gestione della cache interna dell'Informer in linguaggio Go. Il consumo aggregato dell'architettura proposta, visibile tramite la curva tratteggiata, si attesta in chiusura a 122,7 MiB. Si evidenzia come i grafici a confronto abbiano la stessa tendenza.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo Memoria (RAM)}},
+        xlabel={N. Risorse},
+        ylabel={Memoria (MiB)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, % Allontana l'etichetta per evitare sovrapposizioni
+        xmode=log, % Scala logaritmica sull'asse X per distribuire bene i carichi
+        log ticks with fixed point,
+        xmin=400, xmax=30000,
+        ymin=0, ymax=140, % Alzato per contenere la somma totale (~123 MiB)
+        xtick={500, 1000, 2500, 5000, 10000, 15000, 25000},
+        scaled y ticks=false,
+        legend pos=north west,
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth,
+        height=8cm
+    ]
+
+    % Dati Kubebuilder (Monolite)
+    \addplot[
+        color=blue,
+        mark=square,
+        thick
+    ]
+    coordinates {
+        (500,53.3)(1000,26.4)(2500,26.4)(5000,39.5)(10000,64.5)(15000,76.7)(25000,87.1)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati Func (Wasm/Knative)
+    \addplot[
+        color=red,
+        mark=triangle,
+        thick
+    ]
+    coordinates {
+        (500,45.0)(1000,30.4)(2500,30.7)(5000,52.8)(10000,43.9)(15000,64.4)(25000,42.6)
+    };
+    \addlegendentry{Func (Wasm)}
+
+    % Dati CRD Watcher
+    \addplot[
+        color=green!70!black,
+        mark=circle,
+        thick
+    ]
+    coordinates {
+        (500,31.4)(1000,20.4)(2500,18.7)(5000,13.1)(10000,51.4)(15000,38.0)(25000,80.1)
+    };
+    \addlegendentry{CRD Watcher}
+
+    % NUOVO: Dati Somma (Func + CRD Watcher)
+    \addplot[
+        color=purple,
+        mark=diamond,
+        thick,
+        dashed % Tratteggiata per far capire che è un dato aggregato
+    ]
+    coordinates {
+        (500,76.4)   % 45.0 + 31.4
+        (1000,50.8)  % 30.4 + 20.4
+        (2500,49.4)  % 30.7 + 18.7
+        (5000,65.9)  % 52.8 + 13.1
+        (10000,95.3) % 43.9 + 51.4
+        (15000,102.4)% 64.4 + 38.0
+        (25000,122.7)% 42.6 + 80.1
+    };
+    \addlegendentry{Totale (Wasm + Watcher)}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Efficienza di utilizzo della Memoria (RAM) sotto stress test. La soluzione event-driven ha la stessa tendenza dell'Operator, con valori decisamente più alti.}
+    \label{fig:confronto-memoria}
+\end{figure}
+
+\subsubsection{Test con 50.000 risorse}
+Un'ulteriore sessione di test è stata condotta elevando il carico a 50.000 risorse. In questo scenario, entrambi i sistemi sono incorsi in errori di \textit{Out Of Memory (OOM) Killed}, sebbene con tempistiche differenti. L'operatore Kubebuilder è stato il primo a fallire, a causa dell'impossibilità di mantenere l'intera cache degli oggetti entro il limite di 128MiB impostato. La soluzione basata su Knative ha mostrato una resilienza superiore, cedendo solo nel momento in cui il componente \textit{CRD Watcher} ha saturato la memoria nel tentativo di indicizzare l'elevato volume di risorse. Questo risultato, seppur negativo, ci mostra il vantaggio della nostra architettura che, grazie alla separazione delle competenze, riesce a reggere un pochino meglio i grandi carichi.
+
+
+\subsection{Analisi delle criticità e Resource Footprint}
+Per una valutazione completa della soluzione \textit{event-driven}, è fondamentale considerare l'impatto infrastrutturale del broker RabbitMQ. Distribuito tramite \textit{Operator} e configurato con i parametri di default, il middleware si presenta come un pacchetto fatto e finito, limitando le possibilità di \textit{fine-tuning} sulle risorse minime. La figura \ref{fig:rabbitmq-idle-mem} mostra il consumo in situazione di riposo di non utilizzo da almeno 72 ore del nostro Operator RabbitMQ.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        enlarge x limits=0.25,
+        ylabel={Memoria (MiB)},
+        title={Consumo RAM Idle - Infrastruttura RabbitMQ},
+        symbolic x coords={Cluster Server, Broker Ingress, Trigger},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        ymin=0, ymax=100,
+        width=0.8\textwidth,
+        height=7cm,
+        bar width=1.5cm,
+        ymajorgrids=true,
+        grid style=dashed,
+        axis x line*=bottom,
+        axis y line*=left,
+        % Colore personalizzato per le barre
+        fill=blue!40,
+    ]
+    
+    \addplot coordinates {
+        (Cluster Server, 84.6)
+        (Broker Ingress, 10.9)
+        (Trigger, 11.3)
+    };
+    
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Utilizzo della memoria dei componenti RabbitMQ.}
+    \label{fig:rabbitmq-idle-mem}
+\end{figure}
+
+I dati raccolti in stato di \textit{idle} (Figura \ref{fig:rabbitmq-idle-mem}) evidenziano un consumo di memoria significativo: circa \textbf{106,8 MiB} complessivi. Di questi, la quota maggiore è imputabile al \textit{Cluster Server} (84,6 MiB), mentre i componenti di interfacciamento (\textit{Ingress} e \textit{Trigger}) mantengono un profilo estremamente leggero, rispettivamente 10,9 MiB e 11,3 MiB.
+
+%%Tale consumo non è attribuibile al carico di lavoro, bensì all'architettura intrinseca di RabbitMQ, basata sulla Erlang Virtual Machine (BEAM) e sull'attivazione predefinita di plugin di monitoraggio (Management Plugin), che impongono un footprint di memoria statico elevato.%%
+
+Questo valore rappresenta un \textit{overhead} statico che incide negativamente sull'efficienza della soluzione proposta, specialmente in scenari con risorse limitate dove il risparmio ottenuto tramite il runtime WASM viene parzialmente vanificato dall'impronta del broker. Tale evidenza sperimentale suggerisce che, per future iterazioni, la sostituzione di RabbitMQ con broker più leggeri (come NATS o soluzioni \textit{storage-less}) risulti una direttrice prioritaria per massimizzare il vantaggio competitivo della nostra architettura.
+
+\subsection{Ottimizzazione tramite NATS JetStream}
+
+L'analisi condotta nella sezione precedente ha evidenziato come l'utilizzo di RabbitMQ costituisca un collo di bottiglia in termini di efficienza delle risorse a riposo. Un consumo statico superiore ai 100 MiB risulta difficilmente giustificabile in un'architettura che mira alla minimizzazione del footprint tramite WebAssembly e \textit{scale-to-zero}.
+
+Per questo motivo, questa sezione si concentra sull'ottimizzazione del livello middleware, proponendo e analizzando la sostituzione di RabbitMQ con NATS JetStream. L'obiettivo è abbattere l'overhead infrastrutturale per rendere la soluzione \textit{event-driven} competitiva non solo in termini di funzionalità, ma anche di densità e consumo risorse rispetto all'approccio monolitico del Kubernetes Operator.
+
+Pertanto, per i test successivi, è stato introdotto un livello di mediazione basato su NATS JetStream. Questa modifica non inficia la validità dei test precedenti, ma rappresenta un'evoluzione necessaria per simulare un ambiente di produzione reale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{Immagini/nats-diagram.png}
+    \caption{Diagramma EDA con NATS}
+    \label{fig:nats-diagram}
+\end{figure}
+
+Analogamente alla configurazione precedente, il deployment di NATS è stato gestito tramite Helm Chart, optando per l'installazione di NATS JetStream. Questa scelta architetturale è cruciale: a differenza della versione core (\textit{stateless}), JetStream garantisce la persistenza dei messaggi (at-least-once delivery) e il supporto per il replay degli eventi, funzionalità indispensabili per garantire la resilienza del sistema in caso di riavvio dei consumatori.
+
+\subsubsection{Aggiornamento del Watcher}
+
+L'adozione di NATS ha comportato una rifattorizzazione del componente Watcher. Il pattern di comunicazione è migrato da un invio sincrono HTTP (tipico del SinkBinding diretto) a un modello asincrono basato su stream binari. Il Listato \ref{lst:nats-connection} illustra l'implementazione del dispatcher, evidenziando la logica di connessione resiliente e la gestione dello stream.
+
+\vspace{0.25cm}
+\begin{lstlisting} [style=gostyle, caption={Creazione del dispatcher con connessione allo stream NATS e creazione o aggiornamento dello stream \textit{k8s.events}. }, label={lst:nats-connection}]
+    // Connessione allo stream
+    func New(natsURL string) (*Client, error) {
+	natsStream := os.Getenv("NATS_STREAM")
+
+	opts := []nats.Option{nats.Name("watcher-connection"), nats.ReconnectWait(2 * time.Second), nats.MaxReconnects(-1)}
+
+	natsConn, err := nats.Connect(natsURL, opts...)
+	jetStream, err := natsConn.JetStream()
+	targetSubject := "k8s.events.>"
+
+	streamConfig := &nats.StreamConfig{Name: natsStream, Subjects: []string{targetSubject}, Storage: nats.FileStorage}
+	info, err := jetStream.StreamInfo(natsStream)
+
+	if info == nil {
+		fmt.Printf("Creating new stream %s...\n", natsStream)
+		_, err = jetStream.AddStream(streamConfig)
+	} else {
+		fmt.Printf("Stream %s already exists. Updating config...\n", natsStream)
+		_, err = jetStream.UpdateStream(streamConfig)
+	}
+	return &Client{natsConn, jetStream}, err
+    }
+    
+\end{lstlisting}
+\vspace{0.25cm}
+
+\begin{lstlisting} [style=gostyle, caption={Funzione Send() aggiornata con pubblicazione del messaggio nello stream. }, label={lst:nats-publish}]
+// Pubblicazione sullo stream
+func (c *Client) Send(eventType string, obj interface{}, name, namespace string, gvk schema.GroupVersionKind) error {
+subject := fmt.Sprintf("k8s.events.%s", eventType)
+
+payload := map[string]interface{}{
+    "eventType": eventType,
+    "name":      name,
+    "namespace": namespace,
+    "subject":   subject,
+    "data":      obj,
+    "source":    fmt.Sprintf("/apis/%s/%s/namespaces/%s/%s/%s", gvk.Group, gvk.Version, namespace, gvk.Kind, name),
+}
+
+data, err := json.Marshal(payload)
+
+_, err = c.jetStream.Publish(subject, data)
+return nil
+}
+\end{lstlisting}
+\vspace{0.25cm}
+
+È importante notare che la struttura del payload inviato a NATS mantiene semanticamente i campi necessari per identificare la risorsa Kubernetes (GroupVersionKind, namespace, nome), incapsulati in un formato JSON. \\
+L'utilizzo di \verb|nats.FileStorage| nella configurazione dello stream assicura che, anche in presenza di un elevato throughput di eventi, la pressione sulla memoria RAM del nodo rimanga minima, delegando allo storage su disco la persistenza della coda.
+
+La scelta di configurare lo stream con \verb|nats.FileStorage| non risponde solo a esigenze di resilienza, ma anche di efficienza. Come riportato nella documentazione ufficiale \cite{nats-file-storage}, il sottosistema di storage di JetStream è stato progettato specificamente per le performance (\textit{high-performance storage subsystem}). A differenza dei database tradizionali o di altri broker che introducono un pesante overhead per la gestione della persistenza, JetStream utilizza un approccio log-structured ottimizzato: i messaggi vengono scritti in modalità append-only su file, riducendo al minimo le operazioni di I/O randomico e memorizzando la minor quantità possibile di metadati accessori per ogni messaggio. Questo design permette di ottenere throughput di scrittura estremamente elevati, rendendo lo storage su file di NATS comparabile rispetto a soluzioni ibride che abusano della memoria RAM.
+
+\subsubsection{Consumo Idle: RabbitMQ vs NATS}
+Il primo confronto che si intende affrontare è quello del consumo a riposo. Dopo un primo utilizzo, l'occupazione di memoria del cluster RabbitMQ si stabilizza intorno ai 100 MiB. NATS, invece, grazie al \textit{file storage}, a riposo minimizza il consumo intorno ai 10 MiB, riducendo quindi del 90\% rispetto alla soluzione iniziale.
+
+\begin{figure}[H]
+    \centering
+    % --- PRIMO GRAFICO (MEMORIA) ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                bar shift=0pt, % <--- FONDAMENTALE PER CENTRARE LE BARRE
+                width=\linewidth,   
+                height=7cm,         
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={RabbitMQ, NATS},
+                xtick={RabbitMQ, NATS},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=140,   
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,    
+                axis line style={-},
+                tick align=outside,
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=red!40, draw=red!80!black}    
+                },
+            ]
+            
+            \addplot coordinates {(RabbitMQ, 105)};
+            \addplot coordinates {(NATS, 11)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM}
+        \label{fig:confronto_ram}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                bar shift=0pt, 
+                width=\linewidth,   
+                height=7cm,         
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={RabbitMQ, NATS},
+                xtick={RabbitMQ, NATS},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=10,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,    
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=center,
+                scaled y ticks=false, 
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=red!40, draw=red!80!black}    
+                },
+            ]
+            
+            \addplot coordinates {(RabbitMQ, 7.466)};
+            \addplot coordinates {(NATS, 0.873)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU}
+        \label{fig:confronto_cpu}
+    \end{subfigure}
+    
+    \caption{Confronto prestazioni risorse in stato Idle: RabbitMQ vs NATS. Rabbit presenta un consumo pari a almeno 9 volte il consumo di NATS.}
+    \label{fig:rabbit-vs-nats-idle}
+\end{figure}
+
+
+La riduzione del footprint di memoria (-90\%) assume un valore critico se contestualizzata nell'architettura \textit{serverless scale-to-zero} oggetto di questa tesi. 
+In uno scenario in cui i function pod vengono terminati in assenza di traffico, il broker di messaggistica rappresenta il principale componente energetico e computazionale dell'intero cluster. L'overhead introdotto da RabbitMQ imponeva una \textbf{tassa fissa di oltre 100 MiB}, rendendo di fatto sconveniente in uno scenario con risorse vincolate. 
+
+Al contrario, il footprint minimale di NATS (scritto in Go e compilato nativamente) permette di collocare il piano di controllo anche su nodi estremamente leggeri, massimizzando la densità di allocazione per i workload effettivi e non per l'infrastruttura di supporto. Questo risultato valida la scelta di NATS non solo come miglioramento prestazionale, ma come fattore abilitante per scenari \textit{high-density edge computing}.

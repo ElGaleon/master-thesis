@@ -1,0 +1,54 @@
+\chapter{Knative}
+\label{ch:knative}
+
+Il presente capitolo introduce Knative, la piattaforma infrastrutturale scelta per implementare il paradigma serverless \textit{event-driven}. Verranno analizzati i suoi componenti fondamentali, esplorando in particolare come l'adozione di Knative Serving e Knative Eventing permetta di disaccoppiare l'elaborazione degli eventi e di abilitare funzionalità cruciali per l'ottimizzazione delle risorse, tra cui lo \textit{scale-to-zero}.
+\\
+
+Knative \cite{knative} è una piattaforma basata su Kubernetes che fornisce un set completo di componenti middleware per la creazione, il deployment e la gestione di moderni carichi di lavoro serverless. Knative estende le primitive di Kubernetes fornendo astrazioni di livello superiore che semplificano lo sviluppo e le operazioni delle applicazioni Cloud Native.
+
+Knative affronta diverse sfide fondamentali nello sviluppo e nella distribuzione delle applicazioni moderne:
+
+\begin{itemize}
+    \item \textbf{Complessità del deployment}: la gestione nativa di Kubernetes richiede una conoscenza approfondita di risorse quali Pod, Service, Deployment e Ingress. Sebbene questi costrutti offrano grande flessibilità, introducono una complessità spesso non necessaria per la maggior parte delle applicazioni. Knative astrae questi dettagli, automatizzando la configurazione delle risorse sottostanti;
+    \item \textbf{Operazioni serverless}: la gestione manuale dello scaling, l'ottimizzazione dei \textit{cold start} e il routing del traffico sono funzionalità complesse da implementare da zero. Knative offre nativamente l'autoscaling (da zero a N istanze), il routing intelligente del traffico e un utilizzo efficiente delle risorse on-demand;
+    \item \textbf{Architetture event-driven}: la creazione di sistemi affidabili basati sugli eventi richiede un'infrastruttura robusta per l'ingestione, il filtraggio e la consegna dei messaggi. Invece di vincolare l'applicazione a una specifica implementazione di message broker, Knative fornisce primitive standardizzate basate su \textbf{CloudEvents}, garantendo l'interoperabilità tra diverse sorgenti e destinazioni;
+    \item \textbf{Developer experience}: Knative Functions offre un'esperienza di sviluppo semplificata per la creazione di funzioni stateless. Permette agli sviluppatori di costruire e testare il codice localmente, astraendo la complessità della creazione dei Dockerfile e dei manifest Kubernetes fino al momento del deployment;
+    \item \textbf{Vendor agnostic}: le soluzioni serverless proprietarie (come AWS Lambda o Google Cloud Functions) legano l'utente a uno specifico cloud provider. Essendo basato su Kubernetes, Knative è agnostico rispetto all'infrastruttura e garantisce la portabilità dei carichi di lavoro tra cloud pubblici, privati e ambienti on-premise.
+\end{itemize}
+
+\section{Architettura}
+L'architettura di Knative si fonda su tre componenti principali che collaborano per fornire una piattaforma serverless completa. La figura \ref{fig:knative-architecture} mostra la composizione dell'architettura e come i componenti interagiscono tra di loro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-architecture.png}
+    \caption{Astrazione dei componenti core di Knative: Serving, Eventing e Functions e la comunicazione tra i servizi.}
+    \label{fig:knative-architecture}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Knative Serving}: un modulo per la gestione del ciclo di vita dei servizi stateless e dei carichi di lavoro \textit{request-driven}. Le sue responsabilità principali includono il deployment, la gestione delle revisioni (snapshot immutabili del codice e della configurazione), il routing del traffico e, soprattutto, l'autoscaling automatico (incluso lo \textit{scale-to-zero}) basato sulle richieste HTTP concorrenti;
+    \item \textbf{Knative Eventing}: un sistema per la gestione di architetture asincrone \textit{event-driven}. Fornisce l'infrastruttura per la composizione, il routing e la consegna di eventi (tramite lo standard CloudEvents), consentendo un disaccoppiamento completo tra i produttori (event source) e i consumatori (sink);
+    \item \textbf{Knative Functions}: un framework e una Command Line Interface (CLI) orientati allo sviluppatore, che sfruttano le primitive di Serving ed Eventing per semplificare la creazione, la build e il deployment di funzioni, nascondendo la complessità dei container sottostanti.
+\end{itemize}
+
+Questi componenti sono modulari e possono essere utilizzati indipendentemente o in concerto, consentendo un'adozione incrementale della piattaforma in base alle specifiche esigenze progettuali.
+
+\subsubsection{Interoperabilità dei componenti}
+Sebbene ogni modulo Knative possa essere utilizzato singolarmente, essi sono progettati per operare in sinergia:
+
+\begin{itemize}
+    \item \textbf{Functions + Serving}: le funzioni vengono distribuite come servizi Knative, ereditando automaticamente tutte le funzionalità di Serving, come l'autoscaling e la gestione del traffico (Blue/Green Deployment, Canary Release);
+    \item \textbf{Functions + Eventing}: le funzioni possono essere invocate tramite CloudEvents, abilitando l'orchestrazione di microservizi reattivi e pipeline di elaborazione dati;
+    \item \textbf{Serving + Eventing}: i servizi Knative (non necessariamente funzioni) possono agire come \textit{Source} (produttori) o \textit{Sink} (consumatori) all'interno di un Broker Eventing, partecipando a flussi di lavoro complessi.
+\end{itemize}
+
+\input{src/knative/serving.tex}
+
+\input{src/knative/eventing.tex}
+
+\input{src/knative/func.tex}
+
+\section{Sintesi}
+
+In conclusione, l'adozione di Knative fornisce le primitive infrastrutturali necessarie per superare i vincoli di risorse tipici degli approcci tradizionali. Sfruttando i moduli analizzati, il sistema è in grado di intercettare le modifiche alle CRD interponendosi strategicamente tra le API di Kubernetes e lo strato etcd, delegando successivamente a Knative l'attivazione \textit{event-driven} dei worker di riconciliazione e garantendo l'abbattimento dei consumi tramite lo \textit{scale-to-zero}.

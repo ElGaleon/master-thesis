@@ -1,0 +1,26 @@
+\section{Kubebuilder}
+\label{sec:kubebuilder}
+
+Kubebuilder \cite{kubebuilder} è un framework (SDK) sviluppato dal Kubernetes Special Interest Group (SIG) per facilitare la creazione e la pubblicazione rapida di API Kubernetes native e Operator in linguaggio Go.
+L'obiettivo primario del progetto è fornire astrazioni di alto livello che permettano di abbattere il carico di codice ripetitivo (\textit{boilerplate code}) e la complessità associata all'utilizzo diretto delle librerie di basso livello (come \texttt{client-go}). 
+Analogamente a quanto avviene con framework di sviluppo web come Ruby on Rails o SpringBoot, Kubebuilder accelera il ciclo di sviluppo permettendo agli ingegneri di concentrarsi sulla logica di business del controller piuttosto che sulle configurazioni infrastrutturali.
+
+Kubebuilder automatizza il processo di \textit{scaffolding} del progetto: tramite semplici comandi da terminale, è in grado di generare l'intera struttura di directory, inclusi componenti essenziali come \texttt{Makefile}, \texttt{Dockerfile} e il punto di ingresso dell'applicazione (\texttt{main.go}). Inoltre, lo strumento gestisce automaticamente la generazione dei manifest YAML per le Custom Resource Definitions (CRD), i frammenti di codice per i Controller e le configurazioni per i Webhook di validazione e mutazione.
+
+Dal punto di vista architetturale, Kubebuilder si fonda sulle librerie\\ \texttt{controller-runtime} e \texttt{controller-tools}. Sebbene sia teoricamente possibile sviluppare un operatore utilizzando queste librerie a mano, Kubebuilder astrae la complessità dell'integrazione, generando e mantenendo aggiornati i file di configurazione necessari per il corretto funzionamento del ciclo di riconciliazione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{Immagini/kubebuilder-architecture.png}
+    \caption{Architettura di alto livello di un progetto Kubebuilder e soggetti principali che partecipano nel processo di riconciliazione.}
+    \label{fig:kubebuilder-architecture}
+\end{figure}
+
+\subsubsection{Vantaggi di Kubebuilder}
+L'adozione di Kubebuilder nello sviluppo di Operatori offre benefici sostanziali:
+
+\begin{itemize}
+    \item \textbf{Accelerazione dello sviluppo (scaffolding)}: facilita l'avvio immediato dei progetti fornendo una struttura standardizzata e conforme alle best practice della community Kubernetes;
+    \item \textbf{Gestione dichiarativa delle CRD}: semplifica il processo di definizione e aggiornamento delle Custom Resource Definitions tramite l'uso di marker (annotazioni) direttamente nel codice Go, delegando al tool la generazione dei lunghi file YAML;
+    \item \textbf{Supporto nativo ai test di integrazione}: Kubebuilder integra \texttt{EnvTest}, un framework che configura un'istanza locale ridotta dell'API Server e di etcd (senza la necessità di un intero cluster o di nodi worker). Questa funzionalità risulta cruciale per l'esecuzione rapida di test di integrazione all'interno di pipeline di Continuous Integration (CI), come ad esempio le matrici di test su GitHub Actions \cite{kubebuilder-test}.
+\end{itemize}

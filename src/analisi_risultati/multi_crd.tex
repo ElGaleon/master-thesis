@@ -1,0 +1,225 @@
+\section{Scenario Multi-CRD}
+
+Nei capitoli precedenti, l'architettura proposta è stata valutata sotto sforzo per determinare la sua resilienza e i tempi di reazione nella gestione di un elevato volume di eventi associati a una singola \textit{Custom Resource Definition} (CRD). Tuttavia, in un ambiente \textit{cloud-native} di produzione, un cluster Kubernetes ospita tipicamente decine di operatori e risorse personalizzate differenti. L'obiettivo di questa sezione è analizzare il comportamento del sistema in uno scenario multi-CRD, valutando l'impatto infrastrutturale al variare del numero di definizioni monitorate simultaneamente. In questo contesto, la scelta progettuale di intercettare i cambiamenti di stato posizionandosi tra l'API Server e il \textit{datastore} etcd viene messa alla prova su scala globale, permettendo di misurare i reali benefici della centralizzazione e del disaccoppiamento rispetto al tradizionale modello monolitico.
+
+\subsection{Analisi Comparativa dei Consumi in Stato di \textit{Idle}}
+
+L'estensione dell'analisi a uno scenario operativo Multi-CRD mette in luce il vero punto di forza dell'architettura proposta: la trasformazione del costo infrastrutturale da una funzione lineare a un costo fisso.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo CPU a riposo}},
+        xlabel={N. Risorse},
+        ylabel={Utilizzo CPU (millicore)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=1, xmax=22,
+        ymin=0.1, ymax=12, % Alzato per contenere il picco di Kubebuilder a 265
+        xtick={1, 5, 10, 15, 20},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=7.5cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (1,0.272)(5,1.36)(10,2.72)(15,4.08)(20,5.44)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati Func
+    \addplot[color=red, mark=triangle, thick]
+    coordinates {
+        (1,1.679)(5,3.523)(10,5.828)(15,8.133)(20,10.438)
+    };
+    \addlegendentry{EDA senza \textit{zero-scale}}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (1,3.32605)(5,3.32605)(10,3.32605)(15,3.32605)(20,3.32605)
+    };
+    \addlegendentry{EDA con \textit{zero-scale}}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di CPU (millicore) a riposo in uno scenario multi-CRD. Kubebuilder e EDA senza \textit{zero-scale} hanno un andamento O(N), mentre EDA con \textit{zero-scale} ha un andamento O(1).}
+    \label{fig:confronto-cpu-multi-crd}
+\end{figure}
+
+Osservando i consumi in stato di inattività (\textit{idle}), emerge la principale criticità del modello basato su Kubebuilder: l'allocazione statica delle risorse. Adottando un controller dedicato per ogni Custom Resource, il consumo di RAM e CPU cresce in modo strettamente lineare (O(N)) all'aumentare delle CRD installate nel cluster. Questo avviene perché ogni operatore mantiene attive le proprie connessioni e le proprie cache interne degli Informer, saturando il piano di controllo anche in totale assenza di eventi da riconciliare. 
+
+Al contrario, la soluzione event-driven esprime la sua massima efficienza architetturale affrontando il problema alla radice. Scegliendo di intercettare le modifiche ponendosi direttamente tra l'API Server di Kubernetes e il datastore etcd, la logica di watching viene delegata e consolidata in un unico componente centralizzato.
+
+Come si evince dai grafici, questa scelta progettuale comporta un investimento iniziale (baseline) più alto: per un numero ridotto di CRD (da 1 a 5), l'infrastruttura di base composta dal CRD Watcher e dal Message Broker (NATS) risulta più onerosa del controller nativo. Tuttavia, superata la soglia di intersezione, i vantaggi dello \textit{scale-to-zero} diventano schiaccianti.
+Mentre l'architettura EDA senza \textit{zero-scale} (linea rossa) continuerebbe a consumare risorse per mantenere in esecuzione i Pod delle funzioni inattive, l'applicazione della policy di \textit{scale-to-zero} di Knative (linea verde) congela l'infrastruttura. Il consumo diventa una costante piatta (O(1)), indipendente dal numero di CRD gestite.
+
+Proiettando il comportamento a 20 CRD in stato di \textit{idle}, l'architettura proposta garantisce un risparmio di Memoria superiore al 70\% (171 MiB contro i 600 MiB di Kubebuilder) e una riduzione del carico CPU di circa il 39\% (3,32 millicore contro 5,44 millicore). Questi dati certificano che il disaccoppiamento degli eventi, unito all'estinzione dei processi inattivi, risolve efficacemente il problema del resource hoarding tipico degli operatori Kubernetes su larga scala. 
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo RAM a riposo}},
+        xlabel={N. Risorse},
+        ylabel={MebiByte (MiB)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=1, xmax=22,
+        ymin=1, ymax=650, 
+        xtick={1, 5, 10, 15, 20},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=7.5cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (1,30)(5,150)(10,300)(15,450)(20,600)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati Func
+    \addplot[color=red, mark=triangle, thick]
+    coordinates {
+        (1,44)(5,84)(10,134)(15,184)(20,234)
+    };
+    \addlegendentry{EDA senza \textit{zero-scale}}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (1,171)(5,171)(10,171)(15,171)(20,171)
+    };
+    \addlegendentry{EDA con \textit{zero-scale}}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di RAM tra Kubernetes e le architetture event-driven proposte. Kubebuilder e EDA senza \textit{zero-scale} hanno un andamento O(N), mentre EDA con \textit{zero-scale} ha un andamento O(1).}
+    \label{fig:confronto-ram-multi-crd}
+\end{figure}
+
+\subsection{Batch 100 risorse: Analisi dello stress test} 
+
+Per validare la robustezza dell'architettura su larga scala, l'analisi è stata estesa simulando un ambiente di produzione sotto stress: la creazione simultanea di 100 istanze (batch) per ogni singola tipologia di CRD installata nel cluster. Al picco massimo del test (20 CRD), il sistema è stato sottoposto a un carico complessivo di $2.000$ risorse gestite simultaneamente. 
+
+In questa fase sperimentale, i test sono stati focalizzati esclusivamente sul confronto tra Kubebuilder e la soluzione \textit{event-driven} (EDA) dotata di policy \textit{scale-to-zero}. L'implementazione EDA senza \textit{\textit{zero-scale}} è stata deliberatamente esclusa dalle misurazioni attive: alla luce dei risultati ottenuti nei test in stato di \textit{\textit{idle}}, l'assenza dello scalamento automatico comporterebbe un consumo infrastrutturale fisso insostenibile per un elevato numero di CRD, rendendo tale configurazione inadatta a scenari reali e ridondante ai fini della ricerca. L'architettura centralizzata EDA mantiene un assorbimento di risorse stabile ($36,54\text{ millicore}$), assorbendo l'impatto delle molteplici code concorrenti senza variazioni di pendenza.
+
+I risultati ottenuti, illustrati nelle figure seguenti, confermano una divergenza ancora più netta e favorevole all'architettura proposta.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo CPU: Creazione 100 risorse per CRD}},
+        xlabel={N. CRD},
+        ylabel={Utilizzo CPU (millicore)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=1, xmax=22,
+        ymin=0.1, ymax=60, 
+        xtick={1, 5, 10, 15, 20},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize}, 
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=7.5cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (1,2.86)(5,14.3)(10,28.6)(15,42.9)(20,57.2)    
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (1,36.54)(5,36.54)(10,36.54)(15,36.54)(20,36.54)
+    };
+    \addlegendentry{EDA con \textit{zero-scale}}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di CPU sotto stress in uno scenario multi-CRD. Kubebuilder presenta un andamento O(N), mentre EDA con \textit{zero-scale} presenta un andamento O(1).}
+    \label{fig:confronto-cpu-multi-crd-final}
+\end{figure}
+
+L'analisi dell'utilizzo CPU (Figura \ref{fig:confronto-cpu-multi-crd-final}) evidenzia il successo della centralizzazione della logica di \textit{watching}. Kubebuilder mantiene il suo comportamento strettamente lineare: ogni operatore richiede forza computazionale per elaborare la propria coda di 100 eventi, portando il consumo cumulativo del \textit{control plane} a scalare da $2,86$ a $57,2\text{ millicore}$ nel passaggio da 1 a 20 CRD attive. 
+
+Il sistema \textit{event-driven} centralizzato, al contrario, agisce come un imbuto (\textit{funnel}) estremamente efficiente. Il CRD Watcher elabora il flusso combinato degli eventi per tutte le CRD mantenendo un consumo di CPU sorprendentemente piatto (36,54 millicore costanti). In questo bilancio computazionale, merita una menzione particolare il comportamento delle funzioni \textit{serverless}: il loro consumo aggiuntivo di CPU risulta essere di fatto nullo. Essendo allocate dinamicamente e operando unicamente \textit{on-demand}, esse smaltiscono il carico di lavoro in frazioni di millisecondo, rilasciando immediatamente la risorsa computazionale senza registrare tracce significative sul consumo aggregato. L'unico \textit{footprint} misurabile rimane dunque quello del Watcher in ricezione. Di conseguenza, sebbene l'approccio EDA risulti inizialmente meno efficiente per scenari sotto le 12 CRD simultanee, oltre questa soglia (\textit{break-even point}) l'ammortamento di questo costo fisso rende il risparmio computazionale sensibile, continuo e altamente scalabile.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo RAM: Creazione 100 risorse per CRD}},
+        xlabel={N. CRD},
+        ylabel={Memoria (MiB)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=1, xmax=22,
+        ymin=1, ymax=1000, 
+        xtick={1, 5, 10, 15, 20},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize}, 
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=7.5cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (1,45)(5,225)(10,450)(15,675)(20,900)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (1,176.7)(5,188.7)(10,203.7)(15,218.7)(20,233.7)
+    };
+    \addlegendentry{EDA con \textit{zero-scale}}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di Memoria (RAM) sotto stress in uno scenario multi-CRD. Kubebuilder presenta un andamento O(N), mentre EDA con \textit{zero-scale} presenta un andamento più controllato, che aumenta leggermente all'aumentare del numero delle risorse.}
+    \label{fig:confronto-ram-multi-crd-final}
+\end{figure}
+
+Le dinamiche inerenti all'impronta di memoria (Figura \ref{fig:confronto-ram-multi-crd-final}) sanciscono la netta superiorità della soluzione proposta in termini di scalabilità. Nello scenario con 20 CRD in elaborazione parallela (con 100 risorse ciascuna), Kubebuilder satura quasi un \textbf{intero gigabyte di RAM ($900\text{ MiB}$)}. Questa voracità è la diretta conseguenza del mantenimento di 20 Informer distinti in esecuzione concorrente, ognuno dei quali deve mantenere la propria \textit{cache} locale sincronizzata con etcd. 
+
+L'architettura EDA con \textit{\textit{zero-scale}}, d'altra parte, chiude il medesimo stress test a soli $233,7\text{ MiB}$ allocati, garantendo un \textbf{risparmio di RAM prossimo al 74\%}. A differenza del test a riposo (dove la curva risultava perfettamente piatta a $171\text{ MiB}$), durante la fase operativa si apprezza una crescita modesta e controllata della curva verde. Questo lieve \textit{overhead} è fisiologico e giustificato da due fattori operativi: il \textit{Message Broker} (NATS) deve allocare buffer di memoria temporanei per immagazzinare ed instradare il picco di $2.000$ \textit{CloudEvents}, e l'infrastruttura Knative deve istanziare dinamicamente i pod di lavoro per le CRD colpite dal traffico. Il modello EDA, pur registrando una lieve crescita dovuta all'allocazione delle code in NATS e al \textit{runtime} delle funzioni attivate, mantiene il consumo ampiamente sotto controllo. Tuttavia, non appena i messaggi vengono consumati, le funzioni scalano nuovamente a zero, restituendo la memoria al cluster e prevenendo qualsiasi scenario di saturazione cronica (OOM).
+
+\subsection{Sintesi dei risultati}
+L'analisi dello scenario multi-CRD delinea un netto divario nei trend di consumo su larga scala. Mentre l'operatore tradizionale basato su Kubebuilder evidenzia una crescita lineare dell'occupazione di memoria all'aumentare delle risorse gestite, l'architettura \textit{event-driven} ammortizza i costi iniziali del middleware mantenendo un profilo di risorse pressoché costante. Intercettando le modifiche alle CRD posizionandosi in modo trasparente tra le API di Kubernetes e lo strato \textit{etcd}, il sistema smaltisce il traffico globale tramite un unico strato di monitoraggio. Questo disaccoppiamento, unito allo \textit{scale-to-zero}, previene la saturazione del \textit{cluster} e si dimostra la soluzione vincente per superare i limiti strutturali degli operatori monolitici in ambienti ad alta densità.

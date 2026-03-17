@@ -1,0 +1,43 @@
+\section{Wasm}
+\label{sec:wasm}
+
+WebAssembly (abbreviato Wasm) è un formato di istruzioni binarie per una macchina virtuale basata su stack, creato nel 2015 e standardizzato dal W3C nel 2019.
+Wasm è progettato come target di compilazione portatile per linguaggi di programmazione, consentendo il deployment sia sul web (applicazioni client) che lato server. 
+Si tratta di un linguaggio di basso livello, simile all'Assembly, caratterizzato da un formato binario compatto che offre prestazioni quasi native. Fornisce a linguaggi come C/C++, C\# e Rust un target di compilazione ottimizzato per l'esecuzione sul Web. 
+Sebbene sia stato creato con l'intento iniziale di ottimizzare le applicazioni pesanti sul browser, ad oggi ha determinato un cambiamento paradigmatico nell'ottimizzazione delle applicazioni computazionalmente intensive, eseguite sia in ambiente Web che in contesti server-side/cloud \cite{understanding-wasm-architecture}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.1]{Immagini/wasm-diagram.png}
+    \caption{Flusso di esecuzione di WebAssembly (Wasm). Il codice sorgente viene compilato in un formato binario indipendente dalla piattaforma. Questo modulo viene poi decodificato, validato ed eseguito da un Wasm runtime, che funge da strato di astrazione permettendo al programma di essere distribuito e impacchettato nativamente per diverse architetture hardware. }
+    \label{fig:wasm}
+\end{figure}
+
+\subsection{Architettura}
+L'architettura di WebAssembly si basa su quattro principi fondamentali:
+\begin{itemize}
+    \item \textbf{Sicurezza}: il programma viene eseguito in un ambiente \textit{sandbox}, isolato dal sistema host;
+    \item \textbf{Performance}: la velocità di esecuzione è paragonabile a quella del codice nativo;
+    \item \textbf{Portabilità}: il file binario generato è indipendente dal sistema operativo e dall'architettura hardware sottostante;
+    \item \textbf{Compattezza}: il formato binario minimizza le dimensioni del file, riducendo i costi e i tempi di trasferimento.
+\end{itemize}
+
+\subsection{Vantaggi}
+\label{sec:wasm-advantages}
+I vantaggi derivanti dall'utilizzo di WebAssembly includono:
+\begin{itemize}
+    \item \textbf{Allocazione prevedibile}: assenza di pause imprevedibili dovute al garbage collector (se il linguaggio sorgente non lo prevede);
+    \item \textbf{Controllo Manuale}: gestione precisa del ciclo di vita della memoria;
+    \item \textbf{Memoria condivisa}: possibilità di operare sulla memoria lineare senza costose copie di dati nello scambio con l'host (es. JavaScript o Runtime Server);
+    \item \textbf{Sicurezza}: protezione della memoria a runtime grazie all'isolamento della sandbox.
+\end{itemize}
+
+\subsection{Wasm vs Docker}
+Sebbene Docker e l'ecosistema dei container Linux rappresentino lo standard \textit{de facto} per il cloud-native, l'introduzione di WebAssembly (Wasm) non deve essere considerata come una sostituzione, bensì come una tecnologia complementare. Docker stesso ha integrato il supporto a Wasm, permettendo agli sviluppatori di gestire moduli Wasm e container Linux all'interno dello stesso flusso di lavoro e dello stesso registro (OCI) \cite{wasm-vs-docker}.
+
+Tuttavia, dal punto di vista dell'ottimizzazione del runtime, esistono differenze strutturali profonde:
+\begin{itemize}
+    \item \textbf{Isolamento}: mentre i container Docker si affidano ai namespace e ai cgroups del kernel Linux per isolare i processi; Wasm utilizza un isolamento basato su una sandbox a livello di istruzioni. Questo permette di avviare un modulo senza l'onere di dover creare un intero ambiente operativo virtualizzato (Guest OS);
+    \item \textbf{Portabilità}: un container Docker è legato all'architettura del set di istruzioni della CPU (es. x86 vs ARM); un modulo Wasm è compilato in un bytecode universale, rendendolo eseguibile ovunque sia presente un runtime compatibile (es. WasmEdge, Wasmtime);
+    \item \textbf{Performance}: l'overhead (\textit{footprint}) di un container Linux non è dato solo dal peso dell'immagine, ma anche dalle risorse necessarie al kernel per istanziarlo; Wasm elimina gran parte di questo costo, riducendo il tempo di avvio dell'applicazione (cold start) dall'ordine dei secondi/millisecondi a quello dei microsecondi.
+\end{itemize}

@@ -1,0 +1,175 @@
+\section{Comunicazione nei Sistemi Distribuiti}
+
+Nel moderno panorama dell'ingegneria del software, l'evoluzione verso architetture distribuite e a microservizi ha reso cruciale il tema dell'interoperabilità tra sistemi eterogenei. Le strategie di comunicazione nell'IT si dividono principalmente in due macro-categorie: la \textbf{comunicazione sincrona}, che prevede un'interazione diretta e immediata tra le parti (come avviene nelle classiche chiamate API REST), e la \textbf{comunicazione asincrona}, che privilegia il disaccoppiamento temporale tra mittente e destinatario \cite{sync-vs-async-communication}.
+
+\subsection{Comunicazione sincrona}
+
+La comunicazione sincrona rappresenta il paradigma più tradizionale e intuitivo nell'interazione tra sistemi software. In questo modello, lo scambio di informazioni avviene in tempo reale e presuppone un accoppiamento temporale (\textit{temporal coupling}) stretto tra le parti coinvolte: il client (mittente) e il server (destinatario) devono essere attivi e disponibili simultaneamente affinché la transazione vada a buon fine.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/sync-communication.png}
+    \caption{Comunicazione Sincrona}
+    \label{fig:sync-communication}
+\end{figure}
+
+Il flusso tipico è il seguente:
+\begin{enumerate}
+    \item Il Client invia una richiesta al Server;
+    \item Il Client si mette in attesa della risposta (bloccante);
+    \item Il Server processa la richiesta;
+    \item Il Server invia la risposta;
+    \item Il Client riceve la risposta e riprende il funzionamento.
+\end{enumerate}
+
+L'esempio per eccellenza di comunicazione sincrona è il protocollo \textbf{HTTP} (HyperText Transfer Protocol). Le architetture REST (Representational State Transfer) e le più moderne implementazioni \textbf{gRPC} o \textbf{GraphQL} si basano prevalentemente su questo meccanismo: una chiamata API REST, ad esempio, è intrinsecamente sincrona dal punto di vista del protocollo di trasporto.
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item \textbf{Semplicità}: il modello mentale è lineare (richiesta/risposta);
+    \item \textbf{Feedback immediato}: il chiamante riceve subito conferma dell'esito dell'operazione;
+    \item \textbf{Gestione degli errori}: le eccezioni si propagano direttamente attraverso lo stack della chiamata.
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item \textbf{Accoppiamento}: il chiamante deve conoscere l'indirizzo del chiamato e ogni cambiamento nell'interfaccia influenza direttamente le parti;
+    \item \textbf{Blocco delle risorse}: il chiamante rimane in attesa durante l'elaborazione, consumando risorse (es. thread);
+    \item \textbf{Fallimenti a cascata}: se il servizio chiamato è lento o non funziona, il disservizio si propaga al chiamante;
+    \item \textbf{Accumulo di Latenza}: in una catena di chiamate tra servizi, la latenza totale è la somma delle singole latenze;
+    \item \textbf{Disponibilità ridotta}: la disponibilità complessiva del sistema è data dal prodotto della disponibilità di tutti i servizi coinvolti.
+\end{itemize}
+
+\subsubsection{Criticità nei Sistemi Distribuiti}
+Nonostante la sua diffusione, la comunicazione sincrona presenta limiti significativi nelle moderne architetture a microservizi.
+La latenza cumulativa e i fallimenti a cascata creano un "effetto domino" spesso insostenibile in sistemi complessi. Inoltre, l'accoppiamento temporale rende impossibile la comunicazione se il destinatario è momentaneamente offline o non disponibile, rendendo complesse le logiche di gestione degli errori e di retry lato client \cite{dont-use-sync-communication-for-every-case}.
+
+\subsection{Comunicazione asincrona}
+La comunicazione asincrona si basa sul disaccoppiamento del mittente dal destinatario. Il mittente pubblica un messaggio e riprende immediatamente il suo lavoro, senza attendere l'elaborazione. Il messaggio viene preso in carico da un intermediario (Message Broker) - come una coda - e il destinatario lo processa quando è pronto.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/async-communication.png}
+    \caption{Comunicazione Asincrona}
+    \label{fig:async-communication}
+\end{figure}
+
+Il flusso tipico è il seguente:
+\begin{enumerate}
+    \item Il Mittente pubblica un messaggio in una \textit{queue} o \textit{topic};
+    \item Il Mittente riceve un \verb|ack| (conferma) che il messaggio è stato depositato correttamente nel broker;
+    \item Il Mittente riprende il proprio lavoro immediatamente;
+    \item Il Destinatario, quando è disponibile, preleva i messaggi;
+    \item Il Destinatario processa il messaggio;
+    \item Il Destinatario conferma al broker di aver completato l'elaborazione con successo.
+\end{enumerate}
+
+In questo scenario, mittente e destinatario non devono essere necessariamente attivi nello stesso momento; la coda agisce da buffer temporale.
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item \textbf{Disaccoppiamento}: il mittente non necessita di informazioni sulla locazione o sullo stato del destinatario;
+    \item \textbf{Disponibilità}: se il destinatario non è disponibile, la coda trattiene il messaggio finché il servizio non torna online;
+    \item \textbf{Scalabilità}: è possibile aggiungere dinamicamente più istanze di destinatari per gestire carichi di lavoro crescenti;
+    \item \textbf{Livellamento del carico (Load Leveling)}: la coda assorbe i picchi di traffico improvvisi, permettendo ai consumatori di elaborare i messaggi a ritmo costante;
+    \item \textbf{Resilienza}: il fallimento di un servizio non blocca l'intero sistema;
+    \item \textbf{Elaborazione parallela}: più consumatori possono processare messaggi diversi contemporaneamente.
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item \textbf{Eventual Consistency}: i dati non sono immediatamente consistenti tra i vari servizi, ma lo diventano nel tempo;
+    \item \textbf{Complessità di debug}: seguire il flusso di una transazione distribuita attraverso messaggi asincroni risulta più arduo rispetto a uno stack di chiamate diretto;
+    \item \textbf{Mancanza di risposta immediata}: il mittente non sa quando (o se) il destinatario completerà l'elaborazione, a meno di implementare pattern di correlazione complessi;
+    \item \textbf{Infrastruttura}: richiede l'introduzione e la manutenzione di componenti aggiuntivi (Message Broker) nell'architettura.
+\end{itemize}
+
+\subsection{Modelli di Scambio Messaggi}
+La comunicazione asincrona non avviene in un unico modo. A seconda di come il messaggio deve essere distribuito tra i consumatori, si individuano due pattern fondamentali che determinano il comportamento dell'infrastruttura sottostante (il Message Broker) \cite{p2p-vs-pub-sub-communication}.
+
+\subsubsection{Message Queuing (Point-to-Point)}
+In questo modello, i messaggi vengono inviati a un canale specifico detto \textbf{Coda} (\textit{Queue}). Nonostante possano esserci più consumatori in ascolto sulla stessa coda per parallelizzare il lavoro, \textbf{ogni messaggio viene elaborato da un solo consumatore}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/p2p.png}
+    \caption{Comunicazione Point-to-Point}
+    \label{fig:p2p-communication}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Relazione}: 1-a-1 (tra singolo messaggio e consumatore).
+    \item \textbf{Utilizzo tipico}: Distribuzione di carichi di lavoro (\textit{Load Balancing}), esecuzione di task in background.
+    \item \textbf{Comportamento}: Una volta che un consumatore preleva il messaggio (e invia l'ack), questo viene rimosso dalla coda.
+\end{itemize}
+
+\subsubsection{Publish/Subscribe}
+In questo modello, i messaggi vengono inviati a un canale logico spesso chiamato \textbf{Topic}. A differenza delle code, qui il messaggio viene duplicato e consegnato a \textbf{tutti} i consumatori che hanno sottoscritto quel particolare topic.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/pub-sub.png}
+    \caption{Comunicazione Pub-Sub}
+    \label{fig:pub-sub-communication}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Relazione}: 1-a-N (Broadcast o Multicast).
+    \item \textbf{Utilizzo tipico}: Notifiche di eventi, aggiornamento di cache distribuite, sistemi di logging.
+    \item \textbf{Comportamento}: Il disaccoppiamento è totale; il produttore non sa nemmeno quanti consumatori (se esistono) riceveranno il dato.
+\end{itemize}
+
+Questa distinzione è cruciale poiché i moderni Message Oriented Middleware (MOM) sono progettati proprio per facilitare l'implementazione di questi pattern, astraendo la complessità della rete e garantendo la persistenza dei dati.
+
+\section{Message Oriented Middleware (MOM)}
+
+I modelli di comunicazione asincrona descritti in precedenza richiedono un'infrastruttura software dedicata che gestisca la complessità dello scambio di dati. Questa classe di software prende il nome di \textbf{Message Oriented Middleware} (MOM).
+
+Un MOM è un componente infrastrutturale che risiede tra il sistema operativo e le applicazioni distribuite, fungendo da intermediario universale. Il suo scopo principale è astrarre i dettagli della comunicazione di rete, permettendo ai componenti software di scambiarsi messaggi in modo agnostico rispetto alla localizzazione fisica, al linguaggio di programmazione o al sistema operativo della controparte \cite{mom-architecture}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/mom.png}
+    \caption{MOM}
+    \label{fig:mom}
+\end{figure}
+
+\subsection{Architettura Logica}
+
+L'architettura di un sistema basato su MOM ruota attorno a un componente centrale, spesso definito \textbf{Message Broker}. I principali attori coinvolti sono i seguenti:
+
+\begin{itemize}
+    \item \textbf{Producer (Client)}: L'applicazione che crea il messaggio e lo invia al Broker.
+    \item \textbf{Consumer (Client)}: L'applicazione che si connette al Broker per ricevere i messaggi.
+    \item \textbf{Message}: L'unità atomica di informazione. È composto tipicamente da un \textit{Header} (metadati per il routing, timestamp, priorità) e da un \textit{Payload} (il contenuto vero e proprio, es. JSON, XML, binario).
+    \item \textbf{Broker}: Il server centrale che riceve i messaggi dai produttori, li valida, li instrada verso le code o i topic appropriati e ne garantisce la consegna ai consumatori.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/message-broker.png}
+    \caption{Architettura Logica MOM}
+    \label{fig:mom-logic-architecture}
+\end{figure}
+
+
+\subsection{Caratteristiche Fondamentali}
+L'adozione di un MOM introduce funzionalità avanzate che vanno oltre il semplice passaggio di dati:
+
+\subsubsection{Persistenza e Durabilità}
+Una delle funzioni critiche di un MOM è la capacità di memorizzare i messaggi su disco (o su memorie distribuite). Se un consumatore non è disponibile al momento dell'invio, il Broker conserva il messaggio e lo consegna non appena il destinatario torna online. Questo garantisce che nessun dato vada perso anche in caso di crash dei servizi.
+
+\subsubsection{Message Delivery}
+I moderni MOM permettono di negoziare il livello di affidabilità della consegna, bilanciando performance e sicurezza dei dati. I livelli standard di QoS sono:
+
+\begin{enumerate}
+    \item \textbf{At-most-once (Fire and Forget)}: Il messaggio viene inviato una sola volta senza richiedere conferma. È il metodo più veloce ma meno affidabile (il messaggio può andare perso).
+    \item \textbf{At-least-once}: Il sistema garantisce che il messaggio arrivi a destinazione. Il consumatore deve inviare un acknowledgment (ACK). Se l'ACK non arriva, il broker reinvia il messaggio. Può causare duplicati.
+    \item \textbf{Exactly-once}: Il livello più rigoroso. Garantisce che il messaggio venga consegnato ed elaborato una e una sola volta. Richiede un overhead computazionale maggiore per gestire la deduplica.
+\end{enumerate}
+
+\subsection{Protocolli e Standard}
+Diversi protocolli sono stati sviluppati per standardizzare la comunicazione con i MOM, ognuno con specifici casi d'uso:
+\begin{itemize}
+    \item \textbf{AMQP (Advanced Message Queuing Protocol)}: Standard industriale robusto (usato da RabbitMQ) che definisce regole rigide per code, exchange e binding.
+    \item \textbf{MQTT (Message Queuing Telemetry Transport)}: Protocollo leggero pensato per l'IoT e connessioni instabili, minimizzando l'overhead di rete.
+    \item \textbf{Protocolli Proprietari/Cloud-Native}: Soluzioni moderne come \textbf{NATS} o \textbf{Apache Kafka} utilizzano protocolli custom ottimizzati per performance elevate e streaming di dati in tempo reale, distaccandosi dai modelli tradizionali per favorire throughput e scalabilità.
+\end{itemize}

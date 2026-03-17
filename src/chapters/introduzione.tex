@@ -1,0 +1,18 @@
+\chapter*{Introduzione}
+\label{chap:introduzione}
+
+\addcontentsline{toc}{chapter}{Introduzione} 
+
+L'era digitale contemporanea è caratterizzata da una migrazione massiva verso paradigmi di Cloud Computing, divenuti ormai l'infrastruttura critica su cui poggiano i servizi globali, dalle transazioni finanziarie all'erogazione di contenuti multimediali. In questo contesto, la capacità di garantire servizi sempre disponibili, scalabili e resilienti non è più un vantaggio competitivo, ma un requisito fondamentale.
+
+La complessità di questi sistemi distribuiti è cresciuta esponenzialmente con l'adozione delle architetture a microservizi. Per gestire tale complessità, Kubernetes si è imposto come standard \textit{de facto} per l'orchestrazione, spostando l'attenzione dalla gestione dei singoli server alla gestione dichiarativa delle applicazioni. Tuttavia, la semplice orchestrazione non è più sufficiente: la necessità di automatizzare le operazioni di manutenzione, aggiornamento e ripristino (le cosiddette "\textit{Day 2 Operations}") ha portato alla proliferazione di software di controllo, noti come Kubernetes Operators. Sebbene efficaci, questi componenti introducono un nuovo problema legato al consumo costante di risorse, spesso ingiustificato nei periodi di inattività. Questa dinamica pone sfide significative in termini di efficienza energetica e costi infrastrutturali.
+
+Il presente lavoro di tesi si propone di affrontare questa inefficienza esplorando l'integrazione tra il modello operativo di Kubernetes e il paradigma serverless event-driven. L'obiettivo è dimostrare come sia possibile mantenere alti livelli di automazione riducendo drasticamente l'impronta di risorse (\textit{memory footprint}) attraverso l'uso di tecnologie innovative come Knative e runtime leggeri basati su WebAssembly.
+
+Nel Capitolo 1 viene introdotto lo scenario di riferimento, analizzando l'evoluzione dal Cloud Computing classico alle moderne architetture Cloud Native, con un focus sulle problematiche di automazione e gestione delle risorse nei cluster Kubernetes.
+Nel Capitolo 2 si descrive lo stack tecnologico adottato, approfondendo il funzionamento di Kubernetes, i limiti dei runtime tradizionali e l'evoluzione del DevOps.
+Nel Capitolo 3 si approfondisce Knative e tutte le sue funzionalità, si analizza il fenomeno del cold start e quali sono le strategie per mitigarlo.
+Nel Capitolo 4 viene presentata l'architettura proposta: un Operator serverless progettato per replicare le funzionalità di un controller tradizionale, ma capace di scalare a zero quando non utilizzato, sfruttando un modello di comunicazione a eventi.
+Il Capitolo 5 illustra l'implementazione del prototipo e le strategie di ottimizzazione adottate (multi-stage build, ottimizzazione delle immagini OCI) per massimizzare le prestazioni.
+Nel Capitolo 6 si analizzano i risultati sperimentali, confrontando le metriche di latenza, consumo di memoria e stabilità sotto stress della soluzione proposta rispetto allo standard industriale (Kubebuilder).
+Il Capitolo 7, infine, trae le conclusioni del lavoro svolto, evidenziando i vantaggi ottenuti in termini di efficienza e delineando possibili sviluppi futuri verso scenari di edge computing e sostenibilità energetica.

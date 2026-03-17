@@ -1,0 +1,1952 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  16 MAR 2026 18:31
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**/Users/elgaleon/Uni/Tesi/main
+(/Users/elgaleon/Uni/Tesi/main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2024/06/29 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count196
+\c@chapter=\count197
+\c@section=\count198
+\c@subsection=\count199
+\c@subsubsection=\count266
+\c@paragraph=\count267
+\c@subparagraph=\count268
+\c@figure=\count269
+\c@table=\count270
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen141
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2025/02/14 v25.4 The multilingual framework for pdfLaTeX, LuaLaTeX and XeLaTeX
+\babel@savecnt=\count271
+\U@D=\dimen142
+\l@unhyphenated=\language90
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count272
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/babel-italian/italian.ldf
+Language: italian 2024/10/10 v.1.5.01 Italian support for the babel system
+\it@lettering=\count273
+\it@doublequoteactive=\count274
+\it@ISOcompliance=\count275
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/babel/locale/it/babel-italian.tex
+Package babel Info: Importing font and identification data for italian
+(babel)             from babel-it.ini. Reported on input line 11.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count276
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/newlfont.sty
+Package: newlfont 1998/08/17 v2.2m Standard LaTeX package
+LaTeX Info: Redefining \em on input line 57.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/base/latexsym.sty
+Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2024/06/23 v1.3e Standard LaTeX Color (DPC)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+\lst@mode=\count277
+\lst@gtempboxa=\box52
+\lst@token=\toks18
+\lst@length=\count278
+\lst@currlwidth=\dimen143
+\lst@column=\count279
+\lst@pos=\count280
+\lst@lostspace=\dimen144
+\lst@width=\dimen145
+\lst@newlines=\count281
+\lst@lineno=\count282
+\lst@maxwidth=\dimen146
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+\c@lstnumber=\count283
+\lst@skipnumbers=\count284
+\lst@framebox=\box53
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2024/09/23 1.10c listings configuration
+))
+Package: listings 2024/09/23 1.10c (Carsten Heinz)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/courier.sty
+Package: courier 2020/03/25 PSNFSS-v9.3 (WaS) 
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/chngcntr/chngcntr.sty
+Package: chngcntr 2018/04/09 v1.1a change counter resetting
+Package chngcntr Info: \counterwithout already defined.
+(chngcntr)             Quitting chngcntr on input line 21.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count285
+\float@exts=\toks19
+\float@box=\box54
+\@float@everytoks=\toks20
+\@floatcapt=\box55
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks21
+\inpenc@posthook=\toks22
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+)
+\Gin@req@height=\dimen147
+\Gin@req@width=\dimen148
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count286
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen149
+\Hy@linkcounter=\count287
+\Hy@pagecounter=\count288
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count289
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count290
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen150
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count291
+\Field@Width=\dimen151
+\Fld@charsize=\dimen152
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count292
+\c@Item=\count293
+\c@Hfootnote=\count294
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-11-05 v7.01l Hyperref driver for pdfTeX
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
+with kernel methods
+)
+\Fld@listcount=\count295
+\c@bookmark@seq@number=\count296
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 285.
+)
+\Hy@SectionHShift=\skip51
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2025-02-27 v3.4.6 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count297
+\l__siunitx_number_exponent_fixed_int=\count298
+\l__siunitx_number_min_decimal_int=\count299
+\l__siunitx_number_min_integer_int=\count300
+\l__siunitx_number_round_precision_int=\count301
+\l__siunitx_number_lower_threshold_int=\count302
+\l__siunitx_number_upper_threshold_int=\count303
+\l__siunitx_number_group_first_int=\count304
+\l__siunitx_number_group_size_int=\count305
+\l__siunitx_number_group_minimum_int=\count306
+\l__siunitx_angle_tmp_dim=\dimen153
+\l__siunitx_angle_marker_box=\box56
+\l__siunitx_angle_unit_box=\box57
+\l__siunitx_compound_count_int=\count307
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks23
+\ex@=\dimen154
+))
+\l__siunitx_table_tmp_box=\box58
+\l__siunitx_table_tmp_dim=\dimen155
+\l__siunitx_table_column_width_dim=\dimen156
+\l__siunitx_table_integer_box=\box59
+\l__siunitx_table_decimal_box=\box60
+\l__siunitx_table_uncert_box=\box61
+\l__siunitx_table_before_box=\box62
+\l__siunitx_table_after_box=\box63
+\l__siunitx_table_before_dim=\dimen157
+\l__siunitx_table_carry_dim=\dimen158
+\l__siunitx_unit_tmp_int=\count308
+\l__siunitx_unit_position_int=\count309
+\l__siunitx_unit_total_int=\count310
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen159
+\ar@mcellbox=\box64
+\extrarowheight=\dimen160
+\NC@list=\toks24
+\extratabsurround=\skip52
+\backup@length=\skip53
+\ar@cellbox=\box65
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2024/03/21 v3.20 programmable bibliographies (PK/MW)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count311
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@tabx@nest=\count312
+\c@listtotal=\count313
+\c@listcount=\count314
+\c@liststart=\count315
+\c@liststop=\count316
+\c@citecount=\count317
+\c@citetotal=\count318
+\c@multicitecount=\count319
+\c@multicitetotal=\count320
+\c@instcount=\count321
+\c@maxnames=\count322
+\c@minnames=\count323
+\c@maxitems=\count324
+\c@minitems=\count325
+\c@citecounter=\count326
+\c@maxcitecounter=\count327
+\c@savedcitecounter=\count328
+\c@uniquelist=\count329
+\c@uniquename=\count330
+\c@refsection=\count331
+\c@refsegment=\count332
+\c@maxextratitle=\count333
+\c@maxextratitleyear=\count334
+\c@maxextraname=\count335
+\c@maxextradate=\count336
+\c@maxextraalpha=\count337
+\c@abbrvpenalty=\count338
+\c@highnamepenalty=\count339
+\c@lownamepenalty=\count340
+\c@maxparens=\count341
+\c@parenlevel=\count342
+\blx@tempcnta=\count343
+\blx@tempcntb=\count344
+\blx@tempcntc=\count345
+\c@blx@maxsection=\count346
+\blx@maxsegment@0=\count347
+\blx@notetype=\count348
+\blx@parenlevel@text=\count349
+\blx@parenlevel@foot=\count350
+\blx@sectionciteorder@0=\count351
+\blx@sectionciteorderinternal@0=\count352
+\blx@entrysetcounter=\count353
+\blx@biblioinstance=\count354
+\labelnumberwidth=\skip54
+\labelalphawidth=\skip55
+\biblabelsep=\skip56
+\bibitemsep=\skip57
+\bibnamesep=\skip58
+\bibinitsep=\skip59
+\bibparsep=\skip60
+\bibhang=\skip61
+\blx@bcfin=\read3
+\blx@bcfout=\write3
+\blx@langwohyphens=\language91
+\c@mincomprange=\count355
+\c@maxcomprange=\count356
+\c@mincompwidth=\count357
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2024/03/21 v3.20 biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count358
+\c@savedafterword=\count359
+\c@annotator=\count360
+\c@savedannotator=\count361
+\c@author=\count362
+\c@savedauthor=\count363
+\c@bookauthor=\count364
+\c@savedbookauthor=\count365
+\c@commentator=\count366
+\c@savedcommentator=\count367
+\c@editor=\count368
+\c@savededitor=\count369
+\c@editora=\count370
+\c@savededitora=\count371
+\c@editorb=\count372
+\c@savededitorb=\count373
+\c@editorc=\count374
+\c@savededitorc=\count375
+\c@foreword=\count376
+\c@savedforeword=\count377
+\c@holder=\count378
+\c@savedholder=\count379
+\c@introduction=\count380
+\c@savedintroduction=\count381
+\c@namea=\count382
+\c@savednamea=\count383
+\c@nameb=\count384
+\c@savednameb=\count385
+\c@namec=\count386
+\c@savednamec=\count387
+\c@translator=\count388
+\c@savedtranslator=\count389
+\c@shortauthor=\count390
+\c@savedshortauthor=\count391
+\c@shorteditor=\count392
+\c@savedshorteditor=\count393
+\c@labelname=\count394
+\c@savedlabelname=\count395
+\c@institution=\count396
+\c@savedinstitution=\count397
+\c@lista=\count398
+\c@savedlista=\count399
+\c@listb=\count400
+\c@savedlistb=\count401
+\c@listc=\count402
+\c@savedlistc=\count403
+\c@listd=\count404
+\c@savedlistd=\count405
+\c@liste=\count406
+\c@savedliste=\count407
+\c@listf=\count408
+\c@savedlistf=\count409
+\c@location=\count410
+\c@savedlocation=\count411
+\c@organization=\count412
+\c@savedorganization=\count413
+\c@origlocation=\count414
+\c@savedoriglocation=\count415
+\c@origpublisher=\count416
+\c@savedorigpublisher=\count417
+\c@publisher=\count418
+\c@savedpublisher=\count419
+\c@language=\count420
+\c@savedlanguage=\count421
+\c@origlanguage=\count422
+\c@savedoriglanguage=\count423
+\c@pageref=\count424
+\c@savedpageref=\count425
+\shorthandwidth=\skip62
+\shortjournalwidth=\skip63
+\shortserieswidth=\skip64
+\shorttitlewidth=\skip65
+\shortauthorwidth=\skip66
+\shorteditorwidth=\skip67
+\locallabelnumberwidth=\skip68
+\locallabelalphawidth=\skip69
+\localshorthandwidth=\skip70
+\localshortjournalwidth=\skip71
+\localshortserieswidth=\skip72
+\localshorttitlewidth=\skip73
+\localshortauthorwidth=\skip74
+\localshorteditorwidth=\skip75
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load BibTeX backend compatibility...
+Package biblatex Info: ... file 'blx-bibtex.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-bibtex.def
+File: blx-bibtex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
+
+
+Package biblatex Warning: Using fall-back bibtex backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
+\c@textcitecount=\count426
+\c@textcitetotal=\count427
+\c@textcitemaxnames=\count428
+\c@biburlbigbreakpenalty=\count429
+\c@biburlbreakpenalty=\count430
+\c@biburlnumpenalty=\count431
+\c@biburlucpenalty=\count432
+\c@biburllcpenalty=\count433
+\biburlbigskip=\muskip18
+\biburlnumskip=\muskip19
+\biburlucskip=\muskip20
+\biburllcskip=\muskip21
+\c@smartand=\count434
+)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count435
+\c@bbx:relatedtotal=\count436
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2024/03/21 v3.20 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-01-18 L3 programming layer (loader) 
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count437
+\l__pdf_internal_box=\box66
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2025-01-18 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2024-08-16 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2024/03/21 v3.20 expl3 case changing code for biblatex
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
+\csq@reset=\count438
+\csq@gtype=\count439
+\csq@glevel=\count440
+\csq@qlevel=\count441
+\csq@maxlvl=\count442
+\csq@tshold=\count443
+\csq@ltx@everypar=\toks25
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+LaTeX Info: Redefining \color on input line 762.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/minted/minted.sty
+Package: minted 2025/03/06 v3.6.0 Yet another Pygments shim for LaTeX
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/catchfile/catchfile.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/fvextra/fvextra.sty
+Package: fvextra 2025/03/04 v1.12.0 fvextra - extensions and patches for fancyvrb
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2024/01/20 4.5c verbatim text (tvz,hv)
+\FV@CodeLineNo=\count444
+\FV@InFile=\read4
+\FV@TabBox=\box67
+\c@FancyVerbLine=\count445
+\FV@StepNumber=\count446
+\FV@OutFile=\write4
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/upquote/upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbatim
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/lineno/lineno.sty
+Package: lineno 2025/01/29 line numbers on paragraphs v5.4
+\linenopenalty=\count447
+\output=\toks26
+\linenoprevgraf=\count448
+\linenumbersep=\dimen161
+\linenumberwidth=\dimen162
+\c@linenumber=\count449
+\c@pagewiselinenumber=\count450
+\c@LN@truepage=\count451
+\c@internallinenumber=\count452
+\c@internallinenumbers=\count453
+\quotelinenumbersep=\dimen163
+\bframerule=\dimen164
+\bframesep=\dimen165
+\bframebox=\box68
+
+
+LaTeX Warning: Command \@parboxrestore  has changed.
+               Check if current package is valid.
+
+LaTeX Info: Redefining \\ on input line 3187.
+)
+
+Package fvextra Warning: csquotes should be loaded after fvextra, to avoid a warning from the lineno package on input line 37.
+
+\c@FancyVerbWriteLine=\count454
+\c@FancyVerbBufferLine=\count455
+\c@FV@TrueTabGroupLevel=\count456
+\c@FV@TrueTabCounter=\count457
+\FV@TabBox@Group=\box69
+\FV@bgcolorstructbox=\box70
+\FV@TmpLength=\skip76
+\c@FV@HighlightLinesStart=\count458
+\c@FV@HighlightLinesStop=\count459
+\FV@LoopCount=\count460
+\FV@NCharsBox=\box71
+\FV@BreakIndent=\dimen166
+\FV@BreakIndentNChars=\count461
+\FV@BreakSymbolSepLeft=\dimen167
+\FV@BreakSymbolSepLeftNChars=\count462
+\FV@BreakSymbolSepRight=\dimen168
+\FV@BreakSymbolSepRightNChars=\count463
+\FV@BreakSymbolIndentLeft=\dimen169
+\FV@BreakSymbolIndentLeftNChars=\count464
+\FV@BreakSymbolIndentRight=\dimen170
+\FV@BreakSymbolIndentRightNChars=\count465
+\c@FancyVerbLineBreakLast=\count466
+\FV@LineBox=\box72
+\FV@LineIndentBox=\box73
+\c@FV@BreakBufferDepth=\count467
+\FV@LineWidth=\dimen171
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
+Package: latex2pydata 2025/03/03 v0.5.0 latex2pydata - write data to file in Python literal format
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks27
+\pgfkeys@temptoks=\toks28
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks29
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks30
+\pgfopts@list@add@b@toks=\toks31
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+\c@minted@FancyVerbLineTemp=\count468
+\@float@every@listing=\toks32
+\c@listing=\count469
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/svg/svg.sty
+Package: svg 2020/11/26 v2.02k (include SVG pictures)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2024/10/24 v3.43 KOMA-Script package (KOMA-Script-independent basics and keyval usage)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2024/10/24 v3.43 KOMA-Script package (file load hooks)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2024/10/24 v3.43 KOMA-Script package (using LaTeX hooks)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2024/10/24 v3.43 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line 370.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+)
+\c@svg@param@lastpage=\count470
+\svg@box=\box74
+\c@svg@param@currpage=\count471
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/transparent/transparent.sty
+Package: transparent 2022-10-27 v1.5 Transparency with color stacks
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/transparent/transparent-nometadata.sty
+Package: transparent-nometadata 2022-10-27 v1.5 Transparency via pdfTeX's color stack (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks33
+\pgfutil@tempdima=\dimen172
+\pgfutil@tempdimb=\dimen173
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box75
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+\pgf@x=\dimen174
+\pgf@y=\dimen175
+\pgf@xa=\dimen176
+\pgf@ya=\dimen177
+\pgf@xb=\dimen178
+\pgf@yb=\dimen179
+\pgf@xc=\dimen180
+\pgf@yc=\dimen181
+\pgf@xd=\dimen182
+\pgf@yd=\dimen183
+\w@pgf@writea=\write5
+\r@pgf@reada=\read5
+\c@pgf@counta=\count472
+\c@pgf@countb=\count473
+\c@pgf@countc=\count474
+\c@pgf@countd=\count475
+\t@pgf@toka=\toks34
+\t@pgf@tokb=\toks35
+\t@pgf@tokc=\toks36
+\pgf@sys@id@count=\count476
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count477
+\pgfsyssoftpath@bigbuffer@items=\count478
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgfplots/pgfplots.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen184
+\pgfmath@count=\count479
+\pgfmath@box=\box76
+\pgfmath@toks=\toks37
+\pgfmath@stack@operand=\toks38
+\pgfmath@stack@operation=\toks39
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count480
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen185
+\pgf@picmaxx=\dimen186
+\pgf@picminy=\dimen187
+\pgf@picmaxy=\dimen188
+\pgf@pathminx=\dimen189
+\pgf@pathmaxx=\dimen190
+\pgf@pathminy=\dimen191
+\pgf@pathmaxy=\dimen192
+\pgf@xx=\dimen193
+\pgf@xy=\dimen194
+\pgf@yx=\dimen195
+\pgf@yy=\dimen196
+\pgf@zx=\dimen197
+\pgf@zy=\dimen198
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen199
+\pgf@path@lasty=\dimen256
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen257
+\pgf@shorten@start@additional=\dimen258
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box77
+\pgf@hbox=\box78
+\pgf@layerbox@main=\box79
+\pgf@picture@serial@count=\count481
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen259
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen260
+\pgf@pt@y=\dimen261
+\pgf@pt@temp=\dimen262
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen263
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen264
+\pgf@sys@shading@range@num=\count482
+\pgf@shadingcount=\count483
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box80
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box81
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen265
+\pgf@nodesepend=\dimen266
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen267
+\pgffor@skip=\dimen268
+\pgffor@stack=\toks40
+\pgffor@toks=\toks41
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count484
+\pgfplotmarksize=\dimen269
+)
+\tikz@lastx=\dimen270
+\tikz@lasty=\dimen271
+\tikz@lastxsaved=\dimen272
+\tikz@lastysaved=\dimen273
+\tikz@lastmovetox=\dimen274
+\tikz@lastmovetoy=\dimen275
+\tikzleveldistance=\dimen276
+\tikzsiblingdistance=\dimen277
+\tikz@figbox=\box82
+\tikz@figbox@bg=\box83
+\tikz@tempbox=\box84
+\tikz@tempbox@bg=\box85
+\tikztreelevel=\count485
+\tikznumberofchildren=\count486
+\tikznumberofcurrentchild=\count487
+\tikz@fig@count=\count488
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count489
+\pgfmatrixcurrentcolumn=\count490
+\pgf@matrix@numberofcolumns=\count491
+)
+\tikz@expandcount=\count492
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks42
+\t@pgfplots@tokb=\toks43
+\t@pgfplots@tokc=\toks44
+\pgfplots@tmpa=\dimen278
+\c@pgfplots@coordindex=\count493
+\c@pgfplots@scanlineindex=\count494
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_loader.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks45
+\t@pgf@tokb=\toks46
+\t@pgf@tokc=\toks47
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructure.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructureext.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count495
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.tex
+\c@pgfplotstable@counta=\count496
+\t@pgfplotstable@a=\toks48
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count497
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen279
+\pgfdecoratedremainingdistance=\dimen280
+\pgfdecoratedinputsegmentcompleteddistance=\dimen281
+\pgfdecoratedinputsegmentremainingdistance=\dimen282
+\pgf@decorate@distancetomove=\dimen283
+\pgf@decorate@repeatstate=\count498
+\pgfdecorationsegmentamplitude=\dimen284
+\pgfdecorationsegmentlength=\dimen285
+)
+\tikz@lib@dec@box=\box86
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count499
+\pgfplots@xmin@reg=\dimen286
+\pgfplots@xmax@reg=\dimen287
+\pgfplots@ymin@reg=\dimen288
+\pgfplots@ymax@reg=\dimen289
+\pgfplots@zmin@reg=\dimen290
+\pgfplots@zmax@reg=\dimen291
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf-pie/pgf-pie.sty
+Package: pgf-pie 2022/06/14 v0.7 Some LaTeX macros for pie chart by using PGF/Tikz package.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf-pie/tikzlibrarypie.code.tex (/usr/local/texlive/2025/texmf-dist/tex/latex/carlisle/scalefnt.sty)
+\pgfpie@angleEnd=\dimen292
+\pgfpie@explodeLength=\count500
+\pgfpie@colorLength=\count501
+\pgfpie@sliceLength=\count502
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks49
+\verbatim@line=\toks50
+\verbatim@in@stream=\read6
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen293
+\captionmargin=\dimen294
+\caption@leftmargin=\dimen295
+\caption@rightmargin=\dimen296
+\caption@width=\dimen297
+\caption@indent=\dimen298
+\caption@parindent=\dimen299
+\caption@hangindent=\dimen300
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count503
+\c@continuedfloat=\count504
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count505
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count506
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.statistics.code.tex)
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'italian'.
+ (./main.aux (./frontespizio.aux))
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Info: Redefining \it@ocap on input line 39.
+LaTeX Info: Redefining \it@ccap on input line 39.
+ (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count507
+\scratchdimen=\dimen301
+\scratchbox=\box87
+\nofMPsegments=\count508
+\nofMParguments=\count509
+\everyMPshowfont=\toks51
+\MPscratchCnt=\count510
+\MPscratchDim=\dimen302
+\MPnumerator=\count511
+\makeMPintoPDFobject=\count512
+\everyMPtoPDFconversion=\toks52
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+\c@lstlisting=\count513
+Package hyperref Info: Link coloring OFF on input line 39.
+ (./main.out) (./main.out)
+\@outlinefile=\write6
+\openout6 = `main.out'.
+
+Package translations Info: no dictionary file `translations-basic-dictionary-italian.trsl' found. on input line 39.
+Package biblatex Info: Trying to load language 'italian'...
+Package biblatex Info: ... file 'italian.lbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/lbx/italian.lbx
+File: italian.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Data encoding 'utf8' specified.
+(biblatex)             No need to reencode data.
+\openout3 = `main-blx.bib'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main.bbl' found.
+ (./main.bbl)
+Package biblatex Info: Reference section=0 on input line 39.
+Package biblatex Info: Reference segment=0 on input line 39.
+
+
+Package pgfplots Warning: running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into your preamble.
+ on input line 39.
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+\openout2 = `frontespizio.aux'.
+
+(./frontespizio.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 8.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 8.
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 8.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/base/ulasy.fd
+File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
+)
+
+[1
+
+
+{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (./abstract.tex)
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.44 \clearpage
+                [1
+
+
+
+] (./main.toc
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 5.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 5.
+
+
+[2
+
+
+]
+
+[3]
+
+[4])
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+ (./src/chapters/introduzione.tex
+
+[5]) (./src/chapters/background.tex
+
+[6
+
+]
+
+[7]
+Capitolo 1.
+(./src/introduzione/cloud_computing.tex
+<Immagini/cloud_computing.png, id=590, 1072.005pt x 790.955pt>
+File: Immagini/cloud_computing.png Graphic file (type png)
+<use Immagini/cloud_computing.png>
+Package pdftex.def Info: Immagini/cloud_computing.png  used on input line 9.
+(pdftex.def)             Requested size: 268.0006pt x 197.73827pt.
+
+
+[8
+
+]
+
+[9{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./Immagini/cloud_computing.png>]
+<Immagini/iaas-paas-saas.png, id=608, 1644.1425pt x 1049.9225pt>
+File: Immagini/iaas-paas-saas.png Graphic file (type png)
+<use Immagini/iaas-paas-saas.png>
+Package pdftex.def Info: Immagini/iaas-paas-saas.png  used on input line 49.
+(pdftex.def)             Requested size: 411.03462pt x 262.47998pt.
+)
+
+[10] (./src/introduzione/serverless_computing.tex
+
+[11 <./Immagini/iaas-paas-saas.png>]
+
+[12]) (./src/introduzione/faas.tex
+
+[13]
+<Immagini/faas.png, id=649, 492.84125pt x 308.15125pt>
+File: Immagini/faas.png Graphic file (type png)
+<use Immagini/faas.png>
+Package pdftex.def Info: Immagini/faas.png  used on input line 8.
+(pdftex.def)             Requested size: 246.42001pt x 154.07524pt.
+
+
+[14 <./Immagini/faas.png>]
+
+[15]) (./src/introduzione/deployment_applicazioni.tex
+
+[16]
+
+[17]
+<Immagini/vm-vs-container.png, id=690, 1082.0425pt x 408.52625pt>
+File: Immagini/vm-vs-container.png Graphic file (type png)
+<use Immagini/vm-vs-container.png>
+Package pdftex.def Info: Immagini/vm-vs-container.png  used on input line 39.
+(pdftex.def)             Requested size: 432.80933pt x 163.4076pt.
+
+
+[18]
+
+[19 <./Immagini/vm-vs-container.png>]
+<Immagini/Docker.png, id=713, 2055.68pt x 1051.93pt>
+File: Immagini/Docker.png Graphic file (type png)
+<use Immagini/Docker.png>
+Package pdftex.def Info: Immagini/Docker.png  used on input line 70.
+(pdftex.def)             Requested size: 256.95937pt x 131.49092pt.
+
+
+[20]
+
+[21 <./Immagini/Docker.png>]
+<Immagini/devops-lifecycle.jpeg, id=735, 642.4pt x 361.35pt>
+File: Immagini/devops-lifecycle.jpeg Graphic file (type jpg)
+<use Immagini/devops-lifecycle.jpeg>
+Package pdftex.def Info: Immagini/devops-lifecycle.jpeg  used on input line 100.
+(pdftex.def)             Requested size: 449.67694pt x 252.94327pt.
+
+
+[22]
+
+[23 <./Immagini/devops-lifecycle.jpeg>]
+
+[24]
+
+[25]
+
+[26])) (./src/chapters/software.tex
+
+[27]
+Capitolo 2.
+(./src/software/kubernetes.tex
+
+[28
+
+]
+<Immagini/kubernetes-cluster.png, id=783, 4336.2pt x 1980.198pt>
+File: Immagini/kubernetes-cluster.png Graphic file (type png)
+<use Immagini/kubernetes-cluster.png>
+Package pdftex.def Info: Immagini/kubernetes-cluster.png  used on input line 23.
+(pdftex.def)             Requested size: 433.6454pt x 198.0314pt.
+
+
+[29]
+
+[30 <./Immagini/kubernetes-cluster.png>]
+
+[31]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 61.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+
+[32{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+<Immagini/kubernetes-controller.png, id=810, 2129.9575pt x 1124.2pt>
+File: Immagini/kubernetes-controller.png Graphic file (type png)
+<use Immagini/kubernetes-controller.png>
+Package pdftex.def Info: Immagini/kubernetes-controller.png  used on input line 73.
+(pdftex.def)             Requested size: 425.98396pt x 224.83601pt.
+
+
+[33 <./Immagini/kubernetes-controller.png>]
+
+[34]
+
+[35]) (./src/software/k3s.tex
+
+[36]
+<Immagini/k3s-architecture.jpg, id=842, 1606.0pt x 928.46875pt>
+File: Immagini/k3s-architecture.jpg Graphic file (type jpg)
+<use Immagini/k3s-architecture.jpg>
+Package pdftex.def Info: Immagini/k3s-architecture.jpg  used on input line 10.
+(pdftex.def)             Requested size: 401.49902pt x 232.11662pt.
+
+
+[37 <./Immagini/k3s-architecture.jpg>]) (./src/software/kubebuilder.tex
+
+[38]
+<Immagini/kubebuilder-architecture.png, id=856, 584.1825pt x 522.95375pt>
+File: Immagini/kubebuilder-architecture.png Graphic file (type png)
+<use Immagini/kubebuilder-architecture.png>
+Package pdftex.def Info: Immagini/kubebuilder-architecture.png  used on input line 14.
+(pdftex.def)             Requested size: 438.13579pt x 392.21434pt.
+
+
+[39 <./Immagini/kubebuilder-architecture.png>]) (./src/software/cloudevents.tex
+
+[40]
+
+[41]) (./src/software/nats.tex
+
+[42]
+<Immagini/nats-pub-sub.png, id=888, 495.8525pt x 128.48pt>
+File: Immagini/nats-pub-sub.png Graphic file (type png)
+<use Immagini/nats-pub-sub.png>
+Package pdftex.def Info: Immagini/nats-pub-sub.png  used on input line 27.
+(pdftex.def)             Requested size: 247.92564pt x 64.23984pt.
+
+
+[43]
+
+[44 <./Immagini/nats-pub-sub.png>]
+Overfull \hbox (4.95262pt too wide) in paragraph at lines 64--65
+[]\T1/cmr/bx/n/12 File Sto-ra-ge\T1/cmr/m/n/12 : I mes-sag-gi so-no scrit-ti su di-sco in mo-do se-quen-zia-le (Log-Structured).
+ []
+
+
+
+[45]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 77.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 77.
+) (./src/software/wasm.tex
+<Immagini/wasm-diagram.png, id=916, 2890.8pt x 1517.67pt>
+File: Immagini/wasm-diagram.png Graphic file (type png)
+<use Immagini/wasm-diagram.png>
+Package pdftex.def Info: Immagini/wasm-diagram.png  used on input line 11.
+(pdftex.def)             Requested size: 289.09694pt x 151.77588pt.
+
+
+[46]
+
+[47 <./Immagini/wasm-diagram.png (PNG copy)>]) (./src/software/prometheus.tex
+
+[48]
+
+[49]
+<Immagini/prometheus-architecture.png, id=947, 654.445pt x 385.44pt>
+File: Immagini/prometheus-architecture.png Graphic file (type png)
+<use Immagini/prometheus-architecture.png>
+Package pdftex.def Info: Immagini/prometheus-architecture.png  used on input line 36.
+(pdftex.def)             Requested size: 392.67003pt x 231.26578pt.
+
+
+[50]
+
+[51 <./Immagini/prometheus-architecture.png>]) (./src/software/grafana.tex
+<Immagini/grafana-dashboard.png, id=959, 782.925pt x 437.38406pt>
+File: Immagini/grafana-dashboard.png Graphic file (type png)
+<use Immagini/grafana-dashboard.png>
+Package pdftex.def Info: Immagini/grafana-dashboard.png  used on input line 9.
+(pdftex.def)             Requested size: 391.46155pt x 218.69148pt.
+
+
+[52]) (./src/software/helm.tex
+
+[53 <./Immagini/grafana-dashboard.png>]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 15.
+
+
+[54])) (./src/chapters/knative.tex
+
+[55]
+Capitolo 3.
+
+Underfull \hbox (badness 10000) in paragraph at lines 4--6
+
+ []
+
+
+
+[56
+
+]
+<Immagini/knative-architecture.png, id=1011, 805.0075pt x 432.61626pt>
+File: Immagini/knative-architecture.png Graphic file (type png)
+<use Immagini/knative-architecture.png>
+Package pdftex.def Info: Immagini/knative-architecture.png  used on input line 24.
+(pdftex.def)             Requested size: 402.50278pt x 216.3076pt.
+
+
+[57]
+
+[58 <./Immagini/knative-architecture.png>] (./src/knative/serving.tex
+<Immagini/knative-serving.png, id=1024, 557.08125pt x 431.6125pt>
+File: Immagini/knative-serving.png Graphic file (type png)
+<use Immagini/knative-serving.png>
+Package pdftex.def Info: Immagini/knative-serving.png  used on input line 8.
+(pdftex.def)             Requested size: 278.53995pt x 215.80571pt.
+
+
+[59]
+
+[60 <./Immagini/knative-serving.png>]
+<Immagini/knative-serving-architecture.png, id=1038, 652.4375pt x 616.3025pt>
+File: Immagini/knative-serving-architecture.png Graphic file (type png)
+<use Immagini/knative-serving-architecture.png>
+Package pdftex.def Info: Immagini/knative-serving-architecture.png  used on input line 37.
+(pdftex.def)             Requested size: 326.21794pt x 308.1505pt.
+
+
+[61]
+
+[62 <./Immagini/knative-serving-architecture.png>]
+<Immagini/knative-request-flow.png, id=1050, 941.5175pt x 437.635pt>
+File: Immagini/knative-request-flow.png Graphic file (type png)
+<use Immagini/knative-request-flow.png>
+Package pdftex.def Info: Immagini/knative-request-flow.png  used on input line 56.
+(pdftex.def)             Requested size: 376.60033pt x 175.05089pt.
+
+
+[63 <./Immagini/knative-request-flow.png>]
+
+[64]) (./src/knative/eventing.tex
+<Immagini/knative-eventing.png, id=1071, 423.5825pt x 469.755pt>
+File: Immagini/knative-eventing.png Graphic file (type png)
+<use Immagini/knative-eventing.png>
+Package pdftex.def Info: Immagini/knative-eventing.png  used on input line 11.
+(pdftex.def)             Requested size: 211.79073pt x 234.87692pt.
+
+
+[65]
+
+[66 <./Immagini/knative-eventing.png>]
+
+[67]) (./src/knative/func.tex
+
+[68]
+<Immagini/func-architecture.png, id=1098, 682.55pt x 336.25626pt>
+File: Immagini/func-architecture.png Graphic file (type png)
+<use Immagini/func-architecture.png>
+Package pdftex.def Info: Immagini/func-architecture.png  used on input line 16.
+(pdftex.def)             Requested size: 409.53316pt x 201.75531pt.
+
+
+[69 <./Immagini/func-architecture.png>]
+<Immagini/knative-function.png, id=1105, 629.35126pt x 473.77pt>
+File: Immagini/knative-function.png Graphic file (type png)
+<use Immagini/knative-function.png>
+Package pdftex.def Info: Immagini/knative-function.png  used on input line 27.
+(pdftex.def)             Requested size: 314.67485pt x 236.88441pt.
+
+
+[70 <./Immagini/knative-function.png>]
+
+[71]
+Overfull \hbox (1.65489pt too wide) in paragraph at lines 64--65
+\T1/cmr/m/n/12 Le fun-zio-ni sup-por-ta-no mol-te-pli-ci lin-guag-gi di pro-gram-ma-zio-ne tra-mi-te i \T1/cmr/m/it/12 Lan-gua-ge Packs\T1/cmr/m/n/12 : 
+ []
+
+)) (./src/chapters/analisi_progetto.tex
+
+[72]
+
+[73]
+Capitolo 4.
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--5
+
+ []
+
+(./src/analisi_progetto/scopo.tex
+
+[74
+
+]
+<Immagini/application-flow-diagram.png, id=1137, 2049.6575pt x 1262.7175pt>
+File: Immagini/application-flow-diagram.png Graphic file (type png)
+<use Immagini/application-flow-diagram.png>
+Package pdftex.def Info: Immagini/application-flow-diagram.png  used on input line 12.
+(pdftex.def)             Requested size: 409.92424pt x 252.53903pt.
+) (./src/analisi_progetto/architettura.tex
+
+[75 <./Immagini/application-flow-diagram.png>]
+<Immagini/cluster-infrastructure.png, id=1145, 2049.6575pt x 1258.7025pt>
+File: Immagini/cluster-infrastructure.png Graphic file (type png)
+<use Immagini/cluster-infrastructure.png>
+Package pdftex.def Info: Immagini/cluster-infrastructure.png  used on input line 12.
+(pdftex.def)             Requested size: 358.69543pt x 220.27623pt.
+
+
+[76 <./Immagini/cluster-infrastructure.png>]) (./src/analisi_progetto/kubebuilder.tex
+
+[77]
+<Immagini/kubebuilder-flow-diagram.png, id=1159, 1123.19624pt x 1256.695pt>
+File: Immagini/kubebuilder-flow-diagram.png Graphic file (type png)
+<use Immagini/kubebuilder-flow-diagram.png>
+Package pdftex.def Info: Immagini/kubebuilder-flow-diagram.png  used on input line 12.
+(pdftex.def)             Requested size: 308.87135pt x 345.58261pt.
+
+
+[78]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 21.
+
+
+[79 <./Immagini/kubebuilder-flow-diagram.png>]) (./src/analisi_progetto/knative.tex
+<Immagini/knative-flow-diagram.png, id=1180, 382.42876pt x 926.46124pt>
+File: Immagini/knative-flow-diagram.png Graphic file (type png)
+<use Immagini/knative-flow-diagram.png>
+Package pdftex.def Info: Immagini/knative-flow-diagram.png  used on input line 8.
+(pdftex.def)             Requested size: 172.09134pt x 416.9037pt.
+
+
+[80]
+
+[81 <./Immagini/knative-flow-diagram.png>]
+
+[82]
+
+[83]
+
+[84]
+
+[85]
+
+[86]
+
+[87]
+
+[88]) (./src/analisi_progetto/metodologia_test_strumentazione.tex (./src/analisi_progetto/modello_misurazione.tex
+
+[89]
+
+[90]
+<Immagini/kubebuilder-sequence-diagram.png, id=1378, 1003.75pt x 1115.16624pt>
+File: Immagini/kubebuilder-sequence-diagram.png Graphic file (type png)
+<use Immagini/kubebuilder-sequence-diagram.png>
+Package pdftex.def Info: Immagini/kubebuilder-sequence-diagram.png  used on input line 52.
+(pdftex.def)             Requested size: 426.59576pt x 473.94789pt.
+
+
+[91]
+<Immagini/knative-sequence-diagram.png, id=1383, 1486.55376pt x 1393.205pt>
+File: Immagini/knative-sequence-diagram.png Graphic file (type png)
+<use Immagini/knative-sequence-diagram.png>
+Package pdftex.def Info: Immagini/knative-sequence-diagram.png  used on input line 59.
+(pdftex.def)             Requested size: 445.96957pt x 417.96472pt.
+
+
+[92 <./Immagini/kubebuilder-sequence-diagram.png>]
+Overfull \hbox (1.26627pt too wide) in paragraph at lines 72--72
+[]|\T1/cmr/m/n/12 infrastructuralLatencyMs|  
+ []
+
+
+Overfull \hbox (2.18408pt too wide) in paragraph at lines 74--74
+[]|\T1/cmr/m/n/12 tsReconciliationStart 
+ []
+
+
+Overfull \hbox (2.18408pt too wide) in paragraph at lines 76--76
+[]|\T1/cmr/m/n/12 tsReconciliationStart 
+ []
+
+)
+
+[93 <./Immagini/knative-sequence-diagram.png>] (./src/analisi_progetto/ambiente_di_esecuzione.tex
+
+[94])
+
+[95])) (./src/chapters/sperimentazione.tex
+
+[96]
+
+[97]
+Capitolo 5.
+(./src/sperimentazione_e_ottimizzazione/analisi_iniziale.tex
+
+[98
+
+]
+Package pgfplots info on input line 47: boxplot: got lower quartile=1.1e2
+Package pgfplots info on input line 47: boxplot: got median=1.67e2
+Package pgfplots info on input line 47: boxplot: got upper quartile=1.8e2
+Package pgfplots info on input line 47: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 47: boxplot: got lower whisker=1.01e2
+Package pgfplots info on input line 47: boxplot: got upper whisker=1.82e2
+Package pgfplots info on input line 67: boxplot: got lower quartile=1.85100021e3
+Package pgfplots info on input line 67: boxplot: got median=2.048e3
+Package pgfplots info on input line 67: boxplot: got upper quartile=2.49300003e3
+Package pgfplots info on input line 67: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 67: boxplot: got lower whisker=1.805e3
+Package pgfplots info on input line 67: boxplot: got upper whisker=2.721e3
+
+
+[99]
+Package pgfplots info on input line 113: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 113: boxplot: got median=0.0e0
+Package pgfplots info on input line 113: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 113: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 113: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 113: boxplot: got upper whisker=0.0e0
+Package pgfplots info on input line 133: boxplot: got lower quartile=1.6324997e3
+Package pgfplots info on input line 133: boxplot: got median=1.702e3
+Package pgfplots info on input line 133: boxplot: got upper quartile=1.82300034e3
+Package pgfplots info on input line 133: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 133: boxplot: got lower whisker=1.467e3
+Package pgfplots info on input line 133: boxplot: got upper whisker=1.961e3
+Package pgfplots info on input line 183: boxplot: got lower quartile=9.6500015e1
+Package pgfplots info on input line 183: boxplot: got median=1.35e2
+Package pgfplots info on input line 183: boxplot: got upper quartile=3.1e2
+Package pgfplots info on input line 183: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 183: boxplot: got lower whisker=5.8e1
+Package pgfplots info on input line 183: boxplot: got upper whisker=3.18e2
+Package pgfplots info on input line 203: boxplot: got lower quartile=5.5e0
+Package pgfplots info on input line 203: boxplot: got median=1.4e1
+Package pgfplots info on input line 203: boxplot: got upper quartile=2.5e1
+Package pgfplots info on input line 203: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 203: boxplot: got lower whisker=4.0e0
+Package pgfplots info on input line 203: boxplot: got upper whisker=2.7e1
+
+
+[100]
+Package pgfplots info on input line 264: boxplot: got lower quartile=1.09000015e2
+Package pgfplots info on input line 264: boxplot: got median=1.67e2
+Package pgfplots info on input line 264: boxplot: got upper quartile=1.8e2
+Package pgfplots info on input line 264: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 264: boxplot: got lower whisker=1.01e2
+Package pgfplots info on input line 264: boxplot: got upper whisker=1.82e2
+Package pgfplots info on input line 284: boxplot: got lower quartile=1.6800003e2
+Package pgfplots info on input line 284: boxplot: got median=2.54e2
+Package pgfplots info on input line 284: boxplot: got upper quartile=5.7600021e2
+Package pgfplots info on input line 284: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 284: boxplot: got lower whisker=1.11e2
+Package pgfplots info on input line 284: boxplot: got upper whisker=9.69e2
+
+
+[101]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione.tex (./src/sperimentazione_e_ottimizzazione/ottimizzazione_oci.tex
+
+[102]
+
+[103]
+LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10.95> not available
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 42.
+
+
+[104])
+
+[105] (./src/sperimentazione_e_ottimizzazione/ottimizzazione_image_caching.tex
+
+[106]
+Package pgfplots info on input line 74: boxplot: got lower quartile=2.0074997e3
+Package pgfplots info on input line 74: boxplot: got median=2.44850006e3
+Package pgfplots info on input line 74: boxplot: got upper quartile=2.68199997e3
+Package pgfplots info on input line 74: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 74: boxplot: got lower whisker=1.737e3
+Package pgfplots info on input line 74: boxplot: got upper whisker=3.309e3
+Package pgfplots info on input line 86: boxplot: got lower quartile=1.26350021e3
+Package pgfplots info on input line 86: boxplot: got median=1.66299973e3
+Package pgfplots info on input line 86: boxplot: got upper quartile=1.99400024e3
+Package pgfplots info on input line 86: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 86: boxplot: got lower whisker=1.117e3
+Package pgfplots info on input line 86: boxplot: got upper whisker=2.465e3
+
+
+[107]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione_runtime.tex
+
+[108]
+<Immagini/docker-runtime.png, id=1578, 2890.8pt x 1517.67pt>
+File: Immagini/docker-runtime.png Graphic file (type png)
+<use Immagini/docker-runtime.png>
+Package pdftex.def Info: Immagini/docker-runtime.png  used on input line 9.
+(pdftex.def)             Requested size: 361.34912pt x 189.70828pt.
+
+Overfull \hbox (4.91432pt too wide) in paragraph at lines 16--17
+\T1/cmr/m/n/12 l'o-pe-ra-to-re tra-mi-te Helm ha per-mes-so di re-gi-stra-re nel clu-ster una nuo-va \T1/pcr/m/n/12 RuntimeClass[][][]
+ []
+
+
+
+[109 <./Immagini/docker-runtime.png (PNG copy)>]
+
+[110]
+
+[111]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione_mom.tex
+<Immagini/knative-broker-flow-diagram.png, id=1641, 358.33875pt x 1283.79625pt>
+File: Immagini/knative-broker-flow-diagram.png Graphic file (type png)
+<use Immagini/knative-broker-flow-diagram.png>
+Package pdftex.def Info: Immagini/knative-broker-flow-diagram.png  used on input line 14.
+(pdftex.def)             Requested size: 143.33296pt x 513.5094pt.
+
+
+[112]
+
+[113 <./Immagini/knative-broker-flow-diagram.png>]
+
+[114]
+
+[115]
+
+[116]
+
+[117]
+
+[118]
+<Immagini/nats-diagram.png, id=1687, 970.62625pt x 123.46124pt>
+File: Immagini/nats-diagram.png Graphic file (type png)
+<use Immagini/nats-diagram.png>
+Package pdftex.def Info: Immagini/nats-diagram.png  used on input line 309.
+(pdftex.def)             Requested size: 436.77779pt x 55.55704pt.
+
+
+[119 <./Immagini/nats-diagram.png>]
+
+[120]
+
+[121])) (./src/sperimentazione_e_ottimizzazione/multi_crd.tex
+
+[122]
+<Immagini/multi-resource-kubebuilder.png, id=1757, 503.8825pt x 453.695pt>
+File: Immagini/multi-resource-kubebuilder.png Graphic file (type png)
+<use Immagini/multi-resource-kubebuilder.png>
+Package pdftex.def Info: Immagini/multi-resource-kubebuilder.png  used on input line 6.
+(pdftex.def)             Requested size: 251.94063pt x 226.84694pt.
+<Immagini/multi_resources_eda.png, id=1759, 717.68124pt x 777.90625pt>
+File: Immagini/multi_resources_eda.png Graphic file (type png)
+<use Immagini/multi_resources_eda.png>
+Package pdftex.def Info: Immagini/multi_resources_eda.png  used on input line 16.
+(pdftex.def)             Requested size: 251.1922pt x 272.27126pt.
+
+
+[123 <./Immagini/multi-resource-kubebuilder.png>]
+
+[124 <./Immagini/multi_resources_eda.png>]
+
+[125]
+
+[126]
+
+[127]
+
+[128]
+
+[129])) (./src/chapters/analisi_risultati.tex
+
+[130]
+Capitolo 6.
+(./src/analisi_risultati/cold_start.tex
+
+[131
+
+]
+Package pgfplots info on input line 40: boxplot: got lower quartile=1.25999985e2
+Package pgfplots info on input line 40: boxplot: got median=1.82e2
+Package pgfplots info on input line 40: boxplot: got upper quartile=4.16500015e2
+Package pgfplots info on input line 40: boxplot: got sample size=7.0e1
+Package pgfplots info on input line 40: boxplot: got lower whisker=8.1e1
+Package pgfplots info on input line 40: boxplot: got upper whisker=6.56e2
+Package pgfplots info on input line 51: boxplot: got lower quartile=1.85100021e3
+Package pgfplots info on input line 51: boxplot: got median=2.048e3
+Package pgfplots info on input line 51: boxplot: got upper quartile=2.49300003e3
+Package pgfplots info on input line 51: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 51: boxplot: got lower whisker=1.805e3
+Package pgfplots info on input line 51: boxplot: got upper whisker=2.721e3
+Package pgfplots info on input line 64: boxplot: got lower quartile=2.0074997e3
+Package pgfplots info on input line 64: boxplot: got median=2.44850006e3
+Package pgfplots info on input line 64: boxplot: got upper quartile=2.68199997e3
+Package pgfplots info on input line 64: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 64: boxplot: got lower whisker=1.737e3
+Package pgfplots info on input line 64: boxplot: got upper whisker=3.309e3
+Package pgfplots info on input line 76: boxplot: got lower quartile=1.26350021e3
+Package pgfplots info on input line 76: boxplot: got median=1.66299973e3
+Package pgfplots info on input line 76: boxplot: got upper quartile=1.99400024e3
+Package pgfplots info on input line 76: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 76: boxplot: got lower whisker=1.117e3
+Package pgfplots info on input line 76: boxplot: got upper whisker=2.465e3
+Package pgfplots info on input line 87: boxplot: got lower quartile=1.00599976e3
+Package pgfplots info on input line 87: boxplot: got median=1.382e3
+Package pgfplots info on input line 87: boxplot: got upper quartile=1.85049973e3
+Package pgfplots info on input line 87: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 87: boxplot: got lower whisker=6.94e2
+Package pgfplots info on input line 87: boxplot: got upper whisker=2.002e3
+
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 89--89
+ [][]\T1/cmr/m/n/12 Kubebuilder 
+ []
+
+
+
+[132]
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 149--149
+ [][]\T1/cmr/m/n/12 Kubebuilder 
+ []
+
+Package pgfplots info on input line 186: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 186: boxplot: got median=0.0e0
+Package pgfplots info on input line 186: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 186: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 186: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 186: boxplot: got upper whisker=0.0e0
+Package pgfplots info on input line 197: boxplot: got lower quartile=1.6324997e3
+Package pgfplots info on input line 197: boxplot: got median=1.702e3
+Package pgfplots info on input line 197: boxplot: got upper quartile=1.82300034e3
+Package pgfplots info on input line 197: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 197: boxplot: got lower whisker=1.467e3
+Package pgfplots info on input line 197: boxplot: got upper whisker=1.961e3
+Package pgfplots info on input line 210: boxplot: got lower quartile=1.60800018e3
+Package pgfplots info on input line 210: boxplot: got median=1.73349991e3
+Package pgfplots info on input line 210: boxplot: got upper quartile=2.07450027e3
+Package pgfplots info on input line 210: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 210: boxplot: got lower whisker=1.419e3
+Package pgfplots info on input line 210: boxplot: got upper whisker=2.718e3
+Package pgfplots info on input line 222: boxplot: got lower quartile=9.2850037e2
+Package pgfplots info on input line 222: boxplot: got median=1.0050003e3
+Package pgfplots info on input line 222: boxplot: got upper quartile=1.23050003e3
+Package pgfplots info on input line 222: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 222: boxplot: got lower whisker=7.58e2
+Package pgfplots info on input line 222: boxplot: got upper whisker=1.474e3
+Package pgfplots info on input line 233: boxplot: got lower quartile=1.00550003e3
+Package pgfplots info on input line 233: boxplot: got median=1.382e3
+Package pgfplots info on input line 233: boxplot: got upper quartile=1.85e3
+Package pgfplots info on input line 233: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 233: boxplot: got lower whisker=6.93e2
+Package pgfplots info on input line 233: boxplot: got upper whisker=2.001e3
+
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 235--235
+ [][]\T1/cmr/m/n/12 Kubebuilder 
+ []
+
+
+
+[133]
+Package pgfplots info on input line 279: boxplot: got lower quartile=1.14e2
+Package pgfplots info on input line 279: boxplot: got median=2.0e2
+Package pgfplots info on input line 279: boxplot: got upper quartile=4.26e2
+Package pgfplots info on input line 279: boxplot: got sample size=6.0e1
+Package pgfplots info on input line 279: boxplot: got lower whisker=8.0e1
+Package pgfplots info on input line 279: boxplot: got upper whisker=8.89e2
+Package pgfplots info on input line 290: boxplot: got lower quartile=1.6800003e2
+Package pgfplots info on input line 290: boxplot: got median=2.54e2
+Package pgfplots info on input line 290: boxplot: got upper quartile=5.7600021e2
+Package pgfplots info on input line 290: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 290: boxplot: got lower whisker=1.11e2
+Package pgfplots info on input line 290: boxplot: got upper whisker=9.69e2
+Package pgfplots info on input line 303: boxplot: got lower quartile=2.44000015e2
+Package pgfplots info on input line 303: boxplot: got median=6.0800018e2
+Package pgfplots info on input line 303: boxplot: got upper quartile=7.0950012e2
+Package pgfplots info on input line 303: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 303: boxplot: got lower whisker=1.51e2
+Package pgfplots info on input line 303: boxplot: got upper whisker=1.094e3
+Package pgfplots info on input line 315: boxplot: got lower quartile=2.1300003e2
+Package pgfplots info on input line 315: boxplot: got median=4.84000015e2
+Package pgfplots info on input line 315: boxplot: got upper quartile=8.6350021e2
+Package pgfplots info on input line 315: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 315: boxplot: got lower whisker=1.43e2
+Package pgfplots info on input line 315: boxplot: got upper whisker=1.033e3
+Package pgfplots info on input line 326: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 326: boxplot: got median=0.0e0
+Package pgfplots info on input line 326: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 326: boxplot: got sample size=8.0e0
+Package pgfplots info on input line 326: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 326: boxplot: got upper whisker=0.0e0
+
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 328--328
+ [][]\T1/cmr/m/n/12 Kubebuilder 
+ []
+
+
+
+[134]
+Package pgfplots info on input line 379: boxplot: got lower quartile=1.65e2
+Package pgfplots info on input line 379: boxplot: got median=9.69e2
+Package pgfplots info on input line 379: boxplot: got upper quartile=1.0633e4
+Package pgfplots info on input line 379: boxplot: got sample size=6.0e1
+Package pgfplots info on input line 379: boxplot: got lower whisker=5.8e1
+Package pgfplots info on input line 379: boxplot: got upper whisker=2.6044e4
+Package pgfplots info on input line 390: boxplot: got lower quartile=5.5e0
+Package pgfplots info on input line 390: boxplot: got median=1.4e1
+Package pgfplots info on input line 390: boxplot: got upper quartile=2.5e1
+Package pgfplots info on input line 390: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 390: boxplot: got lower whisker=4.0e0
+Package pgfplots info on input line 390: boxplot: got upper whisker=2.7e1
+Package pgfplots info on input line 403: boxplot: got lower quartile=7.0e0
+Package pgfplots info on input line 403: boxplot: got median=1.3e1
+Package pgfplots info on input line 403: boxplot: got upper quartile=3.5e1
+Package pgfplots info on input line 403: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 403: boxplot: got lower whisker=5.0e0
+Package pgfplots info on input line 403: boxplot: got upper whisker=5.6e1
+Package pgfplots info on input line 415: boxplot: got lower quartile=7.5e0
+Package pgfplots info on input line 415: boxplot: got median=1.45e1
+Package pgfplots info on input line 415: boxplot: got upper quartile=2.9e1
+Package pgfplots info on input line 415: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 415: boxplot: got lower whisker=5.0e0
+Package pgfplots info on input line 415: boxplot: got upper whisker=3.0e1
+Package pgfplots info on input line 426: boxplot: got lower quartile=4.5199997e2
+Package pgfplots info on input line 426: boxplot: got median=5.45e2
+Package pgfplots info on input line 426: boxplot: got upper quartile=6.449997e2
+Package pgfplots info on input line 426: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 426: boxplot: got lower whisker=3.34e2
+Package pgfplots info on input line 426: boxplot: got upper whisker=7.85e2
+
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 428--428
+ [][]\T1/cmr/m/n/12 Kubebuilder 
+ []
+
+
+
+[135]) (./src/analisi_risultati/idle.tex
+
+[136]
+
+[137]
+
+[138]) (./src/analisi_risultati/batch_test.tex
+
+[139]
+
+[140]
+
+[141]) (./src/analisi_risultati/multi_crd.tex
+
+[142]
+
+[143]
+
+[144]
+
+[145]
+
+[146]
+
+[147])) (./sviluppi_futuri.tex
+
+[148]
+Capitolo 7.
+
+
+[149
+
+]
+
+[150])
+
+[151] (./main.lof
+
+[152
+
+
+]
+
+[153]
+
+[154]
+Overfull \hbox (0.38516pt too wide) in paragraph at lines 55--55
+ [][] [][]\T1/cmr/m/n/12 Confronto del-l'e-vo-lu-zio-ne del-la la-ten-za di ini-zia-liz-za-zio-ne ap-pli-ca-ti-va. WA- 
+ []
+
+
+
+[155])
+\tf@lof=\write8
+\openout8 = `main.lof'.
+
+
+
+[156] (./main.lol
+Overfull \hbox (43.5285pt too wide) in paragraph at lines 8--8
+ [][] [][]\T1/cmr/m/n/12 Codice del-la fun-zio-ne ser-ver-less scrit-ta in Kna-ti-ve. La va-ria-bi-le \T1/pcr/m/n/12 tsProcessStart 
+ []
+
+
+
+[157
+
+])
+\tf@lol=\write9
+\openout9 = `main.lol'.
+
+
+
+[158]
+Overfull \hbox (6.63873pt too wide) in paragraph at lines 265--265
+[]\T1/cmr/m/n/12 Lumír Ba-lhar. \T1/cmr/m/it/12 Build Smal-ler Con-tai-ner Ima-ges using s2i\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / developers .
+ []
+
+
+Overfull \hbox (23.30576pt too wide) in paragraph at lines 265--265
+[]\T1/cmr/m/it/12 Configuring en-v-te-st for in-te-gra-tion tests\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / book -[] v2 . book . kubebuilder .
+ []
+
+
+
+[159
+
+]
+Overfull \hbox (30.2723pt too wide) in paragraph at lines 265--265
+[]\T1/cmr/m/it/12 Cos'è BaaS? []$\T1/pcr/m/n/12 https : / / www . cloudflare . com / it -[] it / learning / serverless /
+ []
+
+
+Overfull \hbox (17.78606pt too wide) in paragraph at lines 265--265
+\T1/pcr/m/n/12 resources / cloud -[] computing -[] dictionary / what -[] is -[] cloud -[] computing$[]\T1/cmr/m/n/12 . 
+ []
+
+
+
+[160]
+Overfull \hbox (23.1124pt too wide) in paragraph at lines 265--265
+[]\T1/cmr/m/n/12 knative.dev. \T1/cmr/m/it/12 Kna-ti-ve Con-tai-ner-Sour-ce\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / knative . dev / docs / eventing /
+ []
+
+
+Overfull \hbox (1.77649pt too wide) in paragraph at lines 265--265
+[]\T1/cmr/m/it/12 NATS Con-su-mers\T1/cmr/m/n/12 . []$\T1/pcr/m/n/12 https : / / docs . nats . io / nats -[] concepts / jetstream /
+ []
+
+
+
+[161]
+Overfull \hbox (5.32298pt too wide) in paragraph at lines 265--265
+\T1/pcr/m/n/12 openshift _ container _ platform / 3 . 11 / html / using _ images / source -[]
+ []
+
+
+
+[162]
+Overfull \hbox (17.28606pt too wide) in paragraph at lines 265--265
+\T1/pcr/m/n/12 com / blog / learning -[] center / kubernetes -[] controllers -[] vs -[] operators$[]\T1/cmr/m/n/12 .
+ []
+
+
+
+[163]
+runsystem(latexminted cleantemp  --timestamp 20260316183144 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
+
+ (./main.aux (./frontespizio.aux))
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: DFA65DED3255E424BB0669F256BB3B47;18905.
+Package logreq Info: Writing requests to 'main.run.xml'.
+\openout1 = `main.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 53890 strings out of 473190
+ 1266424 string characters out of 5715801
+ 2183495 words of memory out of 5000000
+ 75388 multiletter control sequences out of 15000+600000
+ 582891 words of font info for 90 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 95i,19n,101p,1892b,2848s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{Hfootnote.4} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.3} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
+
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbi1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfcc1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb>
+Output written on main.pdf (164 pages, 3122291 bytes).
+PDF statistics:
+ 2670 PDF objects out of 2984 (max. 8388607)
+ 2371 compressed objects within 24 object streams
+ 906 named destinations out of 1000 (max. 500000)
+ 1029 words of extra memory for PDF output out of 10000 (max. 10000000)
+

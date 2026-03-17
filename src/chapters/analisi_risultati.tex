@@ -1,0 +1,12 @@
+\chapter{Analisi dei Risultati Finali}
+Il presente capitolo espone l'analisi comparativa finale tra l'approccio basato su Operator classico (Kubebuilder), l'implementazione serverless di riferimento e l'architettura ottimizzata proposta. La validazione si articola in tre scenari operativi distinti: condizione di inattività (\textit{idle}), test di carico massivo (\textit{stress test}) e scenario di scalabilità multi-CRD.
+
+Poiché le analisi condotte nel capitolo precedente hanno già dimostrato come l'ottimizzazione del runtime permetta di ottenere latenze comparabili a quelle native, il focus di questa sezione si sposta sull'efficienza delle risorse (\textit{resource efficiency}). L'obiettivo è quantificare il vantaggio dell'architettura proposta in termini di consumi (CPU/RAM) e stabilità strutturale rispetto alle soluzioni tradizionali.
+
+\input{src/analisi_risultati/cold_start.tex}
+
+\input{src/analisi_risultati/idle.tex}
+
+\input{src/analisi_risultati/batch_test.tex}
+
+\input{src/analisi_risultati/multi_crd.tex}

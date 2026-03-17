@@ -1,0 +1,91 @@
+\subsection{Definizione del Modello di Misurazione}
+
+Al fine di garantire una valutazione comparativa rigorosa ed equa, entrambe le architetture sono state configurate per operare sulla medesima tipologia di risorsa. A tale scopo è stata definita un'apposita Custom Resource (CRD) denominata \verb|Test|, impiegata come oggetto standardizzato per i benchmark. 
+
+Per minimizzare l'overhead legato al transito dei dati e focalizzare l'analisi puramente sui tempi di reazione dell'infrastruttura, la risorsa \verb|Test| è stata mantenuta volutamente minimale. Come si evince dal Listato \ref{lst:resource-yaml}, la sua struttura non contiene un \textit{payload} complesso, ma esclusivamente i metadati di base e un'annotazione strategica (\verb|start-time|). 
+La generazione dei carichi di lavoro (fino a $N$ risorse simultanee) è stata demandata a uno script di automazione. Tale script si occupa di iniettare il \textit{timestamp} esatto di invio direttamente nell'annotazione della risorsa: questa tecnica permette di registrare il momento esatto di genesi dell'evento lato client, depurandolo dalle latenze interne dell'API Server in fase di scrittura su \textit{etcd}.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=yamlstyle, caption={File template della risorsa di Test.}, label={lst:resource-yaml}]
+    # resource.yaml
+    apiVersion: tesi.benchmark.test/v1
+    kind: Test
+    metadata:
+        name: $CR_NAME
+        namespace: test-workloads
+        annotations:
+            start-time: "${CURRENT_TIME}"
+\end{lstlisting}
+\vspace{0.25cm}
+\begin{comment}
+I campi \verb|batch| e \verb|seq| verranno poi utilizzati per raccogliere e aggregare le metriche ai fini di test.
+\end{comment}
+Per garantire un confronto prestazionale oggettivo e quantitativo, il codice sorgente di entrambe le soluzioni è stato strumentato attraverso l'inserimento di marcatori temporali (\textit{timestamp}) strategici, collocati nei punti critici del ciclo di vita dell'evento, dalla sua creazione fino al completamento dell'elaborazione.
+I marker acquisiti durante l'esecuzione sono descritti nella Tabella \ref{tab:timestamp-definition}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Metrica} & \textbf{Descrizione} \\
+    \hline
+    tsResourceCreation & Istante di creazione della risorsa (Event creation) \\
+    \hline
+    tsProcessStartTime & Istante di ricezione dell'evento nel Pod/Processo \\
+    \hline
+    tsReconciliationStart & Istante di inizio esecuzione della logica (Handler) \\
+    \hline
+    % tsResourceFound & Istante in cui la risorsa Custom è stata recuperata \\
+    % \hline
+    tsReconciliationEnd & Istante in cui l'esecuzione del codice termina \\
+    \hline                                        
+    \end{tabular}
+    \caption{Definizione dei Timestamp acquisiti a runtime.}
+    \label{tab:timestamp-definition}
+\end{table}
+
+Per visualizzare la collocazione spaziale e temporale di questi marker all'interno del flusso esecutivo, si riportano di seguito i diagrammi di sequenza per entrambe le architetture (Figura \ref{fig:kubebuilder-sequence-diagram} e Figura \ref{fig:knative-sequence-diagram}).
+Osservando i diagrammi, si evince immediatamente una differenza strutturale: a causa del routing HTTP introdotto da Knative Serving, l'architettura \textit{event-driven} presenta un flusso di esecuzione intrinsecamente più articolato. L'aumento dei componenti intermedi attraversati dall'evento si traduce inevitabilmente in un maggiore accumulo potenziale di latenza prima dell'effettiva esecuzione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.425]{Immagini/kubebuilder-sequence-diagram.png}
+    \caption{Kubebuilder - Diagramma di sequenza e timestamp. Nel flusso compaiono soltanto tre soggetti: l'utente o l'API di Kubernetes, il controller runtime e l'Operator che esegue il ciclo di riconciliazione.}
+    \label{fig:kubebuilder-sequence-diagram}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{Immagini/knative-sequence-diagram.png}
+    \caption{Knative - Diagramma di sequenza e timestamp. A causa del principio di separazione di responsabilità, vi sono più soggetti coinvolti, e di conseguenza un percorso più articolato, che motiva causa di tale ritardo rispetto alla controparte. }
+    \label{fig:knative-sequence-diagram}
+\end{figure}
+
+A partire dai valori grezzi registrati, sono state derivate matematicamente le metriche di latenza differenziale (delta) utilizzate per la successiva analisi dei risultati sperimentali. La Tabella \ref{tab:metrics-definition} illustra le formule di calcolo applicate e il significato architetturale di ciascun intervallo misurato.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{| >{\raggedright\arraybackslash}m{11em} | >{\raggedright\arraybackslash}m{9em}| >{\raggedright\arraybackslash}m{8em} | >{\raggedright\arraybackslash}m{5em} |}
+    \hline
+    \textbf{Metrica} & \textbf{Formula} & \textbf{Descrizione} & \textbf{Unità di misura} \\
+    \hline
+    infrastructuralLatencyMs & tsProcessStart - tsResourceCreation & Durata latenza infrastrutturale (K8s + Network) & ms \\
+    \hline
+    appInitLatencyMs & tsReconciliationStart - tsProcessStart & Tempo di inizializzazione applicativa (overhead) & ms \\
+    \hline
+    queueLatencyMs & tsReconciliationStart - tsResourceCreation & Latenza totale percepita prima dell'esecuzione & ms \\
+    % \hline
+    % resourceFoundLatencyUs & tsResourceFound - tsReconciliationStart & Durata recupero risorsa (Cache/API) & microsecondi \\
+    % \hline
+    % LogPrintLatencyUs & tsReconciliationEnd - tsResourceFound & Durata operazione di logging & microsecondi \\
+    \hline
+    executionLatency$\mu$s & tsReconciliationEnd - tsReconciliationStart & Durata totale esecuzione funzione (business logic) & $\mu$s \\
+    %\hline
+    % batchDuration & tsReconciliationEnd - tsResourceCreation & Durata totale test & s \\
+    %\hline
+   %throughputRps & $\frac{count}{batchDuration}$ & Numero di risorse gestite al secondo & s \\
+    \hline
+    \end{tabular}
+    \caption{Tabella delle metriche di latenza.}
+    \label{tab:metrics-definition}
+\end{table}

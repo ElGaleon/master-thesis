@@ -1,0 +1,10 @@
+\chapter*{Abstract}
+
+L'evoluzione delle architetture Cloud Native ha progressivamente spostato il focus dalla semplice orchestrazione dei container alla completa automazione delle operazioni di gestione e manutenzione. In questo contesto, il pattern Kubernetes Operator si è affermato come standard per incapsulare logiche operative complesse, portando tuttavia a una rapida proliferazione di controller personalizzati. Sebbene efficace, questo modello tradizionale basato su processi \textit{long-running} impone un costo fisso in termini di risorse computazionali, gravando significativamente sul control plane del cluster anche nei periodi di inattività.
+
+La presente tesi si propone di affrontare questa inefficienza strutturale esplorando l'adozione del \textbf{paradigma serverless event-driven} come alternativa architetturale per lo sviluppo di operatori. L'obiettivo è dimostrare come il disaccoppiamento tra la logica di controllo e il runtime, unito alla capacità di scalare a zero (\textit{scale-to-zero}), possa mitigare drasticamente il consumo di risorse senza compromettere l'affidabilità del sistema.
+
+Il lavoro svolto analizza e confronta le prestazioni di un operatore stateful tradizionale basato su Kubebuilder rispetto a una controparte serverless ingegnerizzata su Knative. L'architettura proposta integra inoltre tecnologie di runtime avanzate, come WebAssembly (Wasm), per minimizzare le latenze di avvio (\textit{cold start}).
+Attraverso una rigorosa analisi sperimentale, condotta simulando scenari di carico variabili, lo studio valuta i trade-off tra le due architetture, focalizzandosi su metriche chiave quali l'impronta di memoria (\textit{memory footprint}), la reattività di riconciliazione e la scalabilità sotto stress.
+
+I risultati ottenuti evidenziano come l'approccio serverless rappresenti una soluzione promettente per scenari ad alta densità di automazione, offrendo una prospettiva concreta per la riduzione dell'overhead infrastrutturale e favorendo pratiche di Green Computing \cite{serverless-green-computing} all'interno dei moderni data center.

@@ -1,0 +1,220 @@
+\section{GoLang}
+
+Go, spesso indicato come Golang, è un linguaggio di programmazione open source sviluppato da Google nel 2007 e rilasciato ufficialmente nel 2009. È stato progettato con l'obiettivo di combinare le prestazioni e la sicurezza di un linguaggio di basso livello come il C con la semplicità e la produttività dei linguaggi moderni come Python, con un'attenzione particolare alle caratteristiche moderne come la garbage collection e il supporto alla concorrenza.
+
+Nel contesto dei sistemi distribuiti e delle architetture cloud-native, la scelta del linguaggio di programmazione gioca un ruolo fondamentale. Go (spesso indicato come \textbf{Golang}), sviluppato presso Google nel 2007 da Robert Griesemer, Rob Pike e Ken Thompson, è emerso come lo standard \textit{de facto} per lo sviluppo di infrastrutture moderne. La sua progettazione mira a risolvere i problemi di scalabilità, efficienza e gestione della concorrenza tipici dei grandi sistemi software.
+
+\subsection{Campi di Utilizzo}
+Go è stato inizialmente sviluppato con un focus sui programmi basati su networking e infrastruttura. Ad oggi, Go trova applicazione in molteplici campi. Molti dei casi d'uso di Go includono:
+
+\begin{itemize}
+    \item \textbf{Server Network}: le capacità di networking e il supporto alla concorrenza lo rendono appetibile per la costruzione di server network scalabili;
+    \item \textbf{Sistemi Distribuiti}: le funzionalità di concorrenza, come le \textit{goroutines} e i \textit{canali} lo rendono ideali per la costruzione di sistemi distribuiti che richiedono una comunicazione efficiente tra i componenti;
+    \item \textbf{Applicazioni Server-Side o Cloud-Based}: Go ha guadagnato popolarità nella costruzione di applicazioni che girano i ambienti server o cloud, basate sulla sua efficienza e scalabilità;
+    \item \textbf{DevOps}: grazie alla sua semplicità e alla concorrenza programmata, spesso i programmi di DevOps si basano su Go;
+    \item \textbf{Strumenti linea di Comando}: molti strumenti a linea di comando sono scritti in Go, sfruttando il vantaggio della sua esecuzione efficiente e facilità di sviluppo.
+\end{itemize}
+
+\subsection{Vantaggi}
+Alcune delle ragioni per cui la popolarità di Go è cresciuta è per i seguenti motivi:
+
+\begin{itemize}
+    \item \textbf{Semplicità e affidabilità}: Go ha una sintassi semplice e pulita; rendendola semplice da imparare e da scrivere;
+    \item \textbf{Concorrenza}: Go presente delle primitive per gestire la concorrenza, come le \textit{goroutines} e i \textit{canali}, che lo rendono efficiente e scalabile per la concorrenza programmata;
+    \item \textbf{Compliazione ed esecuzione veloce}: il compiler di Go produce codice veloce ed ottimizzato, portando a compilazioni veloci ed esecuzioni efficienti;
+    \item \textbf{Garbage Collector}: Go propone un garbage collector che gestisce automaticamente la memoria, riducendo il carico sugli sviluppatori;
+    \item \textbf{Libreria }: molti strumenti a linea di comando sono scritti in Go, sfruttando il vantaggio della sua esecuzione efficiente e facilità di sviluppo.
+\end{itemize}
+
+\subsection{Concorrenza vs Parallelismo}
+Prima di addentrarci a vedere come Go gestisce la concorrenza, è necessario chiarire la differenza tra \textbf{concorrenza} e \textbf{parallelismo}:
+
+\begin{itemize}
+    \item \textbf{Concorrenza}: eseguire simultaneamente più task, utilizzando potenzialmente soltanto un core della CPU;
+    \item \textbf{Parallelismo}: eseguire più compiti simultaneamente usando diverse CPU cores;
+\end{itemize}
+
+La concorrenza può sfruttare il parallelismo ma non viceversa.
+
+
+\subsection{Il Modello di Concorrenza: Goroutines e Channels}
+La caratteristica distintiva di Go è il suo modello di concorrenza, basato sul paradigma \textbf{CSP (Communicating Sequential Processes)} \cite{csp-paradigm}. A differenza dei linguaggi tradizionali che utilizzano thread del sistema operativo (pesanti e costosi in termini di memoria), Go introduce le \textbf{Goroutines}, estremamente leggere in termini di utilizzo della memoria dello stack e overhead di creazione.
+Questa gestione comporta l'inserimento di un ulteriore componente scheduler che serve per assegnare ad ogni thread del sistema operativo una o più \verb|goroutines|, al fine di ottenere la massima parallelizzazione \cite{go-concurrency}.
+La figura \ref{fig:go-concurrency-model} mostra un'astrazione del modello di concorrenza, che ne facilita la comprensione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{Immagini/go-concurrency-model.png}
+    \caption{Modello di Concorrenza in Go}
+    \label{fig:go-concurrency-model}
+\end{figure}
+
+\subsubsection{Goroutines}
+Per inserire una \verb|goroutine| nel proprio programma Go, è necessario anteporre l'istruzione \verb|go| alla propria funzione.
+
+\begin{lstlisting}[style=gostyle,caption={goroutine.go}]
+	func task(name string) {
+    for i := 1; i <= 3; i++ {
+        fmt.Println(name, "running", i)
+        time.Sleep(time.Millisecond * 500)
+        }
+    }
+
+    func main() {
+        // The 'go' keyword launches a new goroutine
+        go task("Task 1")
+        go task("Task 2")
+
+        // Sleep to ensure the main function doesn't exit before goroutines finish
+        time.Sleep(time.Second * 2)
+        fmt.Println("Main function completed")
+    }
+\end{lstlisting}
+
+Quando aggiungi \verb|go| come prefisso di una funzione, il compilatore dice al runtime di Go che la funzione deve essere eseguita in modo concorrente. Il runtime di Go gestisce le goroutines al di sopra dei thread del sistema operativo. 
+Se non impedisci alla funzione principale di terminare (ad esempio utilizzando time.Sleep o soluzioni più robuste come sync.WaitGroup), il tuo programma potrebbe terminare prima che le goroutine abbiano completato il loro lavoro.
+
+\subsubsection{Channels}
+Per far comunicare le goroutines in modo sicuro senza ricorrere a lock o memoria condivisa (spesso causa di race conditions), Go utilizza i \textbf{Channels}. Essi fungono da "condutture" attraverso cui i dati fluiscono tra le goroutines.
+\begin{quote}
+    \textit{"Don't communicate by sharing memory; share memory by communicating."}
+\end{quote}
+
+Per la creazione di un canale, utilizzare la funzione \verb|make|
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle, label={code:go-channels}]
+channel := make(chan int) // Canale non bufferizzato
+channel := make(chan int, 3) // Canale bufferizzato
+\end{lstlisting}
+\vspace{0.25cm}
+
+I canali possono essere bufferizzati o meno: l'inserimento di un buffer di capacità limitata permette di inviare molteplici valori prima che il canale si blocchi. Quando si invia un valore a un canale non bufferizzato (utilizzando <-), la goroutine di invio rimane bloccata finché un'altra goroutine non riceve il valore. Nel caso del nostro canale bufferizzato nella figura \ref{code:go-channels}, una volta che il canale riceve e mantiene tre valori, rimarrà bloccato fin quando non ne verrà consumato almeno uno.
+
+Di seguito nella figura \ref{code:go-channel-example} viene invece mostrato un esempio semi realistico di utilizzo dei canali.
+
+
+\begin{lstlisting}[style=gostyle,caption={channel.go}, label={code:go-channel-example}]
+	func sendData(ch chan<- int, data int) {
+        fmt.Println("Sending", data)
+        ch <- data // Block until received
+        fmt.Println("Finished sending", data)
+    }
+
+    func receiveData(ch <-chan int) {
+        val := <-ch // Block until value is sent
+        fmt.Println("Received", val)
+    }
+
+    func main() {
+        ch := make(chan int)
+
+        go sendData(ch, 10)
+        go receiveData(ch)
+
+        time.Sleep(time.Second)
+        fmt.Println("Done")
+    }
+\end{lstlisting}
+
+\subsubsection{Race conditions}
+Una race condition si verifica quando più \verb|goroutines| accedono contemporaneamente a dati condivisi e almeno una di esse li modifica. Questa situazione può portare a dei risultati imprevedibili. L'approccio idiomatico di Go consiste nel non condividere direttamente la memoria, ma nel trasmettere i dati attraverso i canali. In questo modo, solo una goroutine alla volta accede a un dato.
+
+\subsubsection{Mutex}
+Un mutex -- abbreviazione di \text{mutual exclusion} -- è usato per proteggere i dati condivisi dall'accesso simultaneo di più \verb|goroutines|. Questo meccanismo assicura che solo una \verb|goroutine| alla volta può accedere alla sezione critica. I mutex prevengono le condizioni di competizione consentendo a una sola goroutine di acquisire il blocco e accedere alla risorsa condivisa, mentre le altre goroutine attendono fino al rilascio del blocco. Nella figura \ref{code:go-mutex-example} viene mostrato un caso di applicazione.
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={mutex.go}, label={code:go-mutex-example}]
+	type safeCounter struct {
+        mu    sync.Mutex
+        count int
+    }
+
+    func (sc *safeCounter) increment() {
+        sc.mu.Lock()
+        sc.count++
+        sc.mu.Unlock()
+    }
+
+    func main() {
+        sc := &safeCounter{}
+        var wg sync.WaitGroup
+        wg.Add(2)
+
+        go func() {
+            defer wg.Done()
+            for i := 0; i < 1000; i++ {
+                sc.increment()
+            }
+        }()
+
+        go func() {
+            defer wg.Done()
+            for i := 0; i < 1000; i++ {
+                sc.increment()
+            }
+        }()
+
+        wg.Wait()
+        fmt.Println("Final count:", sc.count)
+    }
+\end{lstlisting}
+
+L'adozione del mutex nella funzione \verb|increment| garantisce che il valore del contatore venga aumentato in maniera atomica, evitando la \textit{race condition}.
+
+\subsection{Pattern di concorrenza}
+Per la gestione della concorrenza sono stati sviluppati numerosi pattern, ritenuti ad oggi un must per chi si approccia a Go per la prima volta. Il pattern mostrato di seguito è conforme alle linee di best practice e verrà utilizzato nello svolgimento della prova.
+
+\subsubsection{Worker Pool}
+Il modello Worker Pool prevede la creazione di un numero fisso di goroutine che elaborano le attività da una coda condivisa. Questo modello è utile per controllare il numero di attività simultanee, fondamentale per la gestione dell'utilizzo delle risorse. Questo approccio impedisce la generazione di un numero elevato di goroutine in caso di picchi di attività.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=gostyle,caption={worker\_pool.go}, label={code:go-worker-pool-example}]
+func worker(id int, tasks <-chan int, results chan<- int, wg *sync.WaitGroup) {
+    defer wg.Done()
+    for t := range tasks {
+        // Do some work, e.g., multiply by 2
+        results <- t * 2
+    }
+}
+
+func main() {
+    tasks := make(chan int, 10)
+    results := make(chan int, 10)
+    var wg sync.WaitGroup
+
+    // Create 3 workers
+    for i := 1; i <= 3; i++ {
+        wg.Add(1)
+        go worker(i, tasks, results, &wg)
+    }
+
+    // Send tasks
+    for i := 1; i <= 5; i++ {
+        tasks <- i
+    }
+    close(tasks)
+
+    // Wait for all workers to finish
+    go func() {
+        wg.Wait()
+        close(results)
+    }()
+
+    // Collect results
+    for r := range results {
+        fmt.Println("Result:", r)
+    }
+}
+\end{lstlisting}
+
+Questo esempio risulta perfetto in uno scenario di concorrenza come può essere un Web Server HTTP.
+
+\subsection{Go nel Panorama Cloud-Native}
+Il successo di Go è intrinsecamente legato all'ecosistema Cloud-Native. La quasi totalità degli strumenti che compongono l'infrastruttura moderna è scritta in Go:
+\begin{itemize}
+    \item \textbf{Docker}: La piattaforma di containerizzazione leader;
+    \item \textbf{Kubernetes}: L'orchestratore di container standard;
+    \item \textbf{Terraform}: Strumento di Infrastructure as Code;
+    \item \textbf{Prometheus}: Sistema di monitoraggio e alerting.
+\end{itemize}
+La scelta di Go per queste tecnologie non è casuale: la capacità di gestire migliaia di connessioni di rete simultanee e la facilità di deployment lo rendono lo strumento perfetto per interagire con le API di sistema e gestire la logica di rete complessa richiesta da Kubernetes. 
+Go aiuta a ridurre la necessità di questo compromesso, grazie ai suoi tempi di compilazione rapidi che consentono uno sviluppo iterativo e un minore utilizzo di memoria e CPU. I server realizzati con Go hanno tempi di avvio istantanei e sono più economici da gestire in implementazioni pay-as-you-go e serverless \cite{go-cloud}. 

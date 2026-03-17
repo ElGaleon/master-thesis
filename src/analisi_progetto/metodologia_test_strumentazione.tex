@@ -1,0 +1,47 @@
+\section{Metodologia di Test e Metriche}
+
+Il presente capitolo illustra la metodologia adottata per la conduzione dei benchmark prestazionali. L'obiettivo principale è delineare le scelte operative e strumentali effettuate al fine di garantire un confronto quantitativo, rigoroso ed equo tra l'approccio tradizionale basato su Kubebuilder e la soluzione \textit{event-driven} basata su Knative. Nelle sezioni seguenti verranno dettagliati l'ambiente di esecuzione, gli scenari di test, le metriche di valutazione selezionate e le motivazioni tecniche alla base di ciascuna decisione sperimentale.
+
+\input{src/analisi_progetto/modello_misurazione.tex}
+
+\input{src/analisi_progetto/ambiente_di_esecuzione.tex}
+
+
+\subsection{Script di Generazione del Carico}
+
+Per garantire la coerenza, la riproducibilità e l'automazione dei vari scenari di test, è stato sviluppato uno strumento di \textit{load testing} personalizzato basato su uno script Bash parametrico. 
+
+Tale script accetta in input un valore numerico arbitrario $N$ e provvede alla generazione dinamica di un manifest YAML contenente $N$ istanze distinte della Custom Resource \verb|Test| (vedi Listato \ref{lst:resource-script}). Come descritto nella sezione relativa alle metriche, durante questo processo di generazione lo script si fa carico di iniettare dinamicamente il \textit{timestamp} corrente all'interno delle annotazioni di ogni singola risorsa, garantendo una misurazione della latenza estremamente precisa.
+
+Una volta generato il file, lo script lo sottomette al cluster tramite un'unica operazione massiva (\textit{batch apply}). Questo approccio metodologico si rivela ottimale sia per le validazioni funzionali su piccola scala, sia per i veri e propri \textit{stress test}. La creazione simultanea di un numero elevato di risorse in un'unica transazione, infatti, simula uno scenario di traffico estremo (\textit{burst} o \textit{spike} di eventi), costringendo l'API Server di Kubernetes a notificare quasi istantaneamente i \textit{watcher} in ascolto. 
+
+Questa condizione operativa rappresenta il caso d'uso più critico da gestire e permette di valutare con efficacia le capacità di assorbimento del carico (\textit{load leveling}) della coda di lavoro del componente \textit{CRD Watcher}, le prestazioni del message broker sotto stress e la reattività di scalabilità (da zero a $N$ istanze) del comparto serverless.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=bashstyle, caption={File di script per la generazione delle risorse. Le risorse vengono inserite nello stesso file temporaneo per replicare uno scenario di stress.}, label={lst:resource-script}]
+    #!/bin/bash
+    ...
+    # Creiamo un file temporaneo per il batch
+    BATCH_FILE=$(mktemp)
+    ...
+    for (( i=1; i<=$COUNT; i++ ))
+    do
+       CR_NAME="bench-$TIMESTAMP-$i"
+       CURRENT_TIME=$(date -u +"%Y-%m-%dT%H:%M:%S.%NZ")
+    
+       cat <<EOF >> "$BATCH_FILE"
+        apiVersion: benchmark.tesi.benchmark/v1
+        kind: Test
+        metadata:
+            name: $CR_NAME
+            namespace: test-workloads
+            annotations:
+                start-time: "${CURRENT_TIME}"
+        ---
+        EOF
+    done
+    
+    kubectl apply -f "$BATCH_FILE" > /dev/null
+    ...
+\end{lstlisting}
+\vspace{0.25cm}

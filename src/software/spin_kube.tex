@@ -1,0 +1,14 @@
+\section{SpinKube}
+
+SpinKube è una piattaforma open-source che permette di utilizzare in modo efficiente applicazioni basate su WebAssembly in Kubernetes. SpinKube combina la gestione del ciclo di vita di uno Spin Operator, l'efficienza di \verb|containerd-shim| e WASM.
+
+SpinKube risolve o mitiga molti dei problemi che sono spesso associati al deploying, allo scaling, operando con applicazioni serverless. Il lavoro fondamentale alla base della maggior parte di questo processo consiste nella rimozione del container. Le applicazioni Spin sono distribuite principalmente come artefatti OCI, anziché come immagini container tradizionali, il che significa che è sufficiente spedire l'applicazione compilata e le relative risorse, senza dipendenze di sistema.
+
+Per eseguire queste applicazioni, disponiamo di un containerd-shim-spin basato su runwasi che prende un'applicazione Spin, la precompila per l'architettura specifica (memorizzando il risultato nella memoria contenitore Containerd) e quindi è pronto a servire le richieste con tempi di avvio inferiori al millisecondo, indipendentemente da quanto tempo l'applicazione sia rimasta inattiva.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.1]{Immagini/spinkube-diagram.png}
+    \caption{Diagramma Spin Kube}
+    \label{fig:spinkube-diagram}
+\end{figure}

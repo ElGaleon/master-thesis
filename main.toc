@@ -1,0 +1,174 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{Introduzione}{6}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Background}{8}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Cloud Computing}{8}{section.1.1}%
+\contentsline {subsubsection}{Modelli di Servizio Cloud}{10}{section*.5}%
+\contentsline {paragraph}{Infrastructure-as-a-Service (IaaS)}{10}{section*.6}%
+\contentsline {paragraph}{Platform-as-a-Service (PaaS)}{10}{section*.7}%
+\contentsline {paragraph}{Software-as-a-Service (SaaS)}{10}{section*.8}%
+\contentsline {section}{\numberline {1.2}Serverless Computing}{11}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Casi d'uso}{12}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Tipologie di serverless Computing}{13}{subsection.1.2.2}%
+\contentsline {subsubsection}{Backend as a Service (BaaS)}{13}{section*.10}%
+\contentsline {subsubsection}{Function as a Service (FaaS)}{13}{section*.11}%
+\contentsline {section}{\numberline {1.3}Function-as-a-Service (FaaS)}{14}{section.1.3}%
+\contentsline {subsubsection}{Come funziona Function-as-a-Service}{14}{section*.13}%
+\contentsline {subsubsection}{Best Practice}{15}{section*.14}%
+\contentsline {subsubsection}{Cold start}{16}{section*.15}%
+\contentsline {paragraph}{Come ridurre il cold start}{16}{section*.16}%
+\contentsline {section}{\numberline {1.4}Evoluzione deployment applicazioni}{17}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Virtualizzazione}{17}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Containerizzazione}{18}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Docker}{19}{subsection.1.4.3}%
+\contentsline {subsubsection}{Container Docker}{19}{section*.18}%
+\contentsline {subsubsection}{Immagine Docker}{19}{section*.19}%
+\contentsline {subsubsection}{Architettura Docker}{20}{section*.20}%
+\contentsline {subsubsection}{Docker Client}{20}{section*.21}%
+\contentsline {subsubsection}{Docker Daemon}{20}{section*.22}%
+\contentsline {subsubsection}{Docker Registry}{20}{section*.23}%
+\contentsline {subsection}{\numberline {1.4.4}Orchestrazione}{21}{subsection.1.4.4}%
+\contentsline {subsection}{\numberline {1.4.5}Kubernetes}{21}{subsection.1.4.5}%
+\contentsline {subsection}{\numberline {1.4.6}DevOps}{22}{subsection.1.4.6}%
+\contentsline {subsubsection}{Ciclo di vita DevOps}{22}{section*.25}%
+\contentsline {subsubsection}{Vantaggi}{25}{section*.27}%
+\contentsline {subsection}{\numberline {1.4.7}Operator Pattern}{25}{subsection.1.4.7}%
+\contentsline {subsubsection}{Perché usare l'Operator Pattern}{26}{section*.28}%
+\contentsline {subsubsection}{Operator Pattern come evoluzione del DevOps}{26}{section*.29}%
+\contentsline {chapter}{\numberline {2}Software e tecnologie utilizzate}{28}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Kubernetes}{28}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Architettura}{29}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Control Plane}{30}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Data Plane}{31}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Comunicazione tra Control Plane e Data Plane}{31}{subsection.2.1.4}%
+\contentsline {subsubsection}{Da Data Plane a Control Plane}{32}{section*.31}%
+\contentsline {subsubsection}{Da Control Plane a Data Plane}{32}{section*.32}%
+\contentsline {subsection}{\numberline {2.1.5}Controller}{33}{subsection.2.1.5}%
+\contentsline {subsubsection}{Vantaggi dei Controller}{34}{section*.34}%
+\contentsline {subsection}{\numberline {2.1.6}Operator}{34}{subsection.2.1.6}%
+\contentsline {subsubsection}{Vantaggi degli Operator}{35}{section*.35}%
+\contentsline {subsection}{\numberline {2.1.7}Custom Resource (CR)}{36}{subsection.2.1.7}%
+\contentsline {subsubsection}{Custom Controller}{36}{section*.36}%
+\contentsline {subsubsection}{Custom Resource Definition (CRD)}{36}{section*.37}%
+\contentsline {section}{\numberline {2.2}K3s}{36}{section.2.2}%
+\contentsline {subsubsection}{Vantaggi di K3s}{37}{section*.39}%
+\contentsline {section}{\numberline {2.3}Kubebuilder}{38}{section.2.3}%
+\contentsline {subsubsection}{Vantaggi di Kubebuilder}{39}{section*.41}%
+\contentsline {section}{\numberline {2.4}CloudEvents}{40}{section.2.4}%
+\contentsline {subsubsection}{Struttura della richiesta HTTP}{41}{section*.42}%
+\contentsline {subsubsection}{Corpo della richiesta (Data)}{42}{section*.44}%
+\contentsline {section}{\numberline {2.5}NATS}{42}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Architettura e Concetti Fondamentali}{43}{subsection.2.5.1}%
+\contentsline {subsubsection}{Messaggistica Basata su Soggetti (Subject-Based Messaging)}{43}{section*.45}%
+\contentsline {subsubsection}{Trasparenza della Posizione e Clustering}{44}{section*.47}%
+\contentsline {subsection}{\numberline {2.5.2}JetStream: Streaming e Persistenza}{44}{subsection.2.5.2}%
+\contentsline {subsubsection}{Strategie di Archiviazione (Storage Engines)}{45}{section*.48}%
+\contentsline {subsubsection}{Modelli di Consumo (Consumers)}{45}{section*.49}%
+\contentsline {paragraph}{Push Consumer}{45}{section*.50}%
+\contentsline {paragraph}{Pull Consumer}{46}{section*.51}%
+\contentsline {section}{\numberline {2.6}Wasm}{46}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Architettura}{47}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Vantaggi}{47}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Wasm vs Docker}{48}{subsection.2.6.3}%
+\contentsline {section}{\numberline {2.7}Prometheus}{49}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Metriche e Modello di Raccolta}{49}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}PromQL}{50}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Architettura}{50}{subsection.2.7.3}%
+\contentsline {subsection}{\numberline {2.7.4}Vantaggi di Prometheus}{52}{subsection.2.7.4}%
+\contentsline {section}{\numberline {2.8}Grafana}{52}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Helm}{54}{section.2.9}%
+\contentsline {subsubsection}{Concetto di Release}{55}{section*.55}%
+\contentsline {chapter}{\numberline {3}Knative}{56}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Architettura}{57}{section.3.1}%
+\contentsline {subsubsection}{Interoperabilità dei componenti}{59}{section*.57}%
+\contentsline {section}{\numberline {3.2}Knative Serving}{59}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Caratteristiche Principali}{61}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Architettura e Componenti}{61}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Flusso della Richiesta HTTP (Request Flow)}{63}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Meccanismo di scale-to-zero e cold start}{64}{subsection.3.2.4}%
+\contentsline {subsubsection}{Gestione del Burst e Modalità Proxy}{64}{section*.61}%
+\contentsline {subsection}{\numberline {3.2.5}Il ruolo del Queue-Proxy}{64}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Knative Eventing}{65}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Lo standard CloudEvents}{66}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Componenti Primitivi: Sources e Sinks}{66}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Modelli di Messaggistica}{67}{subsection.3.3.3}%
+\contentsline {subsubsection}{Canali e Sottoscrizioni (Channels and Subscriptions)}{67}{section*.63}%
+\contentsline {subsubsection}{Broker e Trigger (Event Mesh)}{68}{section*.64}%
+\contentsline {section}{\numberline {3.4}Knative Functions}{68}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Architettura}{69}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Ciclo di Vita}{70}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Il processo di Build e Strategie di Containerizzazione}{70}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Modello di sviluppo delle funzioni}{71}{subsection.3.4.4}%
+\contentsline {subsubsection}{Linguaggi supportati e Runtime}{72}{section*.67}%
+\contentsline {section}{\numberline {3.5}Sintesi}{73}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Analisi e Progetto dell'Applicazione}{74}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Scopo dell'applicazione}{74}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Architettura del Sistema}{75}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Architettura Fisica}{76}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Architettura Logica}{76}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Kubebuilder Operator}{77}{section.4.3}%
+\contentsline {subsubsection}{Codice}{79}{section*.71}%
+\contentsline {section}{\numberline {4.4}Knative}{80}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}CRD Watcher}{82}{subsection.4.4.1}%
+\contentsline {paragraph}{Informer}{83}{section*.73}%
+\contentsline {paragraph}{Workqueue}{83}{section*.74}%
+\contentsline {paragraph}{Dispatcher}{84}{section*.75}%
+\contentsline {subsubsection}{La logica di riconciliazione (Sync Handler)}{85}{section*.76}%
+\contentsline {subsection}{\numberline {4.4.2}Funzione Serverless}{87}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}Metodologia di Test e Metriche}{89}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Definizione del Modello di Misurazione}{89}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Ambiente di Esecuzione e Strumenti}{94}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Script di Generazione del Carico}{95}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Sintesi}{97}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Sperimentazione e Ottimizzazione}{98}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Analisi comparativa iniziale}{98}{section.5.1}%
+\contentsline {subsubsection}{Test Creazione Risorsa Singola}{98}{section*.83}%
+\contentsline {paragraph}{Confronto Distribuzione della latenza totale}{99}{figure.caption.85}%
+\contentsline {section}{\numberline {5.2}Strategia di Ottimizzazione Container Image}{102}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Analisi del problema delle dimensioni}{103}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Implementazione build multi-stage in Go}{104}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Analisi dei risultati intermedi}{106}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Ottimizzazione tramite Image Caching}{106}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Analisi dei risultati intermedi}{107}{subsection.5.3.1}%
+\contentsline {section}{\numberline {5.4}Strategia di Ottimizzazione Runtime}{109}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Integrazione del runtime WASM nel Cluster}{110}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Analisi risultati intermedi}{111}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Strategia di Ottimizzazione MOM}{112}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Introduzione del Message-Oriented Middleware (MOM)}{112}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Analisi risultati intermedi}{114}{subsection.5.5.2}%
+\contentsline {subsubsection}{Durata Totale di Elaborazione}{114}{section*.95}%
+\contentsline {subsubsection}{Utilizzo della CPU}{115}{section*.97}%
+\contentsline {subsubsection}{Efficienza di utilizzo della Memoria}{116}{section*.99}%
+\contentsline {subsubsection}{Test con 50.000 risorse}{117}{section*.101}%
+\contentsline {subsection}{\numberline {5.5.3}Analisi delle criticità e Resource Footprint}{117}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}Ottimizzazione tramite NATS JetStream}{118}{subsection.5.5.4}%
+\contentsline {subsubsection}{Aggiornamento del Watcher}{119}{section*.104}%
+\contentsline {subsubsection}{Consumo Idle: RabbitMQ vs NATS}{122}{section*.105}%
+\contentsline {section}{\numberline {5.6}Analisi Multi-CRD}{123}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Proposta event-driven}{123}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Creazione delle CRD}{124}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Aggiornamento del Watcher}{125}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Adattamento delle Funzioni Consumer}{126}{subsection.5.6.4}%
+\contentsline {subsection}{\numberline {5.6.5}Evoluzione verso l'Architettura serverless con KEDA}{128}{subsection.5.6.5}%
+\contentsline {section}{\numberline {5.7}Sintesi}{130}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Analisi dei Risultati Finali}{131}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Scenario Cold Start}{131}{section.6.1}%
+\contentsline {paragraph}{La correlazione tra dimensione dell'artefatto e latenza di I/O}{133}{section*.110}%
+\contentsline {paragraph}{L'annullamento dei tempi di inizializzazione tramite Wasm}{134}{section*.113}%
+\contentsline {paragraph}{Il compromesso prestazionale nell'esecuzione della logica}{135}{section*.115}%
+\contentsline {subsubsection}{Sintesi dei risultati}{136}{section*.117}%
+\contentsline {section}{\numberline {6.2}Scenario Idle (A riposo)}{137}{section.6.2}%
+\contentsline {subsubsection}{Sintesi dei risultati}{139}{section*.120}%
+\contentsline {section}{\numberline {6.3}Scenario di Batch}{139}{section.6.3}%
+\contentsline {subsubsection}{Stress Test 50.000 Risorse}{141}{section*.123}%
+\contentsline {subsubsection}{Sintesi risultati}{142}{section*.124}%
+\contentsline {section}{\numberline {6.4}Scenario Multi-CRD}{143}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Analisi Comparativa dei Consumi in Stato di \textit {Idle}}{143}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Batch 100 risorse: Analisi dello stress test}{145}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Sintesi dei risultati}{148}{subsection.6.4.3}%
+\contentsline {chapter}{\numberline {7}Conclusioni e Sviluppi Futuri}{149}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Sintesi del Lavoro}{149}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Sviluppi Futuri}{150}{section.7.2}%
+\contentsline {subsubsection}{Evoluzione del Middleware}{150}{section*.129}%
+\contentsline {subsubsection}{Evoluzione del protocollo di comunicazione}{150}{section*.130}%
+\contentsline {subsubsection}{Considerazioni Finali}{151}{section*.131}%

@@ -1,0 +1,86 @@
+\section{Strategia di Ottimizzazione Container Image}
+
+Considerando uno scenario \textit{zero-to-scale}, in cui il Pod viene istanziato ex-novo, la fase di recupero dell'immagine (\textit{image pull}) incide in modo sostanziale sui tempi totali di avvio. Poiché il nodo deve scaricare ed estrarre i layer del container prima di eseguire l'applicazione, esiste una correlazione diretta tra la dimensione dell'artefatto e la durata della \textit{cold start}. L'obiettivo di questa sezione è analizzare le strategie di costruzione (\textit{build strategies}) volte a minimizzare la dimensione dell'immagine, al fine di ridurre il divario prestazionale infrastrutturale evidenziato in precedenza.
+
+\subsection{Analisi del problema delle dimensioni}
+
+Al fine di garantire la coerenza del confronto, sia l'Operator Kubebuilder che la Knative Function sono stati pacchettizzati e distribuiti utilizzando le procedure standard fornite dai rispettivi framework. Un'eccezione è costituita dal componente CRD Watcher: quest'ultimo è stato implementato come Knative Service, poiché il suo pattern di esecuzione non risultava compatibile con le astrazioni fornite da Knative Func. 
+Di seguito vengono riportate le dimensioni delle immagini container risultanti per ciascun servizio.
+\vspace{0.1cm}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcc}
+    \hline
+    \textbf{Componente} & \textbf{Metodo di Build} & \textbf{Dimensione (MB)} \\
+    \hline
+    Kubebuilder Operator & Dockerfile (Distroless) & $\sim$ 77 MB \\
+    Knative Function & Buildpacks (Paketo) & $\sim$ 1,07 GB \\
+    CRD Watcher (Knative Svc) & Dockerfile (Go Base) & $\sim$ 44 MB \\
+    \end{tabular}
+    \label{tab:image_sizes_baseline}
+\end{table}
+
+L'analisi delle dimensioni delle immagini container (OCI) mostra una situazione paradossale: per una funzione che ha il solo compito di stampare un messaggio e delle metriche, l'operazione di build restituisce un'immagine di dimensione superiore a 1GB, che corrisponde ad un risultato \textbf{più di 13 volte} la dimensione di quella di Kubebuilder. 
+Il motivo di questo risultato è dovuto all'utilizzo del builder \verb|s2i| (Source-to-Image) da parte di Knative Func. Per la creazione dell'immagine è stato utilizzato il seguente comando:
+\vspace{0.2cm}
+\begin{lstlisting}[style=bashstyle]
+	func build -b=s2i
+\end{lstlisting}
+\vspace{0.2cm}
+La ragione di dimensioni così elevate è spiegata dagli stessi sviluppatori di Red Hat: la principale caratteristica delle immagini container di base \textit{s2i} è l'universalità. Se da un lato questa garantisce versatilità e funzionamento indipendente dal linguaggio scelto, dall'altro comporta un aumento spropositato delle dimensioni che, per piccoli microservizi, può trasformarsi in una zavorra. Nel nostro caso, infatti, l'ampio set di librerie preinstallate influenza direttamente la dimensione dell'immagine e, di conseguenza, incide negativamente sulle tempistiche di cold start \cite{s2i-builder}. 
+
+
+\subsection{Implementazione build multi-stage in Go}
+Per minimizzare la dimensione della nostra OCI, Docker mette a disposizione la \textit{build multi-stage}, un meccanismo per semplificare la creazione delle immagini e mantenerle leggere.
+
+Le \textit{build multi-stage} consentono di utilizzare più istruzioni \verb|FROM| in un unico file Dockerfile. Ogni stadio può utilizzare un'immagine di base diversa ed è possibile copiare in modo selettivo gli artefatti (come i binari compilati) da uno stadio all'altro. Questo approccio garantisce che dipendenze e strumenti di build non necessari non vengano inseriti nell'immagine finale.
+
+La \textit{build multi-stage} permette di separare l'ambiente di build dall'ambiente runtime: in questo modo, l'applicazione può essere compilata in uno stage con tutti gli strumenti e le librerie necessarie, e poi copiare solo quelle necessarie producendo così un'immagine finale estremamente snella.
+
+\vspace{0.2cm}
+\begin{lstlisting}[style=dockerstyle, label={lst:multi-stage-dockerfile}, caption={Dockerfile Multistage per la creazione di una immagine OCI minima. Per il runtime si usa un'immagine scratch che risulta vuota. }]
+    # --- Builder Stage ---
+    FROM golang:1.25 AS builder
+    WORKDIR /app
+    COPY go.mod go.sum ./
+    RUN go mod download
+    COPY . .
+    RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o main .
+    RUN chmod 755 main
+    # --- Runtime ---
+    FROM scratch
+    WORKDIR /
+    COPY --from=builder /app/main /main
+    USER 65532:65532 # Non-root user for safety
+    ENTRYPOINT ["/main"]
+\end{lstlisting}
+
+L'efficacia del Dockerfile nel Listato \ref{lst:multi-stage-dockerfile} risiede nella netta separazione delle responsabilità. Lo stage di \textit{builder} scarica le dipendenze e compila il binario statico, includendo tutto il necessario per la compilazione (compresi i simboli di debug che pesano notevolmente). Al contrario, lo stage di \textit{runtime} parte da un'immagine scratch (un'immagine vuota, di 0 byte) e riceve esclusivamente il file eseguibile \cite{docker-scratch}.
+
+L'utilizzo dei flag \verb|-ldflags="-s -w"| permette di eliminare le informazioni superflue non necessarie all'esecuzione. Grazie a questa tecnica, si è riusciti ad abbattere drasticamente la dimensione della nostra funzione: la nuova immagine pesa soltanto \textbf{6,91MB}, che corrisponde ad una riduzione del \textbf{99,33\%}!
+
+Per rendere il test coerente con quanto fatto in precedenza, l'immagine statica viene distribuita come \verb|Knative Service|, in modo da poter testare in modo equo lo \textit{zero-scaling}. 
+\vspace{0.25cm}
+\begin{lstlisting}[style=yamlstyle, label={lst:static-service}, caption={Deployment del Knative Service aggiornato con riferimento alla nuova immagine OCI del Listato \ref{lst:multi-stage-dockerfile}}]
+# static-test-func.yaml
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: static-test-func
+  namespace: hello-world-knative
+spec:
+  template:
+    spec:
+      serviceAccountName: knative-service-account
+      containers:
+        - image: ghcr.io/elgaleon/static-test-func:0.0.5
+          imagePullPolicy: IfNotPresent
+\end{lstlisting}
+\vspace{0.25cm}
+
+\subsection{Analisi dei risultati intermedi}
+
+I risultati ottenuti dopo questa ottimizzazione evidenziano che la riduzione del peso dell'immagine non ha mitigato sensibilmente il \textit{cold start}, con latenze di Knative che si attestano su valori analoghi ai precedenti. Nonostante l'invarianza della latenza, il drastico risparmio in termini di storage e velocità di trasferimento rappresenta un traguardo fondamentale per l'efficienza complessiva del sistema.
+\begin{comment}
+Si nota, tuttavia, una variazione nel rapporto relativo tra le due tecnologie: a causa di un incremento dei tempi rilevati per Kubebuilder durante questa sessione di test, il divario si è ridotto, portando Knative a impiegare circa 8 volte il tempo di Kubebuilder (contro le 11 volte della configurazione originale). 
+\end{comment}

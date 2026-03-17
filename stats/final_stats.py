@@ -1,0 +1,147 @@
+import matplotlib.pyplot as plt
+
+kubebuilder_data = [
+    17954,
+    111,
+    302,
+    318,
+    58,
+    96,
+    135,
+    97,
+    164,
+    2231,
+    12167,
+    219,
+    5268,
+    10529,
+    263,
+    1107,
+    143,
+    12740,
+    293,
+    825,
+    90,
+    165,
+    216,
+    154,
+    104,
+    79,
+    166,
+    155,
+    240,
+    20714,
+    384,
+    10144,
+    51649,
+    14508,
+    110,
+    11127,
+    36715,
+    10633,
+    11306,
+    62690,
+    1816,
+    459,
+    26044,
+    22132,
+    2948,
+    346,
+    1288,
+    17429,
+    233,
+    11586,
+    15350,
+    1035,
+    969,
+    749,
+    5091,
+    4454,
+    1124,
+    1035,
+    152,
+    3971,
+                    ]
+knative_func_data = [
+    66,
+    4,
+    6,
+    27,
+    23,
+    14,
+    66,
+    17,
+    5,
+    6,
+]
+
+knative_static_data = [
+    8,
+    33,
+    20,
+    5,
+    9,
+    11,
+    17,
+    178,
+    31,
+    5,
+    5,
+    12,
+    37,
+    56,
+    14,
+    311,
+    12,
+    5,
+    5,
+    9,
+    234,
+    15,
+    42,
+    145,
+    6,
+                       ]
+knative_cache_data = [
+    10,
+    12,
+    20,
+    17,
+    9,
+    19,
+    6,
+    28,
+    5,
+    97,
+    97,
+    10,
+    6,
+    118,
+    30,
+
+                        ]
+
+knative_wasm_data = [
+    785,
+    450,
+    545,
+    740,
+    639,
+    454,
+    593,
+    514,
+    651,
+    334
+]
+
+data = [kubebuilder_data, knative_func_data, knative_static_data, knative_cache_data, knative_wasm_data]
+
+plt.figure(figsize=(6, 8))
+plt.boxplot(data, patch_artist=True, tick_labels=['Kubebuilder', 'Knative Func', 'Knative Static', 'Knative Cache', 'Knative Wasm'])
+
+plt.ylabel('Latenza Esecuzione (microsecondi)')
+plt.title('Distribuzione della Latenza Totale - Static vs Cache')
+plt.grid(True, axis='y', linestyle='--', alpha=0.7)
+
+plt.savefig('boxplot_app_exec_latency_final.png', dpi=600, bbox_inches='tight')
+print("Boxplot salvato come boxplot_kubebuilder.png")

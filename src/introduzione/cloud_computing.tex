@@ -1,0 +1,52 @@
+\section{Cloud Computing}
+\label{sec:cloud-computing}
+
+Il Cloud Computing rappresenta un modello per la distribuzione di servizi di calcolo (come server, risorse di archiviazione, database, rete, software, analisi e intelligence) tramite Internet, offrendo innovazione rapida, risorse flessibili ed economie di scala. 
+Il modello di pagamento è tipicamente a consumo (\textit{pay-as-you-go}): si paga esclusivamente per i servizi cloud utilizzati, permettendo di risparmiare sui costi operativi, di gestire l'infrastruttura in modo più efficiente e di ridimensionare le risorse in base all'evoluzione delle esigenze aziendali \cite{azure-cloud-computing}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.25]{Immagini/cloud_computing.png}
+    \caption{Astrazione del funzionamento del cloud computing.}
+    \label{fig:cloud-abstraction}
+\end{figure}
+
+I modelli di servizio si basano sul concetto di condivisione di risorse di calcolo, software e informazioni \textit{on-demand}. Le aziende o i privati accedono a un pool virtuale di risorse condivise, residenti su server remoti di proprietà e gestiti dai cloud provider. \\
+Rispetto all'infrastruttura \textit{on-premise} tradizionale, il cloud computing offre numerosi benefici:
+
+\begin{itemize}
+    \item \textbf{Costi}: il modello a consumo elimina le spese di capitale per l'acquisto di hardware e software, trasformandole in spese operative variabili;
+    \item \textbf{Scalabilità}: offre la possibilità di scalare elasticamente, ovvero di fornire la giusta quantità di risorse IT (ad esempio: maggiore o minore potenza di calcolo, archiviazione, larghezza di banda) esattamente quando necessario e nella giusta posizione geografica;
+    \item \textbf{Velocità}: la maggior parte dei servizi viene fornita in modalità \textit{self-service} e su richiesta, consentendo il provisioning di grandi quantità di risorse di calcolo in pochi minuti e offrendo alle aziende una notevole flessibilità;
+    \item \textbf{Sicurezza}: i fornitori di servizi cloud offrono un'ampia serie di criteri, tecnologie e controlli che rafforzano la postura di sicurezza complessiva, proteggendo i dati, le app e l'infrastruttura dalle potenziali minacce.
+\end{itemize}
+
+% Ho rimosso la sezione commentata per pulizia, se serve de-commentala.
+
+\subsubsection{Modelli di Servizio Cloud} 
+\label{sec:cloud-services}
+
+I modelli di servizio cloud definiscono il livello di controllo, flessibilità e gestione che il fornitore offre all'utente. I tre modelli principali sono Infrastructure-as-a-Service (IaaS), Platform-as-a-Service (PaaS) e Software-as-a-Service (SaaS), ai quali si aggiunge il paradigma emergente del serverless Computing.
+
+
+\paragraph{Infrastructure-as-a-Service (IaaS)}
+\label{sec:iaas}
+L'Infrastructure-as-a-Service (IaaS) è il livello base dei servizi cloud. Consente alle organizzazioni di noleggiare l'infrastruttura IT - composta da server (macchine virtuali), archiviazione, reti, sistemi operativi - da un provider cloud con un modello a consumo. 
+L'IaaS offre il massimo livello di controllo sulle risorse IT e presenta le maggiori similitudini con le tradizionali risorse \textit{on-premise}, permettendo di gestire direttamente il sistema operativo e le applicazioni installate. Esempi noti includono Amazon EC2, Google Compute Engine e Microsoft Azure Virtual Machines \cite{iaas}.
+
+\paragraph{Platform-as-a-Service (PaaS)}
+\label{sec:paas}
+Il Platform-as-a-Service (PaaS) fornisce un ambiente completo di sviluppo e distribuzione nel cloud, con risorse che consentono di distribuire qualsiasi cosa, dalle semplici app basate sul cloud alle applicazioni aziendali sofisticate. 
+A differenza dello IaaS, il PaaS astrae la gestione dell'infrastruttura sottostante (server, storage, rete, OS), permettendo agli sviluppatori di concentrarsi esclusivamente sulla logica dell'applicazione e sulla gestione dei dati. Include middleware, strumenti di sviluppo, servizi di Business Intelligence (BI) e sistemi di gestione di database. Esempi comuni sono AWS Elastic Beanstalk, Heroku e Google App Engine \cite{paas}.
+
+\paragraph{Software-as-a-Service (SaaS)}
+\label{sec:saas}
+Il Software-as-a-Service (SaaS) è un metodo di distribuzione di applicazioni software tramite Internet, in cui il provider cloud ospita e gestisce l'applicazione software e l'infrastruttura sottostante, occupandosi anche della manutenzione (come gli aggiornamenti del software e le patch di sicurezza). 
+Gli utenti si connettono all'applicazione tramite Internet, solitamente con un browser web sul telefono, sul tablet o sul PC. Esempi diffusi includono Microsoft 365, Salesforce, Gmail e Dropbox \cite{saas}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.25]{Immagini/iaas-paas-saas.png}
+    \caption{Confronto dei modelli di responsabilità condivisa: On-Premise vs IaaS vs PaaS vs SaaS. In arancione i servizi offerti dal fornitore, mentre in azzurro quelli che il cliente deve gestire \cite{iaas-vs-paas-vs-saas}.}
+    \label{fig:iaas-paas-saas}
+\end{figure}

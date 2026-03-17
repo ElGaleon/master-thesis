@@ -1,0 +1,1348 @@
+\section{Strategie di ottimizzazione} 
+I risultati sperimentali hanno isolato nel tempo di avvio dell'infrastruttura il principale collo di bottiglia  della soluzione Knative. La discrepanza tra il tempo di esecuzione della logica (trascurabile) e il tempo totale di risposta indica la presenza di un margine di miglioramento significativo agendo sulla configurazione del ciclo di vita dei Pod. In questa sezione verranno esplorate diverse strategie per ridurre il tempo di bootstrap, bilanciando il trade-off tra consumo di risorse e latenza.
+
+\subsection{Analisi dell'overhead del Middleware RabbitMQ} 
+
+
+\subsubsection{Consumo Idle: RabbitMQ vs NATS}
+Il primo confronto che si intende affrontare è quello del consumo a riposo. Dopo un primo utilizzo, l'occupazione di memoria del cluster RabbitMQ si stabilizza intorno ai 100 MiB. NATS, invece, grazie al file storage, a riposo minimizza il consumo intorno ai 10 MiB, riducendo quindi del 90\% rispetto alla soluzione iniziale.
+
+\begin{figure}[H]
+    \centering
+    % --- PRIMO GRAFICO (MEMORIA) ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,   % CORRETTO: Si adatta alla larghezza della subfigure
+                height=7cm,         % Uniformata l'altezza
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={RabbitMQ, NATS},
+                xtick={RabbitMQ, NATS},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=140,   % Dato un po' di "aria" sopra il 105
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,    % Larghezza barre coerente
+                axis line style={-},
+                tick align=outside,
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=red!40, draw=red!80!black}    
+                },
+            ]
+            
+            \addplot coordinates {(RabbitMQ, 105)};
+            \addplot coordinates {(NATS, 11)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM}
+        \label{fig:confronto_ram}
+    \end{subfigure}
+    \hfill % Spinge i grafici ai lati
+    % --- SECONDO GRAFICO (CPU) ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,   % CORRETTO: Era 12cm (troppo largo), ora è dinamico
+                height=7cm,         % Uniformata l'altezza
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={RabbitMQ, NATS},
+                xtick={RabbitMQ, NATS},
+                nodes near coords,
+                % Formattazione numeri piccoli (4 decimali) per evitare sovrapposizioni o zeri
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=10,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,    % Larghezza barre coerente
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=center,
+                scaled y ticks=false, % Evita notazione scientifica sull'asse se non voluta
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=red!40, draw=red!80!black}    
+                },
+            ]
+            
+            \addplot coordinates {(RabbitMQ, 7.466)};
+            \addplot coordinates {(NATS, 0.873)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU}
+        \label{fig:confronto_cpu}
+    \end{subfigure}
+    
+    \caption{Confronto prestazioni risorse in stato Idle: RabbitMQ vs NATS.}
+    \label{fig:rabbit-vs-nats-idle}
+\end{figure}
+
+\vspace{0.3cm}
+La riduzione del footprint di memoria (-90\%) assume un valore critico se contestualizzata nell'architettura \textit{serverless scale-to-zero} oggetto di questa tesi. 
+In uno scenario in cui i function pod vengono terminati in assenza di traffico, il broker di messaggistica rappresenta il principale componente energetico e computazionale dell'intero cluster. L'overhead introdotto da RabbitMQ imponeva una "tassa fissa" di oltre 100 MiB per nodo, rendendo di fatto antieconomico il deployment su dispositivi Edge o IoT con risorse vincolate (es. nodi con 2-4 GB di RAM). 
+
+Al contrario, il footprint minimale di NATS (scritto in Go e compilato nativamente) permette di collocare il piano di controllo anche su nodi estremamente leggeri, massimizzando la densità di allocazione per i workload effettivi e non per l'infrastruttura di supporto. Questo risultato valida la scelta di NATS non solo come miglioramento prestazionale, ma come fattore abilitante per scenari \textit{High-Density Edge Computing}.
+
+\section{Risultati finali}
+
+Dopo aver dimostrato l'efficienza del middleware NATS JetStream rispetto a RabbitMQ, questa sezione presenta il test comparativo finale, volto a misurare le prestazioni complessive della soluzione ottimizzata rispetto all'architettura di riferimento iniziale.
+
+È doveroso notare che, a causa delle attuali limitazioni dell'ecosistema WebAssembly nella gestione dei socket di rete complessi (necessari per il protocollo NATS), non è stato possibile integrare direttamente la libreria client nativa in ambiente WASM/WASI. Per ovviare a questo vincolo tecnico e garantire comunque un confronto coerente con la tesi di partenza, è stata reintrodotta la funzione Knative originale, compilata staticamente (Go/Linux container). Questa scelta ci permette di isolare i benefici derivanti dal cambio architetturale (Middleware e pattern asincrono) rispetto al runtime di esecuzione. 
+\\
+Un ulteriore vincolo implementativo riguarda il pattern di consumo dei messaggi: l'attuale stato dell'arte delle librerie e della documentazione relativa all'integrazione \textit{push-based} nativa su NATS JetStream ha suggerito l'adozione di un modello di sottoscrizione persistente (\textit{pull-based}). 
+
+Sebbene questa configurazione precluda il meccanismo di \textit{scale-to-zero} (poiché il worker deve rimanere attivo per mantenere la connessione al broker), essa offre un inatteso vantaggio metodologico: replica fedelmente il ciclo di vita continuo tipico di un Kubernetes Operator standard (basato su Kubebuilder). 
+
+Di conseguenza, i dati raccolti nel confronto non sono influenzati dallo spegnimento dei pod, ma rappresentano una comparazione pura dell'efficienza a regime tra le due architetture software.
+
+L'insieme delle prove sperimentali condotte -- che spaziano dallo scenario a riposo (\textit{Idle}) fino a un carico critico di 50.000 risorse -- delinea un quadro prestazionale che valida empiricamente la scelta di migrare verso \textbf{NATS JetStream}, dimostrando una superiore scalabilità e stabilità del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{Immagini/nats-diagram.png}
+    \caption{Diagramma EDA con NATS}
+    \label{fig:nats-diagram}
+\end{figure}
+
+\subsection{Scenario Idle} Il seguente test è stato svolto in un periodo di totale inattività del sistema per una durata di tre giorni (72 ore). L'obiettivo primario di questa fase era verificare se l'architettura distribuita (EDA), pur introducendo nuovi componenti infrastrutturali (Broker, Watcher, Dispatcher), potesse competere con l'efficienza di un singolo binario monolitico (Kubebuilder).
+
+I risultati, illustrati nella Figura \ref{fig:confronto_idle_results}, delineano uno scenario estremamente positivo:
+
+\begin{itemize} \item \textbf{Memoria (RAM):} La soluzione EDA registra un consumo complessivo di 31.86 MiB, discostandosi di meno di 1 MiB (+3\%) rispetto alla soluzione monolitica (30.90 MiB). Questo dato è significativo poiché dimostra che l'overhead di frammentazione, tipico delle architetture a microservizi, è stato quasi interamente neutralizzato grazie all'efficienza del middleware NATS e all'ottimizzazione dei binari Go. \item \textbf{Processore (CPU):} Inaspettatamente, l'architettura a eventi ha mostrato un'efficienza superiore, con un consumo medio di 1.567m (millicores) contro i 2.490m di Kubebuilder, realizzando una riduzione del consumo di cicli CPU del \textbf{37\%}. Ciò suggerisce che il modello reattivo di NATS gestisce lo stato di \textit{idle} in modo più efficiente rispetto al loop di riconciliazione continuo del controller Kubernetes standard. \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=50,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 30.9)};
+            \addplot coordinates {(EDA, 31.86)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_ram_res}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=5,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 2.49)};
+            \addplot coordinates {(EDA, 1.567)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_cpu_res}
+    \end{subfigure}
+    
+    \caption{Confronto dell'efficienza infrastrutturale a riposo.}
+    \label{fig:confronto_idle_results}
+\end{figure}
+
+È possibile scomporre il consumo complessivo della soluzione EDA nei suoi tre costituenti fondamentali per valutarne l'incidenza individuale sul totale.
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Watcher, NATS, Func},
+                xtick={Watcher, NATS, Func},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=20,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 6.16)};
+            \addplot coordinates {(NATS, 10.9)};
+            \addplot coordinates {(Func, 14.8)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_eda_ram}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Watcher, NATS, Func},
+                xtick={Watcher, NATS, Func},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=1,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},    
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 0.151)};
+            \addplot coordinates {(NATS, 0.873)};
+            \addplot coordinates {(Func, 0.543)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_eda_cpu}
+    \end{subfigure}
+
+    \caption{Confronto dell'efficienza infrastrutturale EDA a riposo.}
+    \label{fig:confronto_eda_idle_results}
+\end{figure}
+
+\vspace{0.3cm}
+Analizzando nel dettaglio la ripartizione del carico tra i microservizi (Figura \ref{fig:confronto_eda_ram} e \ref{fig:confronto_eda_cpu}), emergono considerazioni architetturali rilevanti:
+
+\begin{itemize}
+    \item \textbf{Watcher:} Il componente Watcher, sviluppato ad-hoc in Go, dimostra un'efficienza straordinaria con soli 6,16 MiB di RAM e un utilizzo CPU trascurabile (0,15m). Se confrontato con il controller monolitico Kubebuilder (30,9 MiB), il Watcher svolge la funzione di monitoraggio consumando l'\textbf{80\% di memoria in meno}. Questo valida l'idea di disaccoppiare la fase di "rilevamento" da quella di "elaborazione".
+    
+    \item \textbf{NATS:} Il middleware si attesta su circa 11 MiB e 0,87m CPU. Questo rappresenta il "prezzo" da pagare per la distribuzione. Tuttavia, è un costo fisso che non scala linearmente con la complessità della logica di business, a differenza di quanto avverrebbe gonfiando il monolite.
+    
+    \item \textbf{Func:} Il componente più oneroso risulta essere il worker (14,8 MiB). Questo consumo non è dovuto alla logica di business (che è in \textit{idle}), ma all'overhead del framework HTTP server (CloudEvents SDK) e dell'ambiente di esecuzione basato su container necessari per mantenere il pod attivo in modalità \textit{Listening}.
+    È doveroso specificare che il consumo rilevato per il componente \textit{Func} non è imputabile esclusivamente alla logica di business (che nel nostro caso è un binario Go estremamente leggero), ma include l'overhead strutturale introdotto da Knative. 
+    Ogni Pod gestito da Knative include infatti un \textit{sidecar container} denominato \textbf{queue-proxy}. 
+
+    Questo componente agisce come gateway inverso per il traffico, gestisce le metriche di osservabilità e applica i limiti di concorrenza. 
+    Il consumo di risorse a riposo (circa 0,5m di CPU e parte della RAM) è quindi da considerarsi come il costo operativo necessario per abilitare le funzionalità di autoscaling e monitoraggio avanzato offerte dalla piattaforma serverless, un compromesso architetturale assente nel deployment monolitico di Kubebuilder.
+\end{itemize}
+
+
+
+\section{Test Multi-CRD}
+L'ultima analisi presentata in questa tesi riguarda la gestione concorrente di molteplici Custom Resource Definitions (CRD). Una delle criticità del pattern standard basato su Kubebuilder risiede nel rapporto, spesso uno a uno, tra la tipologia di risorsa e il controller deputato alla sua riconciliazione. Sebbene garantisca un forte isolamento, questo approccio comporta un significativo overhead di risorse (in particolare memoria RAM) quando il numero di CRD cresce. L'obiettivo di questa sezione è dimostrare come l'architettura event-drivenproposta superi tale limitazione, valutando i benefici in termini di efficienza e densità di consolidamento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/multi-resource-kubebuilder.png}
+    \caption{Kubebuilder - Scenario Multi CRD}
+    \label{fig:multi-resource-kubebuilder}
+\end{figure}
+
+\subsection{Proposta event-driven}
+La proposta di soluzione event-driven sfrutta l'architettura precedentemente illustrata, adattandola allo scenario multi-tenant. Per farlo, è necessario estendere le capacità del Watcher affinché sia in grado di monitorare $N$ risorse eterogenee contemporaneamente e, di conseguenza, configurare il message broker per instradare gli eventi verso $N$ funzioni serverless dedicate. La figura seguente mostra l'astrazione della soluzione proposta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{Immagini/multi_resources_eda.png}
+    \caption{EDA - Scenario Multi CRD. La soluzione event-driven riesce ad utilizzare un watcher solo.}
+    \label{fig:multi-resource-eda}
+\end{figure}
+
+\subsection{Creazione delle CRD}
+Al fine di valutare l'impatto e i consumi derivanti dall'utilizzo di molteplici controller, sono state generate diverse varianti della CRD iniziale. Per semplificare la gestione, tutte le risorse condividono lo stesso API Group ma differiscono per il Kind. Le risorse seguono il seguente template:
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template Definizione Risorsa}]
+# resource_template.yaml
+apiVersion: tesi.benchmark.test/v1
+kind: TestN  # N intero progressivo 
+metadata:
+  name: $CR_NAME
+  namespace: test-workloads
+  annotations:
+    start-time: "${CURRENT_TIME}"
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Aggiornamento del Watcher}
+Per massimizzare l'efficienza del Watcher e mantenere un footprint di memoria ridotto, il codice è stato aggiornato per gestire una lista dinamica di GVR (GroupVersionResource). Questo permette a un singolo processo di sottoscrivere eventi per tutte le tipologie di CRD target.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={config.go - Generazione Dinamica GVR}]
+var resources []schema.GroupVersionResource
+
+// Generazione dinamica delle risorse da monitorare
+for i := 1; i <= crdsCount; i++ {
+    // La Resource deve essere plurale e minuscola (es. test1s)
+    resourceName := fmt.Sprintf("test%ds", i) 
+    
+    resources = append(resources, schema.GroupVersionResource{
+        Group:    group,
+        Version:  version,
+        Resource: resourceName,
+    })
+}
+\end{lstlisting}
+\vspace{0.3cm}
+
+Per quanto riguarda l'integrazione con NATS, lo stream JetStream rimane unico, ma la logica di pubblicazione è stata affinata per creare \textit{Subjects} dinamici basati sul Kind della risorsa. Questo permette un routing preciso degli eventi verso le funzioni consumatrici specifiche.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={send.go - Pubblicazione Dinamica}]
+func (c *Client) Send(eventType string, obj interface{}, name, namespace string, gvk schema.GroupVersionKind) error {
+    subject := fmt.Sprintf("k8s.events.%s.%s", gvk.Kind, eventType)
+    // ... marshaling dei dati ...
+    _, err = c.jetStream.Publish(subject, data)
+    if err != nil {
+        return fmt.Errorf("failed to publish to NATS subject %s: %w", subject, err)
+    }
+    fmt.Printf("Published event for Kind %s to subject %s\n", gvk.Kind, subject)
+    return nil
+}
+\end{lstlisting}
+\vspace{0.3cm}
+
+Infine, l'adeguamento architetturale si conclude nel punto di ingresso dell'applicazione (\texttt{main.go}). L'inizializzazione del controller è stata modificata per accettare l'intera lista delle \textit{GroupVersionResources} (GVRs) recuperata dalla configurazione, anziché una singola risorsa statica. Internamente, il costruttore del controller itera su questa lista per istanziare i relativi \textit{Informer}. È rilevante notare che, nonostante l'estensione al supporto multi-risorsa, la logica dell'handler di eventi rimane invariata, preservando la coerenza del meccanismo di cattura e invio degli eventi.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={main.go - Creazione Controller}]
+	ctrl := controller.New(metadataClient, configuration.GVRs, disp)
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Adattamento delle Funzioni Consumer} 
+Per l'istanziazione delle N funzioni consumer, segregate per tipologia di CRD, è stata generalizzata la logica della funzione singola sviluppata nella fase precedente. L'adeguamento ha mirato a rendere il componente parametrico rispetto alla risorsa da gestire. L'implementazione sfrutta le variabili d'ambiente (Environment Variables) per iniettare dinamicamente il \textit{Subject} NATS specifico a cui la funzione deve sottoscriversi. Questo approccio ha permesso di utilizzare la medesima immagine container per tutte le N istanze, semplificando drasticamente la fase di deployment.
+
+È necessario sottolineare una specifica configurazione architetturale adottata per questo test: utilizzando un modello di consumo esplicitamente \textit{Pull-Based} diretto verso NATS (senza l'intermediazione di un Trigger Knative Eventing standard), i servizi sono stati configurati con \texttt{min-scale: 1}. Questa scelta garantisce che il processo consumer rimanga attivo per effettuare il polling dei messaggi dalla coda JetStream. Questa scelta risulta conforme con quanto fatto nei test di batch effettuati in precedenza.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={service.yaml}]
+    apiVersion: serving.knative.dev/v1
+    kind: Service
+    metadata:
+      name: testN-func-nats
+      namespace: hello-world-knative
+    spec:
+      template:
+        metadata:
+          annotations:
+            autoscaling.knative.dev/min-scale: "1"
+        spec:
+          serviceAccountName: knative-service-account
+          containers:
+            - image: $IMAGE
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: NATS_STREAM
+                  value: "k8s_events"
+                - name: NATS_URL
+                  value: "nats://nats.nats-system.svc:4222"
+                - name: WATCH_RESOURCE
+                  value: "testN"
+                - name: EVENT_TYPE
+                  value: "created"
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Analisi Comparativa dei Consumi in Stato di Idle}
+L'analisi dei consumi in stato di inattività (\textit{idle}) evidenzia la principale criticità del modello basato su \textit{Kubebuilder}: la rigidità del footprint di memoria. L'impiego di 10 controller distinti comporta un'allocazione statica di risorse che non decade al cessare delle richieste, saturando il piano di controllo del cluster proporzionalmente al numero di CRD introdotte.
+
+Al contrario, la soluzione \textit{event-driven} (EDA) proposta mostra un'efficienza superiore grazie al consolidamento della logica di \textit{watching} in un unico componente e al disaccoppiamento offerto da NATS. Come evidenziato nella Figura \ref{fig:confronto_idle_results_multi}, il risparmio di memoria nel test a 10 CRD è superiore al 50\%, mentre il carico sulla CPU risulta ridotto di circa il 70\%.
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=400,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, 
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 300)};
+            \addplot coordinates {(EDA, 140)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_ram_res_multi}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=20,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 14.1)};
+            \addplot coordinates {(EDA, 4.19)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_cpu_res_multi}
+    \end{subfigure}
+    
+    \caption{Confronto dell'efficienza infrastrutturale a riposo.}
+    \label{fig:confronto_idle_results_multi}
+\end{figure}
+
+Tuttavia, scomponendo il consumo della soluzione EDA (Fig. \ref{fig:confronto_eda_idle_results_multi}), emerge che la quota maggioritaria della RAM (circa 100 MiB) è ancora imputabile ai processi consumer che, sebbene inattivi, rimangono istanziati per garantire il polling dei messaggi. 
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Watcher, NATS, Func},
+                xtick={Watcher, NATS, Func},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=120,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 13)};
+            \addplot coordinates {(NATS, 26.7)};
+            \addplot coordinates {(Func, 100)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_eda_ram_multi}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Watcher, NATS, Func},
+                xtick={Watcher, NATS, Func},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=25,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},    
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 0.3)};
+            \addplot coordinates {(NATS, 2.04)};
+            \addplot coordinates {(Func, 18.5)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_eda_cpu_multi}
+    \end{subfigure}
+
+    \caption{Confronto dell'efficienza infrastrutturale EDA a riposo.}
+    \label{fig:confronto_eda_idle_results_multi}
+\end{figure}
+
+\subsection{Batch 100 risorse: Analisi dello stress test} 
+Per validare la robustezza dell'architettura su larga scala, il test è stato esteso alla creazione simultanea di 100 istanze per ogni tipologia di CRD, per un totale di 1.000 risorse gestite. I risultati (Fig. \ref{fig:confronto_idle_results_multi_batch}) confermano una divergenza ancora più netta tra i due modelli.
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=800,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, 
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 600)};
+            \addplot coordinates {(EDA, 285)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_ram_res_multi_batch}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Kubebuilder, EDA},
+                xtick={Kubebuilder, EDA},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=100,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Kubebuilder, 80.18)};
+            \addplot coordinates {(EDA, 18.93)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_cpu_res_multi_batch}
+    \end{subfigure}
+    
+    \caption{Confronto dell'efficienza infrastrutturale a riposo.}
+    \label{fig:confronto_idle_results_multi_batch}
+\end{figure}
+
+Mentre l'approccio \textit{Kubebuilder} mostra un'impennata nei consumi di CPU (circa 80 millicores) e RAM (600 MiB) dovuta alla gestione di migliaia di eventi di riconciliazione concorrenti, la soluzione EDA mantiene un profilo estremamente più conservativo. La differenza di circa 315 MiB di RAM tra le due soluzioni non è solo un risparmio quantitativo, ma rappresenta la capacità del sistema di mantenere la stabilità sotto carico senza saturare le risorse del nodo.
+
+Tuttavia, l'analisi granulare del consumo EDA rivela un dettaglio critico:
+\begin{itemize}
+    \item \textbf{Watcher e NATS}: Mostrano una crescita quasi piatta, confermando l'efficienza del \textit{shared control plane}.
+    \item \textbf{Consumer Functions}: Nonostante l'adozione di NATS, il vincolo del \texttt{min-scale: 1} costringe all'allocazione di 150 MiB di RAM per processi che, terminata la fase di creazione delle risorse, rimangono inattivi.
+\end{itemize}
+
+Questo scenario evidenzia il limite tecnologico dei servizi sempre attivi: in un cluster di produzione con centinaia di operatori diversi, il \textit{footprint} cumulativo di questi consumer diverrebbe insostenibile. Questi dati motivano l'introduzione dello \textit{zero-scaling} tramite KEDA, discusso nella sezione seguente, come passaggio obbligatorio per sbloccare la massima densità di microservizi possibile.
+\subsection{Evoluzione verso l'Architettura serverless con KEDA} 
+Inizialmente, l'istanziazione delle $N$ funzioni consumer era stata implementata tramite \textit{Knative Services}. Tuttavia, l'adozione di un modello di consumo \textit{Pull-Based} diretto verso NATS introduceva un vincolo architetturale: per permettere al processo consumer di effettuare il polling dei messaggi, era necessaria una configurazione con \texttt{min-scale: 1}. Tale approccio, seppur funzionale, risultava inefficiente in termini di risorse, mantenendo $N$ pod costantemente attivi anche in assenza di eventi.
+
+Per superare questo limite e abilitare un reale modello \textit{scale-to-zero}, l'architettura è stata evoluta sostituendo i servizi Knative con dei \textit{Kubernetes Deployments} standard coordinati da \textbf{KEDA} (\textit{Kubernetes event-driven autoscaling}). In questa nuova configurazione, il compito di monitorare lo stato delle code (\textit{Lag}) viene delegato al \textit{KEDA Operator}, un componente centralizzato e condiviso che interroga periodicamente l'endpoint di monitoraggio di NATS JetStream. 
+
+La scelta di utilizzare uno scaler esterno rispetto a quello nativo offerto da Knative è giustificata dallo stato attuale dell'arte: KEDA offre un'integrazione matura e stabile con NATS JetStream, ampiamente documentata e testata \cite{keda-nats}, mentre l'estensione corrispondente per Knative Eventing risulta tuttora in fase \textit{Beta}.
+
+Questo cambiamento permette di azzerare completamente il numero di repliche dei consumer in periodi di inattività, riducendo drasticamente il \textit{memory footprint} complessivo del sistema. Solo al rilevamento di messaggi non elaborati nello stream, KEDA interviene scalando dinamicamente il Deployment interessato da 0 a 1 (o più) repliche.
+
+
+
+Per la realizzazione è stato necessario convertire i componenti da \textit{Knative Services} a \textit{Deployments} standard. Di seguito si riporta il template utilizzato per le $N$ istanze:
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template Deployment per le funzioni consumer}]
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testN-func-nats
+  namespace: hello-world-knative
+spec:
+  replicas: 0 # Il controllo passa a KEDA
+  selector:
+    matchLabels:
+      app: testN-func-nats
+  template:
+    metadata:
+      labels:
+        app: testN-func-nats
+    spec:
+      serviceAccountName: knative-service-account
+      containers:
+        - name: user-container
+          image: $IMAGE
+          env:
+            - name: NATS_STREAM
+              value: "k8s_events"
+            - name: WATCH_RESOURCE
+              value: "testNs" # Parametrizzato per ogni risorsa
+\end{lstlisting}
+\vspace{0.3cm}
+
+Successivamente sono stati definiti gli oggetti \verb|ScaledObject| di KEDA, necessari per mappare la metrica esterna (Lag di NATS) con l'azione di scaling su Kubernetes:
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template ScaledObject per l'integrazione con NATS}]
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: testN-nats-scaler
+  namespace: hello-world-knative
+spec:
+  scaleTargetRef:
+    name: testN-func-nats
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  cooldownPeriod: 30
+  pollingInterval: 1
+  triggers:
+  - type: nats-jetstream
+    metadata:
+      natsServerMonitoringEndpoint: "nats-headless.nats-system.svc:8222"
+      stream: "k8s_events"
+      consumer: "testNs-watcher-bin"
+      lagThreshold: "10"
+\end{lstlisting}
+\vspace{0.3cm}
+
+La modifica del \verb|cooldownPeriod| a 30 secondi e del \verb|pollingInterval| a un secondo permette di ottenere un sistema estremamente reattivo, garantendo al contempo un rientro tempestivo allo stato di riposo. Tale configurazione, seppur aggressiva nel campionamento delle metriche, risulta sostenibile grazie all'efficienza del \textit{KEDA Operator} e garantisce i migliori risultati in termini di densità di risorse.
+
+\subsubsection{Consumo a riposo}
+L'inserimento di un nuovo soggetto dentro la soluzione event-driven ci permette di valutare se vi è un reale risparmio in condizioni di inattività. Considerando sempre che la soluzione Kubebuilder con 10 controller a riposo consuma all'incirca 300 MiB, in questa sezione confronteremo le due soluzioni proposte da noi.
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Senza zero-scale, Con zero-scale},
+                xtick={Senza zero-scale, Con zero-scale},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=200,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, 
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Senza zero-scale, 140)};
+            \addplot coordinates {(Con zero-scale, 130)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_ram_res_multi_batch_keda}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Senza zero-scale, Con zero-scale},
+                xtick={Senza zero-scale, Con zero-scale},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=30,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Senza zero-scale, 18.93)};
+            \addplot coordinates {(Con zero-scale, 20.11)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_cpu_res_multi_batch_keda}
+    \end{subfigure}
+    
+    \caption{Confronto dell'efficienza infrastrutturale a riposo.}
+    \label{fig:confronto_idle_results_multi_batch_keda}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth, % Usa tutta la larghezza della subfigure
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Watcher, NATS, Func, KEDA},
+                xtick={Watcher, NATS, Func, KEDA},
+                % Riduciamo la dimensione del font per le etichette dell'asse X
+                xticklabel style={font=\footnotesize},
+                nodes near coords,
+                nodes near coords style={font=\footnotesize\bfseries}, % Font più piccolo per i numeri sopra le barre
+                ymin=0, ymax=140, % Alzato un po' per non far toccare i numeri al bordo
+                ymajorgrids=true,
+                grid style=dashed,
+                % --- OTTIMIZZAZIONI SPAZIO ---
+                enlarge x limits=0.2,   % Ridotto da 0.5 a 0.2 per dare spazio alle barre
+                bar width=0.6cm,        % Ridotto da 1.2cm a 0.6cm
+                % -----------------------------
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt,
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},
+                    {fill=orange!60, draw=orange!80!black} % Colore per KEDA
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 13)};
+            \addplot coordinates {(NATS, 26.7)};
+            \addplot coordinates {(Func, 30)};
+            \addplot coordinates {(KEDA, 65)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM a riposo}
+        \label{fig:confronto_eda_ram_multi_keda}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Watcher, NATS, Func, KEDA},
+                xtick={Watcher, NATS, Func, KEDA},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=20,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.2,   % Ridotto da 0.5 a 0.2 per dare spazio alle barre
+                bar width=0.6cm,   
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},
+                    {fill=orange!60, draw=orange!80!black}
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 0.3)};
+            \addplot coordinates {(NATS, 2.04)};
+            \addplot coordinates {(Func, 0.27)};
+            \addplot coordinates {(KEDA, 17.4)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU a riposo}
+        \label{fig:confronto_eda_cpu_multi_keda}
+    \end{subfigure}
+
+    \caption{Confronto dell'efficienza infrastrutturale EDA a riposo.}
+    \label{fig:confronto_eda_idle_results_multi_keda}
+\end{figure}
+
+L'analisi dei dati raccolti evidenzia un importante cambio di paradigma nel consumo delle risorse. Sebbene il valore assoluto della RAM a riposo mostri un calo apparentemente modesto (da 140 MiB a 130 MiB), la scomposizione granulare dei componenti (Fig. \ref{fig:confronto_eda_idle_results_multi_keda}) dimostra l'efficacia dello \textit{zero-scaling}.
+
+Mentre nella soluzione precedente il consumo delle funzioni (\texttt{Func}) rappresentava un costo fisso di 100 MiB (per 10 istanze con \textit{min-scale: 1}), l'adozione di KEDA ha permesso di abbattere tale quota a circa 30 MiB, liberando il cluster dall'onere di mantenere attivi processi inutilizzati. È fondamentale notare come l'attuale consumo sia dominato dall'infrastruttura di controllo (\textit{KEDA Operator} a 55 MiB), la quale però agisce come un costo fisso condiviso: all'aumentare del numero di CRD o delle funzioni gestite, l'overhead di KEDA rimarrà pressoché invariato, mentre nel modello precedente il consumo sarebbe cresciuto linearmente.
+
+L'incremento marginale registrato nell'utilizzo della CPU (da 18,93 a 20,11 millicores) è un \textit{trade-off} ampiamente giustificato. Tale valore riflette l'attività del \textit{KEDA Operator} che, con un \texttt{pollingInterval} di 1 secondo, garantisce una reattività quasi istantanea al sistema. 
+
+\subsubsection{Test Batch con 100 Risorse}
+Il test batch condotto su un volume di 1.000 risorse totali (100 per ogni tipologia di CRD) permette di osservare il comportamento del sistema sotto una pressione infrastrutturale significativa. In questo scenario, il confronto tra la soluzione EDA standard e l'ottimizzazione tramite KEDA rivela dati apparentemente controintuitivi ma tecnicamente profondi.
+
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Senza zero scale, Con zero scale},
+                xtick={Senza zero scale, Con zero scale},
+                nodes near coords,
+                nodes near coords style={font=\bfseries},
+                ymin=0, ymax=320,
+                ymajorgrids=true,
+                grid style=dashed,
+                enlarge x limits=0.5,
+                bar width=1.2cm,
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt, 
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Senza zero scale, 285)};
+            \addplot coordinates {(Con zero scale, 276.1)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM}
+        \label{fig:confronto_ram_res_multi_batch_keda_1}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Senza zero scale, Con zero scale},
+                xtick={Senza zero scale, Con zero scale},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=120,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.5,
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black}    
+                },
+            ]
+            
+            \addplot coordinates {(Senza zero scale, 80.18)};
+            \addplot coordinates {(Con zero scale, 93.68)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU}
+        \label{fig:confronto_cpu_res_multi_batch_keda_fix}
+    \end{subfigure}
+    
+    \caption{Confronto dell'efficienza infrastrutturale su test di 1.000 risorse.}
+    \label{fig:confronto_idle_results_multi_batch_keda_fix}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    % --- GRAFICO RAM ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth, % Usa tutta la larghezza della subfigure
+                height=6.5cm,
+                title={\textbf{Consumo Memoria (MiB)}},     
+                symbolic x coords={Watcher, NATS, Func, KEDA},
+                xtick={Watcher, NATS, Func, KEDA},
+                % Riduciamo la dimensione del font per le etichette dell'asse X
+                xticklabel style={font=\footnotesize},
+                nodes near coords,
+                nodes near coords style={font=\footnotesize\bfseries}, 
+                ymin=0, ymax=190, 
+                ymajorgrids=true,
+                grid style=dashed,
+                % --- OTTIMIZZAZIONI SPAZIO ---
+                enlarge x limits=0.2,   % Ridotto da 0.5 a 0.2 per dare spazio alle barre
+                bar width=0.6cm,        % Ridotto da 1.2cm a 0.6cm
+                % -----------------------------
+                axis line style={-},
+                tick align=outside,
+                bar shift=0pt,
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},
+                    {fill=orange!60, draw=orange!80!black} % Colore per KEDA
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 26.7)};
+            \addplot coordinates {(NATS, 27.2)};
+            \addplot coordinates {(Func, 60)};
+            \addplot coordinates {(KEDA, 165.8)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo RAM}
+        \label{fig:confronto_eda_ram_multi_keda_100}
+    \end{subfigure}
+    \hfill
+    % --- GRAFICO CPU ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=\linewidth,
+                height=6.5cm,
+                title={\textbf{Consumo CPU (millicores)}},      
+                symbolic x coords={Watcher, NATS, Func, KEDA},
+                xtick={Watcher, NATS, Func, KEDA},
+                nodes near coords,
+                nodes near coords style={
+                    font=\bfseries\footnotesize, 
+                    /pgf/number format/fixed, 
+                    /pgf/number format/precision=4
+                },
+                ymin=0, ymax=100,
+                ymajorgrids=true,
+                grid style=dashed,
+                bar width=1.2cm,
+                enlarge x limits=0.2,   % Ridotto da 0.5 a 0.2 per dare spazio alle barre
+                bar width=0.6cm,   
+                axis line style={-},
+                tick align=outside,
+                scaled y ticks=false,
+                bar shift=0pt, % Centra le barre
+                cycle list={
+                    {fill=blue!40, draw=blue!80!black},
+                    {fill=green!40!black!50, draw=green!60!black},  
+                    {fill=red!60!black!50, draw=red!60!black},
+                    {fill=orange!60, draw=orange!80!black}
+                },
+            ]
+            
+            \addplot coordinates {(Watcher, 3.31)};
+            \addplot coordinates {(NATS, 18.9)};
+            \addplot coordinates {(Func, 0.3)};
+            \addplot coordinates {(KEDA, 71.7)};
+        
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Utilizzo CPU}
+        \label{fig:confronto_eda_100_cpu_multi_keda}
+    \end{subfigure}
+
+    \caption{Confronto dell'efficienza infrastrutturale EDA con batch da 1.000 risorse.}
+    \label{fig:confronto_eda_100_results_multi_keda}
+\end{figure}
+
+\noindent I risultati del test batch su 1.000 risorse (Fig. \ref{fig:confronto_idle_results_multi_batch_keda_fix}) evidenziano il raggiungimento di un "punto di pareggio" architetturale. A differenza del test su scala ridotta, in questo scenario il risparmio di memoria RAM risulta marginale (circa il 3\%), attestandosi su un valore di \textbf{276.1 MiB}.
+
+L'analisi granulare dei componenti (Fig. \ref{fig:confronto_eda_100_results_multi_keda}) chiarisce la natura di questo dato: l'eliminazione del footprint delle funzioni consumer è quasi interamente compensata dall'incremento del consumo del \textit{KEDA Operator} (\textbf{165.8 MiB}). Tale fenomeno è riconducibile all'intensiva attività di gestione delle strutture dati interne necessarie per monitorare dieci diversi \textit{ScaledObject} in un contesto di alta densità di risorse.
+
+Similmente, il consumo di CPU registra un incremento, raggiungendo i \textbf{93.68 millicores}. Questo sovraccarico è imputabile alla frequenza di polling (\texttt{pollingInterval: 1}) che, se applicata a un volume elevato di risorse, costringe l'operatore a un ciclo continuo di interrogazione e calcolo della \textit{lag} su NATS JetStream.
+
+\vspace{0.2cm}
+
+\subsubsection{Considerazioni conclusive sull'ottimizzazione}
+Sebbene i dati quantitativi in stato di \textit{idle} non mostrino il vantaggio netto osservato nei test precedenti, l'adozione dello \textit{zero-scaling} rimane preferibile per due ragioni qualitative fondamentali:
+\begin{enumerate}
+    \item \textbf{Disponibilità di risorse dinamiche}: Anche se l'overhead del piano di controllo è simile, la RAM occupata da KEDA è "prevedibile" e costante, mentre quella dei pod consumer (se lasciati attivi) tenderebbe a frammentare la memoria dei nodi worker.
+    \item \textbf{Prevenzione del rumore infrastrutturale}: Centralizzare il monitoraggio in KEDA evita che 1.000 istanze potenzialmente attive generino picchi incontrollati di traffico verso l'API Server o il bus NATS, garantendo una maggiore stabilità complessiva del cluster durante le fasi di picco.
+\end{enumerate}
+
+
+
+\begin{comment}
+Identificata la libreria \textit{client-go} come unico punto di interazione con l'API Server, l'indagine si è focalizzata sulla sua configurazione interna. L'ispezione del codice sorgente della dipendenza ha confermato l'ipotesi: il client viene inizializzato con dei limiti di rate limiting molto stringenti, pensati per evitare di sovraccaricare il master node in scenari standard, ma inadatti a test di carico intensivi.
+
+Come mostrato nel Listing \ref{code:knative-retrieve-kube-config}, la struttura di configurazione rivela i valori predefiniti responsabili del collo di bottiglia:
+
+\begin{lstlisting} [style=gostyle, caption={config.go}, ]
+// Config holds the common attributes that can be passed to a Kubernetes client on initialization.
+type Config struct {
+    // QPS indicates the maximum QPS to the master from this client.
+    // If it's zero, the created RESTClient will use DefaultQPS: 5
+    // Setting this to a negative value will disable client-side ratelimiting
+    // unless `Ratelimiter` is also set.
+    QPS float32
+
+    // Maximum burst for throttle.
+    // If it's zero, the created RESTClient will use DefaultBurst: 10.
+    Burst int
+
+    // Rate limiter for limiting connections to the master from this client. If present overwrites QPS/Burst
+    RateLimiter flowcontrol.RateLimiter
+}
+\end{lstlisting}
+\vspace{0.5cm}
+
+Per la definizione dei nuovi parametri di ottimizzazione, si è scelto di non disabilitare completamente il rate limiter (impostando valori negativi o infiniti), per mantenere un comportamento realistico e controllato. La strategia adottata è stata quella di parametrare il client Knative sulle performance massime registrate dal controller nativo Kubebuilder. Poiché quest'ultimo ha raggiunto picchi di circa 180 risorse al secondo nei test precedenti, si è deciso di innalzare i limiti di Knative a valori comparabili:
+
+\begin{itemize} 
+    \item \textbf{QPS:} 200 (aumento di 40x rispetto al default) 
+    \item \textbf{Burst:} 400 (per gestire i picchi transitori) 
+\end{itemize}
+
+Questa modifica mira a rimuovere il "freno" lato client, permettendo così di misurare i reali limiti architetturali di Knative a parità di throughput con la soluzione nativa.
+
+\begin{figure}[H]
+    \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                title={Durata totale test (per architettura)},
+                xlabel={Numero risorse},
+                ylabel={batchDuration [secondi]},
+                xmin=0, xmax=30000,
+                ymin=0, ymax=300,
+                width=0.9\textwidth,
+                height=8cm,
+                scaled x ticks=false,
+                xtick={1000,5000,10000,15000,20000,25000,30000},
+                ytick={50, 100, 150, 200, 250, 300},
+                legend pos=north west,
+                ymajorgrids=true,
+                grid style=dashed,
+            ]
+            
+            \addplot[
+                color=blue,
+                mark=square,
+                ]
+                coordinates {
+                (1,0.37)(50,1.19)(100,1.34)(500,3.16)(1000,4.41)(2000,13.6)(5000,27.95)(10000,57.69)(15000,155.6)(20000,148.63)(25000,246.53)(30000,272.84)
+                };
+                \addplot[
+                color=red,
+                mark=square,
+                ]
+                coordinates {
+                (1,3.22)(50,3.34)(100,4.2)(500,5.6)(1000,7.67)(2000,15.07)(5000,28.94)(10000,57.71)(15000,156.63)(20000,148.64)(25000,247.32)(30000,272.85)
+                };
+                \legend{Kubebuilder, Knative}
+            \end{axis}
+        \end{tikzpicture}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            title={Throughput (per architettura)},
+            xlabel={Numero risorse},
+            ylabel={Numero risorse elaborate al secondo},
+            xmin=0, xmax=30000,
+            ymin=0, ymax=250,
+            width=0.9\textwidth,
+            height=8cm,
+            scaled x ticks=false,
+            xtick={1000,5000,10000,15000,20000,25000,30000},
+            ytick={50, 100, 150, 200},
+            legend pos=north east,
+            ymajorgrids=true,
+            grid style=dashed,
+        ]
+        
+        \addplot[
+            color=blue,
+            mark=square,
+            ]
+            coordinates {
+                (1,2.72)(50,42.14)(100,74.41)(500,158)(1000, 226.73)(2000,147.07)(5000,178.88)(10000,173.34)(15000,96.4)(20000,134.56)(25000,101.41)(30000,109.96)
+            };
+            \addplot[
+            color=red,
+            mark=square,
+            ]
+            coordinates {
+                (1,0.46)(50,14.98)(100,23.83)(500,89.35)(1000,130.36)(2000,132.74)(5000,172.8)(10000,173.32)(15000,95.77)(20000,134.56)(25000,101.09)(30000,109.95)
+            };
+            \legend{Kubebuilder, Knative}
+        \end{axis}
+    \end{tikzpicture}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            title={Tempo medio di attesa in coda (per architettura)},
+            xlabel={Numero risorse},
+            ylabel={queueLatency (s)},
+            xmin=0, xmax=30000,
+            ymin=0, ymax=4000,
+            width=0.9\textwidth,
+            height=8cm,
+            scaled x ticks=false,
+            xtick={1000,5000,10000,15000,20000,25000,30000},
+            ytick={0, 250, 500, 1000, 2000, 3000, 3500},
+            legend pos=north east,
+            ymajorgrids=true,
+            grid style=dashed,
+        ]
+    
+        \addplot[
+            color=blue,
+            mark=square,
+            ]
+            coordinates {
+                (1,366)(50,422.64)(100,320.3)(500,495.21)(1000, 504.09)(2000,495.88)(5000,497.06)(10000,502.8)(15000,503.19)(20000,504.13)(25000,505.25)(30000,503.08)
+            };
+            \addplot[
+            color=red,
+            mark=square,
+            ]
+            coordinates {
+                (1,2159)(50,2599.42)(100,3177.85)(500,3274.06)(1000, 3813.27)(2000,2796.1)(5000,1278.56)(10000,935.98)(15000,1120.37)(20000,766.53)(25000,1029.07)(30000,690.94)
+            };
+            \legend{Kubebuilder, Knative}
+        \end{axis}
+    \end{tikzpicture}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            title={Analisi Latenza: Infrastruttura vs App (Scala Log)},
+            xlabel={Numero risorse},
+            ylabel={Latenza media (s) - Scala Log},
+            xmin=0, xmax=30000,
+            ymin=0.001, ymax=1000,
+            width=0.9\textwidth,
+            height=8cm,
+            ymode=log,
+            scaled x ticks=false,
+            xtick={1, 2500,5000,10000,15000,20000,25000,30000},
+            legend pos=south west,
+            ymajorgrids=true,
+            grid style=dashed,
+        ]
+
+        \addplot[
+            color=red,
+            mark=square,
+            ]
+            coordinates {
+                (1,1.389)(50,1.096)(100,1.086)(500,0.393)(1000, 0.135)(2000,0.098)(5000,0.029)(10000,0.015)(15000,0.020)(20000,0.012)(25000,0.009)(30000,0.005)
+            };
+
+        \addplot[
+            color=blue,
+            mark=square,
+            ]
+            coordinates {
+                (1,0.769)(50,1.503)(100,2.092)(500,3.286)(1000, 4.661)(2000,7.474)(5000,13.993)(10000,28.292)(15000,72.277)(20000,69.836)(25000,114.328)(30000,127.065)
+            };
+            \legend{Infrastructure, App Overhead}
+        \end{axis}
+    \end{tikzpicture}
+\end{figure}
+
+\end{comment}

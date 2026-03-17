@@ -1,0 +1,27 @@
+\chapter{Sviluppo}
+
+Al fine di poter confrontare le prestazioni di un Kubernetes Operator e di una soluzione equivalente realizzata con Knative, è stata realizzata un'applicazione basilare che simula un sistema che stampa dei messaggi su una console. L’applicazione è
+chiaramente un esempio, in quanto l’obiettivo primario di questa tesi non è mettere in campo
+un’applicazione completa, bensì lo scopo è evidenziare e comparare le prestazioni delle due soluzioni e, dopodiché, ottimizzare la soluzione equivalente realizzata con Knative.
+
+Le due soluzioni sono state inizialmente sviluppate in Go con i metodi di build e deploy proposti dalle stesse soluzioni.
+
+\input{src/analisi_progetto/scopo.tex}
+
+\input{src/analisi_progetto/architettura.tex}
+
+\input{src/analisi_progetto/implementazione.tex}
+
+\input{src/analisi_progetto/kubebuilder.tex}
+
+\input{src/analisi_progetto/knative.tex}
+
+\input{src/analisi_progetto/analisi_architetturale.tex}
+
+%\input{src/sviluppo/modello_misurazione.tex}
+
+\input{src/analisi_progetto/metodologia_test_strumentazione.tex}
+
+\input{src/analisi_progetto/ottimizzazione.tex}
+
+

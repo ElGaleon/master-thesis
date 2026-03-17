@@ -1,0 +1,29 @@
+\chapter{Analisi e Progetto dell'Applicazione}
+
+Il presente capitolo analizza il processo di sviluppo delle applicazioni oggetto di studio, descrivendone l'architettura logica, fisica e i dettagli a livello di codice. Oltre a evidenziare le scelte implementative che contraddistinguono l'operatore tradizionale dalla soluzione serverless, verranno introdotte le metodologie di test e le metriche di valutazione adottate per il successivo confronto prestazionale.
+\\
+
+Al fine di poter confrontare le prestazioni di un Operator Kubernetes e di una soluzione equivalente realizzata con architettura \textit{event-driven}, è stata realizzata un’applicazione basilare che simula un sistema che stampa dei messaggi su una console. L’applicazione è chiaramente un esempio, in quanto l’obiettivo primario di questa tesi non è mettere in atto un’applicazione completa, bensì lo scopo è evidenziare e comparare le prestazioni delle due soluzioni e, successivamente, ottimizzare la soluzione equivalente in Knative.
+
+Le due soluzioni sono state inizialmente sviluppate in Go con i metodi di build e deploy proposti dalle soluzioni stesse.
+
+%% SCOPO
+\input{src/analisi_progetto/scopo.tex}
+
+%% ARCHITETTURA DEL SISTEMA
+\input{src/analisi_progetto/architettura.tex}
+
+%% KUBEBUILDER OPERATOR
+\input{src/analisi_progetto/kubebuilder.tex}
+
+%% KNATIVE
+\input{src/analisi_progetto/knative.tex}
+
+%% DEFINIZIONE DEL MODELLO DI MISURAZIONE
+% \input{src/sviluppo/modello_misurazione.tex}
+
+%% METODOLOGIA DI TEST E METRICHE
+\input{src/analisi_progetto/metodologia_test_strumentazione.tex}
+
+\section{Sintesi}
+Lo studio della struttura fisica e logica dimostra la possibilità e la solidità della transizione da un operatore monolitico a uno distribuito. Posizionando il modulo di intercettazione direttamente tra l'API Server di Kubernetes e lo strato di persistenza etcd, si è riusciti a isolare la cattura delle mutazioni sulle CRD dalla loro effettiva elaborazione. Questa scelta progettuale pone le basi per delegare il carico computazionale a componenti scalabili, abilitando un flusso \textit{event-driven} che svincola la logica di esecuzione dall'infrastruttura sottostante.

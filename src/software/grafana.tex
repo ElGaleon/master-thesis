@@ -1,0 +1,22 @@
+\section{Grafana}
+\label{sec:grafana}
+
+Grafana \cite{grafana} è una piattaforma interattiva open source per la visualizzazione dei dati e l'osservabilità, sviluppata da Grafana Labs. Permette agli utenti di visualizzare i dati attraverso diagrammi e grafici unificati in una o più dashboard, agevolandone la comprensione e l'interpretazione. 
+Lo strumento consente di eseguire query e impostare avvisi (\textit{alert}) sulle informazioni e sulle metriche indipendentemente dall'ambiente di archiviazione dei dati: server tradizionali, cluster Kubernetes, servizi cloud o database time-series. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/grafana-dashboard.png}
+    \caption{Esempio di dashboard Grafana per il monitoraggio delle risorse del cluster. Grazie a Grafana è possibile monitorare le prestazioni del sistema e inserire metriche personalizzate. }
+    \label{fig:grafana-dashboard}
+\end{figure}
+
+Grazie a questo approccio centralizzato, gli utenti sono in grado di analizzare i dati in maniera più efficace, identificando tendenze e anomalie per migliorare l'efficienza dei processi operativi. Grafana è stata sviluppata secondo i principi dell'open source.
+
+Le funzionalità principali includono:
+\begin{itemize}
+    \item \textbf{Visualizzazioni}: creazione di grafici lato client veloci e flessibili, con una vasta gamma di opzioni (istogrammi, grafici a linee, heatmap, ecc.);
+    \item \textbf{Dashboard dinamiche}: possibilità di creare dashboard riutilizzabili tramite l'uso di variabili di modello (\textit{template variables}), che permettono di cambiare il contesto dei dati (es. selezionare un diverso server o cluster) senza modificare i grafici;
+    \item \textbf{Esplorazione dei dati}: possibilità di esplorare le metriche attraverso query ad-hoc e drill-down dinamici, confrontando diversi intervalli temporali e correlando fonti di dati eterogenee nella stessa vista;
+    \item \textbf{Alerting}: definizione di regole di avviso per le metriche critiche. Il sistema monitora continuamente le soglie impostate e, in caso di \textbf{superamento}, invia notifiche ai sistemi di messaggistica configurati (es. Slack, PagerDuty, Discord).
+\end{itemize}

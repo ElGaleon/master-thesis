@@ -1,0 +1,437 @@
+\section{Scenario Cold Start}
+
+La Figura \ref{fig:boxplot-final-optimizations} sintetizza l'efficacia delle diverse strategie di mitigazione del cold start esplorate in questo lavoro. Sebbene Kubebuilder mantenga un netto vantaggio architetturale sui tempi di reazione iniziali (fisiologico per un sistema pre-allocato in memoria), è evidente il drastico miglioramento all'interno dell'ecosistema Knative. Il passaggio dall'immagine base all'adozione di compilazioni statiche e politiche di caching ha progressivamente eroso la latenza. Il culmine dell'ottimizzazione è rappresentato dall'implementazione basata su WebAssembly (Wasm). Come teorizzato nella sezione \ref{sec:wasm}, la natura intrinseca della sandbox di Wasm consente di abbattere la latenza mediana di quasi il 40\% rispetto alla funzione originaria, dimostrandosi la tecnologia più promettente per avvicinare il mondo event-driven alle performance dei sistemi monolitici nativi.
+
+%% Distribuzione della Latenza Totale con ottimizzazioni
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            boxplot/draw direction=y,
+            axis background/.style={fill=white},
+            ylabel={Latenza Totale (ms)},
+            xtick={1, 2, 3, 4, 5},
+            ylabel style={yshift=0.5cm},
+            xticklabels={Kubebuilder, Knative Func, Knative Static, Knative Cache, Knative Wasm},
+            xticklabel style={align=center, text width=2cm}, % Inclina le etichette per non sovrapporle
+            ymin=0, ymax=4000,
+            width=15cm, % Allargato per ospitare 5 boxplot comodamente
+            height=9cm,
+            title={\textbf{Distribuzione della Latenza Totale con ottimizzazioni}},
+            ymajorgrids=true,
+            grid style=dashed
+        ]
+        
+        % 1. Dati Kubebuilder (Blu)
+        \addplot+[
+            fill=blue!20,
+            draw=blue,
+            boxplot,
+            mark=*, mark options={fill=blue}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            543\\ 101\\ 170\\ 406\\ 105\\ 130\\ 178\\ 182\\ 167\\ 115\\
+            126\\ 180\\ 598\\ 142\\ 172\\ 394\\ 585\\ 380\\ 574\\ 126\\
+            100\\ 161\\ 275\\ 196\\ 108\\ 88\\ 203\\ 114\\ 134\\ 656\\
+            368\\ 96\\ 940\\ 503\\ 112\\ 124\\ 945\\ 212\\ 251\\ 479\\
+            961\\ 443\\ 135\\ 326\\ 278\\ 640\\ 449\\ 476\\ 631\\ 185\\
+            177\\ 427\\ 81\\ 286\\ 117\\ 610\\ 109\\ 363\\ 200\\ 308\\
+            338\\ 454\\ 157\\ 103\\ 167\\ 98\\ 157\\ 168\\ 104\\ 138\\
+        };
+        
+        % 2. Dati Knative Func (Arancione)
+        \addplot+[
+            fill=orange!20,
+            draw=orange!80!black,
+            boxplot,
+            mark=*, mark options={fill=orange!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            2719\\ 2721\\ 2453\\ 2533\\ 1805\\ 2036\\ 2150\\ 1811\\ 1891\\ 2048\\
+        };
+
+        % 3. Dati Knative Static (Rosso)
+        \addplot+[
+            fill=red!20,
+            draw=red!80!black,
+            boxplot,
+            mark=*, mark options={fill=red!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            2113\\ 2590\\ 2834\\ 2433\\ 2521\\ 2711\\ 3309\\ 2314\\ 2586\\ 1772\\
+            1757\\ 2218\\ 2900\\ 1958\\ 1737\\ 2057\\ 1785\\ 2543\\ 2654\\ 2710\\
+            2464\\ 1948\\ 3734\\ 3058\\ 2089\\
+        };
+
+        % 4. Dati Knative Cache (Verde)
+        \addplot+[
+            fill=green!20,
+            draw=green!60!black,
+            boxplot,
+            mark=*, mark options={fill=green!60!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            1690\\ 3286\\ 1982\\ 1246\\ 1897\\ 2465\\ 2169\\ 1636\\ 1117\\ 2004\\
+            1350\\ 1232\\ 1287\\ 1984\\ 1281\\
+        };
+
+        % 5. Dati Knative Wasm (Viola)
+        \addplot+[
+            fill=purple!20,
+            draw=purple!80!black,
+            boxplot,
+            mark=*, mark options={fill=purple!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            1382\\ 1857\\ 1292\\ 1442\\ 1104\\ 2002\\ 694\\ 1844\\ 908\\ 1899\\
+        };
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Confronto complessivo della latenza totale a valle delle ottimizzazioni applicate. Tutte le soluzioni event-driven hanno una varianza maggiore della soluzione Kubebuilder. La soluzione proposta con WASM è quella che più si avvicina alle tempistiche di un Operator.}
+    \label{fig:boxplot-final-optimizations}
+\end{figure}
+
+L'analisi dei risultati raccolti in questa fase di ottimizzazione permette di tracciare una chiara correlazione causale tra l'ingombro degli artefatti software e le prestazioni del paradigma \textit{event-driven} in scenari di \textit{zero-scaling}. Come emerge dal confronto complessivo, sebbene l'architettura monolitica di Kubebuilder si confermi il limite asintotico ideale per i tempi di reazione (grazie alla sua natura pre-allocata), l'ecosistema Knative ha dimostrato ampi margini di ottimizzazione, culminati con l'adozione di WebAssembly. L'adozione di un binario statico, unita alle strategie di \textit{caching} e, in ultima istanza, alla compilazione in WebAssembly (Wasm), riduce progressivamente l'impatto del \textit{cold start}, dimezzando quasi i tempi di avvio rispetto all'implementazione base di Knative.
+
+\paragraph{La correlazione tra dimensione dell'artefatto e latenza di I/O}
+Il primo fattore abilitante per l'abbattimento del ritardo è visibile nella Figura \ref{fig:image_size}. Il passaggio dall'immagine di \textit{default} (superiore al gigabyte) a un binario statico compilato \textit{scratch} (circa $6,91\text{ MB}$), fino ad arrivare al modulo Wasm (appena $691\text{ KB}$), ha un impatto diretto sulle latenze associate all'operazione di I/O.
+
+ % Confronto Dimensione Immagini
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            bar shift=0pt,
+            width=14cm, height=8cm, 
+            title={\textbf{Confronto Dimensione Immagini}},
+            ylabel={Dimensione (MB)},
+            ylabel near ticks,         
+            ylabel style={yshift=0.5cm},
+            xtick={1, 2, 3, 4, 5}, 
+            xticklabels={
+                Kubebuilder, 
+                Knative Func, 
+                Knative Static, 
+                Knative Cache, 
+                Knative Wasm
+            },
+            xticklabel style={
+                align=center, text width=2cm
+            },
+            nodes near coords,
+            % nodes near coords style={font=\bfseries\footnotesize, /pgf/number format/fixed},
+            ymin=0, ymax=1300, 
+            ymajorgrids=true,
+            grid style=dashed,
+            bar width=1.2cm, 
+            enlarge x limits=0.15, % Leggermente aumentato per distanziare la prima e l'ultima barra dai bordi
+            axis line style={-},
+            tick align=outside,
+        ]
+        
+        % 1. Kubebuilder (Blu)
+        \addplot[fill=blue!20, draw=blue] coordinates {(1, 77)};
+        
+        % 2. Knative Func (Arancione)
+        \addplot[fill=orange!20, draw=orange!80!black] coordinates {(2, 1096)};
+        
+        % 3. KSVC Multi-stage (Rosso)
+        \addplot[fill=red!20, draw=red!80!black] coordinates {(3, 6.91)};
+        
+        % 4. KSVC Static + Cache (Verde)
+        \addplot[fill=green!20, draw=green!60!black] coordinates {(4, 6.91)};
+        
+        % 5. WASM Runtime - Go (Viola)
+        \addplot[fill=purple!20, draw=purple!80!black] coordinates {(5, 0.588)};
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Confronto delle dimensioni delle immagini nelle varie fasi di ottimizzazione. La proposta finale risulta essere più piccola di più di 100 volte rispetto alla proposta Kubebuilder.}
+    \label{fig:image_size}
+\end{figure}
+
+La Figura \ref{fig:boxplot-infra-optimizations} conferma questa dinamica: la drastica riduzione dei dati da trasferire attraverso la rete dal \textit{registry} al nodo fisico permette di comprimere l'attesa infrastrutturale, specialmente quando supportata in sinergia da policy di \textit{image caching}.
+
+% Distribuzione della Latenza Infrastrutturale
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            boxplot/draw direction=y,
+            axis background/.style={fill=white},
+            ylabel={Latenza Infrastrutturale (ms)},
+            ylabel style={yshift=0.5cm},
+            xtick={1, 2, 3, 4, 5},
+            xticklabels={Kubebuilder, Knative Func, Knative Static, Knative Cache, Knative Wasm},
+            xticklabel style={align=center, text width=2cm}, 
+            ymin=-100, ymax=3000, 
+            width=14cm,
+            height=9cm,
+            title={\textbf{Distribuzione della Latenza Infrastrutturale}},
+            ymajorgrids=true,
+            grid style=dashed
+        ]
+        
+        % 1. Dati Kubebuilder (Blu)
+        \addplot+[
+            fill=blue!20,
+            draw=blue,
+            boxplot,
+            mark=*, mark options={fill=blue}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\
+        };
+        
+        % 2. Dati Knative Func (Arancione)
+        \addplot+[
+            fill=orange!20,
+            draw=orange!80!black,
+            boxplot,
+            mark=*, mark options={fill=orange!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            2513\\ 1751\\ 1609\\ 1961\\ 1656\\ 1709\\ 1895\\ 1700\\ 1702\\ 1467\\
+        };
+
+        % 3. Dati Knative Static (Rosso)
+        \addplot+[
+            fill=red!20,
+            draw=red!80!black,
+            boxplot,
+            mark=*, mark options={fill=red!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            1675\\ 1605\\ 2122\\ 1744\\ 1723\\ 2065\\ 2601\\ 2118\\ 2313\\ 1610\\
+            1606\\ 1701\\ 1809\\ 1565\\ 1520\\ 1419\\ 1618\\ 1849\\ 1722\\ 2084\\
+            2162\\ 1766\\ 2718\\ 1964\\ 1499\\
+        };
+
+        % 4. Dati Knative Cache (Verde)
+        \addplot+[
+            fill=green!20,
+            draw=green!60!black,
+            boxplot,
+            mark=*, mark options={fill=green!60!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            908\\ 2436\\ 949\\ 905\\ 1082\\ 2005\\ 1262\\ 758\\ 973\\ 982\\
+            1199\\ 1010\\ 1083\\ 1474\\ 1000\\
+        };
+
+        % 5. Dati Knative Wasm (Viola)
+        \addplot+[
+            fill=purple!20,
+            draw=purple!80!black,
+            boxplot,
+            mark=*, mark options={fill=purple!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            1382\\ 1856\\ 1291\\ 1441\\ 1104\\ 2001\\ 693\\ 1844\\ 907\\ 1899\\
+        };
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Evoluzione della latenza infrastrutturale attraverso le diverse fasi di ottimizzazione. Il risultato migliore è ottenuto tramite image caching.}
+    \label{fig:boxplot-infra-optimizations}
+\end{figure}
+
+Mentre Kubebuilder mantiene una latenza nulla grazie alla sua natura monolitica, si osserva come l'introduzione progressiva della cache e di WebAssembly riesca a comprimere i tempi morti infrastrutturali del modello event-driven.
+
+\paragraph{L'annullamento dei tempi di inizializzazione tramite Wasm}
+Il risultato più emblematico della ricerca è tuttavia quantificabile nella Figura \ref{fig:boxplot-app-init-optimizations}. Mentre le soluzioni containerizzate tradizionali (incluse quelle statiche) necessitano fisiologicamente di centinaia di millisecondi per avviare il processo \textit{guest} e allocare il \textit{runtime} del linguaggio, il modulo WebAssembly registra tempi di inizializzazione statisticamente nulli eguagliando, di fatto, la reattività di una soluzione pre-allocata.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            boxplot/draw direction=y,
+            axis background/.style={fill=white},
+            ylabel={Latenza Inizializzazione App (ms)},
+            xtick={1, 2, 3, 4, 5},
+            ylabel style={yshift=0.5cm},
+            xticklabels={Kubebuilder, Knative Func, Knative Static, Knative Cache, Knative Wasm},
+            xticklabel style={align=center, text width=2cm}, 
+            ymin=-50, ymax=1200, 
+            width=14cm,
+            height=9cm,
+            title={\textbf{Latenza di Inizializzazione Applicazione}},
+            ymajorgrids=true,
+            grid style=dashed
+        ]
+        
+        % 1. Dati Kubebuilder (Blu)
+        \addplot+[
+            fill=blue!20,
+            draw=blue,
+            boxplot,
+            mark=*, mark options={fill=blue}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            525\\ 101\\ 170\\ 405\\ 105\\ 129\\ 178\\ 182\\ 167\\ 113\\
+            114\\ 180\\ 592\\ 131\\ 171\\ 393\\ 585\\ 368\\ 574\\ 125\\
+            100\\ 161\\ 275\\ 196\\ 108\\ 88\\ 203\\ 114\\ 133\\ 635\\
+            368\\ 86\\ 889\\ 488\\ 112\\ 113\\ 909\\ 202\\ 240\\ 416\\
+            959\\ 442\\ 109\\ 303\\ 275\\ 640\\ 448\\ 459\\ 631\\ 174\\
+            161\\ 426\\ 80\\ 285\\ 112\\ 606\\ 108\\ 362\\ 200\\ 304\\
+        };
+        
+        % 2. Dati Knative Func (Arancione)
+        \addplot+[
+            fill=orange!20,
+            draw=orange!80!black,
+            boxplot,
+            mark=*, mark options={fill=orange!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            205\\ 969\\ 843\\ 571\\ 148\\ 327\\ 254\\ 111\\ 188\\ 581\\
+        };
+
+        % 3. Dati Knative Static (Rosso)
+        \addplot+[
+            fill=red!20,
+            draw=red!80!black,
+            boxplot,
+            mark=*, mark options={fill=red!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            438\\ 985\\ 712\\ 689\\ 797\\ 645\\ 707\\ 196\\ 273\\ 162\\
+            151\\ 516\\ 1090\\ 393\\ 215\\ 637\\ 167\\ 694\\ 931\\ 626\\
+            301\\ 181\\ 1016\\ 1094\\ 590\\
+        };
+
+        % 4. Dati Knative Cache (Verde)
+        \addplot+[
+            fill=green!20,
+            draw=green!60!black,
+            boxplot,
+            mark=*, mark options={fill=green!60!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            781\\ 850\\ 1033\\ 340\\ 814\\ 459\\ 907\\ 877\\ 143\\ 1022\\
+            150\\ 222\\ 204\\ 509\\ 281\\
+        };
+
+        % 5. Dati Knative Wasm (Viola)
+        \addplot+[
+            fill=purple!20,
+            draw=purple!80!black,
+            boxplot,
+            mark=*, mark options={fill=purple!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\
+        };
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Confronto dell'evoluzione della latenza di inizializzazione applicativa. WASM riesce ad azzerare i tempi di inizializzazione grazie alla compilazione binaria.}
+    \label{fig:boxplot-app-init-optimizations}
+\end{figure}
+
+La natura intrinseca di Wasm, che opera come una \textit{sandbox} a bassissimo livello senza necessità di replicare un intero sistema operativo, permette al modulo di essere pronto all'elaborazione quasi istantaneamente alla ricezione del \textit{payload}, azzerando di fatto la componente applicativa del \textit{cold start}.
+
+
+\paragraph{Il compromesso prestazionale nell'esecuzione della logica}
+La valutazione dei tempi di esecuzione pura (Figura \ref{fig:boxplot-app-exec-optimizations}) offre un'ulteriore chiave di lettura sui compromessi architetturali. In questo contesto, tutte le implementazioni \textit{serverless} surclassano nettamente Kubebuilder. L'approccio \textit{pull} di quest'ultimo richiede dispendiose interazioni API con il cluster Kubernetes (generando picchi che superano i $60\text{ ms}$), mentre il modello \textit{push} di Knative fornisce alla funzione un evento già utilizzabile e disponibile in memoria. 
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            boxplot/draw direction=y,
+            ylabel style={yshift=0.5cm},
+            ymode=log, % Scala logaritmica essenziale per questi dati
+            log basis y={10},
+            axis background/.style={fill=white},
+            ytick={1, 10, 100, 1000, 10000, 100000},
+            yticklabels={1, 10, 100, 1000, 10000, 100000},
+            ylabel={Latenza Esecuzione ($\mu$s)},
+            xtick={1, 2, 3, 4, 5},
+            xticklabels={Kubebuilder, Knative Func, Knative Static, Knative Cache, Knative Wasm},
+            xticklabel style={align=center, text width=2cm}, 
+            ylabel style={yshift=0.5cm},
+            width=14cm,
+            height=9cm,
+            title={\textbf{Distribuzione della Latenza di Esecuzione (Business Logic)}},
+            ymajorgrids=true,
+            yminorgrids=true,
+            grid style=dashed
+        ]
+        
+        % 1. Dati Kubebuilder (Blu)
+        \addplot+[
+            fill=blue!20,
+            draw=blue,
+            boxplot,
+            mark=*, mark options={fill=blue}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            17954\\ 111\\ 302\\ 318\\ 58\\ 96\\ 135\\ 97\\ 164\\ 2231\\
+            12167\\ 219\\ 5268\\ 10529\\ 263\\ 1107\\ 143\\ 12740\\ 293\\ 825\\
+            90\\ 165\\ 216\\ 154\\ 104\\ 79\\ 166\\ 155\\ 240\\ 20714\\
+            384\\ 10144\\ 51649\\ 14508\\ 110\\ 11127\\ 36715\\ 10633\\ 11306\\ 62690\\
+            1816\\ 459\\ 26044\\ 22132\\ 2948\\ 346\\ 1288\\ 17429\\ 233\\ 11586\\
+            15350\\ 1035\\ 969\\ 749\\ 5091\\ 4454\\ 1124\\ 1035\\ 152\\ 3971\\
+        };
+        
+        % 2. Dati Knative Func (Arancione)
+        \addplot+[
+            fill=orange!20,
+            draw=orange!80!black,
+            boxplot,
+            mark=*, mark options={fill=orange!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            66\\ 4\\ 6\\ 27\\ 23\\ 14\\ 66\\ 17\\ 5\\ 6\\
+        };
+
+        % 3. Dati Knative Static (Rosso)
+        \addplot+[
+            fill=red!20,
+            draw=red!80!black,
+            boxplot,
+            mark=*, mark options={fill=red!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            8\\ 33\\ 20\\ 5\\ 9\\ 11\\ 17\\ 178\\ 31\\ 5\\
+            5\\ 12\\ 37\\ 56\\ 14\\ 311\\ 12\\ 5\\ 5\\ 9\\
+            234\\ 15\\ 42\\ 145\\ 6\\
+        };
+
+        % 4. Dati Knative Cache (Verde)
+        \addplot+[
+            fill=green!20,
+            draw=green!60!black,
+            boxplot,
+            mark=*, mark options={fill=green!60!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            10\\ 12\\ 20\\ 17\\ 9\\ 19\\ 6\\ 28\\ 5\\ 97\\
+            97\\ 10\\ 6\\ 118\\ 30\\
+        };
+
+        % 5. Dati Knative Wasm (Viola)
+        \addplot+[
+            fill=purple!20,
+            draw=purple!80!black,
+            boxplot,
+            mark=*, mark options={fill=purple!80!black}
+        ] table [row sep=\\, y index=0] {
+            data\\
+            785\\ 450\\ 545\\ 740\\ 639\\ 454\\ 593\\ 514\\ 651\\ 334\\
+        };
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Confronto della latenza di esecuzione pura misurata in microsecondi (scala logaritmica). La proposta WASM impiega un tempo più elevato rispetto alle altre proposte event-driven a causa della conversione dell'evento dal formato JSON al binario.}
+    \label{fig:boxplot-app-exec-optimizations}
+\end{figure}
+
+È interessante notare come l'esecuzione in WebAssembly (mediana di circa $500\ \mu\text{s}$) risulti leggermente più lenta rispetto al binario statico nativo ($\sim 20\ \mu\text{s}$). Questo lieve \textit{overhead} è il costo fisiologico imposto dal livello di isolamento della \textit{sandbox} Wasm rispetto all'esecuzione \textit{bare-metal} delle istruzioni. Tuttavia, questo decimo di millisecondo ceduto nella fase di computazione viene ampiamente compensato dai secondi guadagnati nelle fasi di download e avvio.
+
+\subsubsection{Sintesi dei risultati}
+L'analisi prestazionale evidenzia un trend ben definito: l'architettura \textit{event-driven} non riesce a eguagliare i tempi di reattività di una soluzione tradizionale basata su Kubebuilder. Il ritardo imposto dal \textit{cold start} rappresenta un limite strutturale impossibile da azzerare completamente. Tuttavia, le tecniche di ottimizzazione implementate dimostrano come sia possibile ridurre drasticamente questo divario, rendendo il compromesso prestazionale del tutto accettabile.

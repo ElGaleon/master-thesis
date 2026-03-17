@@ -1,0 +1,15 @@
+\section{Scopo dell'applicazione}
+Lo scopo dell'applicazione è simulare un sistema per la stampa di messaggi su console. L'intento è mantenere la logica funzionale il più semplice possibile, così da focalizzare l'analisi esclusivamente sulle prestazioni delle due soluzioni. Di conseguenza, l'applicazione è stata realizzata con un'architettura monolitica e svolge sostanzialmente due operazioni:
+\begin{itemize}
+\item Recupera la risorsa presente nel namespace del cluster;
+\item Esegue la stampa dei messaggi su console.
+\end{itemize}
+
+La figura \ref{fig:application-flow-diagram} mostra il flusso precedentemente descritto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{Immagini/application-flow-diagram.png}
+\caption{Diagramma di flusso dell'applicazione. L'osservatore monitora lo stato della risorsa e, al rilevamento di una modifica, stampa un messaggio a console.}
+\label{fig:application-flow-diagram}
+\end{figure}

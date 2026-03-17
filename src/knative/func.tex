@@ -1,0 +1,74 @@
+\section{Knative Functions}
+\label{sec:knative-functions}
+
+Knative Functions \cite{knative-func} fornisce un modello di programmazione semplificato per l'utilizzo delle funzioni su Knative, astraendo la complessità sottostante di Kubernetes, dei container e della gestione dei Dockerfile.
+
+Il componente consente di creare, compilare e distribuire facilmente funzioni \textit{stateless} ed \textit{event-driven} (come Knative Services) utilizzando l'interfaccia a riga di comando (CLI) \texttt{func}. 
+Quando si crea o si esegue una funzione, il sistema genera automaticamente un'immagine container conforme allo standard OCI (Open Container Initiative), che viene memorizzata in un registro (\textit{container registry}). Ogni aggiornamento del codice sorgente comporta la rigenerazione e l'aggiornamento automatico della relativa immagine.
+È possibile gestire il ciclo di vita delle funzioni utilizzando la CLI standalone \texttt{func} oppure il plugin \texttt{kn func} integrato nella CLI ufficiale di Knative.
+
+\subsection{Architettura}
+Knative Functions opera attraverso una CLI che orchestra la creazione e la distribuzione di funzioni serverless. Invece di scrivere manualmente manifest Kubernetes complessi, gli sviluppatori utilizzano comandi dichiarativi come \texttt{func create}, \texttt{func build} e \texttt{func deploy}. 
+La CLI gestisce l'intero processo di build dell'immagine (tramite Buildpacks, S2I o Dockerfile), il push verso il registro e la creazione del Knative Service (o il deployment su un cluster Kubernetes standard).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{Immagini/func-architecture.png}
+    \caption{Architettura di Knative Functions e composizione degli strumenti messi a disposizione della linea di comando.}
+    \label{fig:func-architecture}
+\end{figure}
+
+\subsection{Ciclo di Vita}
+Il ciclo di vita di una Knative Function si articola in tre fasi distinte: build, deploy e runtime. Il processo inizia con la generazione dell'immagine container OCI tramite i Cloud Native Buildpacks (o Dockerfile), che analizzano il codice sorgente e ne automatizzano la containerizzazione. 
+Una volta effettuato il deploy come Knative Service (KSVC), la funzione entra in uno stato di quiescenza (\textit{scale-to-zero}): la gestione del ciclo di vita operativo è delegata al sistema di autoscaling (KPA). Alla ricezione del primo evento, il componente Activator intercetta la richiesta e innesca il provisioning dei pod (\textit{cold start}); terminata l'elaborazione e trascorso il periodo di grace configurato, il sistema de-provisiona le risorse, riportando il consumo a zero.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-function.png}
+    \caption{Ciclo di vita di una Knative Function. È possibile sviluppare sia funzioni locali che distribuite.}
+    \label{fig:knative-functions-lifecycle}
+\end{figure}
+
+\subsection{Il processo di Build e Strategie di Containerizzazione}
+
+Il comando \texttt{kn func build} costituisce il meccanismo fondamentale per la trasformazione del codice sorgente, residente localmente sulla macchina dello sviluppatore, in un'immagine container conforme allo standard OCI.
+A differenza dei workflow tradizionali, Knative Functions astrae la complessità della containerizzazione delegando la creazione dei layer a strategie di build automatizzate, configurabili tramite il manifest \texttt{func.yaml}.
+
+Il processo si articola in tre fasi: analisi delle dipendenze del progetto, compilazione e pacchettizzazione (\textit{packaging}), e infine il push dell'immagine verso il Container Registry di destinazione. Knative supporta tre principali strategie di build (builder):
+
+\begin{description}
+    \item[Cloud Native Buildpacks (CNB)]
+    Rappresenta lo standard moderno promosso dalla CNCF (Cloud Native Computing Foundation) \cite{cloud-native-buildpacks}. Questa strategia non richiede la presenza di un \texttt{Dockerfile}: il builder ispeziona il codice sorgente, rileva automaticamente il linguaggio utilizzato (ad esempio individuando file come \texttt{go.mod} o \texttt{package.json}) e scarica le dipendenze necessarie.
+    Il vantaggio principale risiede nella sicurezza e nella manutenibilità: i buildpacks permettono di aggiornare il sistema operativo di base dell'immagine (operazione di \textit{rebase}) senza dover ricompilare l'intera applicazione.
+
+    \item[Source-to-Image (S2I)]
+    Strategia matura e consolidata, spesso predefinita in ambienti basati su Red Hat OpenShift \cite{s2i}. Il funzionamento si basa sull'iniezione del codice sorgente all'interno di un'immagine Builder preesistente, che contiene già il compilatore e il runtime necessari.
+    Attraverso l'esecuzione di uno script di assemblaggio (\texttt{assemble}), S2I compila l'applicazione e produce l'immagine finale. Questo approccio è particolarmente efficace per gestire build incrementali.
+
+    \item[OCI (Host / Dockerfile)]
+    È la strategia che offre il massimo controllo granulare, delegando la build al demone Docker (o Podman) locale tramite un \texttt{Dockerfile} esplicito \cite{dockerfile}.
+    Questa modalità è stata fondamentale nel contesto di questa tesi per implementare ottimizzazioni avanzate, come il \textit{multi-stage build} e l'integrazione con runtime sperimentali (es. WebAssembly), permettendo di ridurre drasticamente la dimensione dell'immagine finale.
+\end{description}
+
+\subsection{Modello di sviluppo delle funzioni}
+Knative Functions fornisce un modello di programmazione semplificato che astrae le problematiche infrastrutturali:
+\begin{itemize}
+    \item \textbf{Firma della funzione}: le funzioni seguono un modello di firma semplice che sfrutta librerie standard (come HTTP e CloudEvents) per evitare il \textit{vendor lock-in};
+    \item \textbf{Template integrati}: i template specifici per linguaggio forniscono punti di partenza per i casi d'uso più comuni (es. \verb|cloudevents-handler|, \verb|http-handler|) e si integrano con i framework più diffusi;
+    \item \textbf{Sviluppo locale}: le funzioni possono essere create, eseguite e testate localmente sulla macchina dello sviluppatore prima della distribuzione su Kubernetes;
+    \item \textbf{Containerizzazione automatica}: la CLI \texttt{func} crea automaticamente immagini container dal codice della funzione senza richiedere competenze specifiche su Docker;
+    \item \textbf{Distribuzione semplificata}: i container delle funzioni possono essere eseguiti ovunque sia possibile eseguire un'applicazione HTTP. La CLI \texttt{func} può distribuire il container su Knative Serving, dove è possibile gestirlo successivamente anche tramite la CLI \texttt{kn} o i manifest Kubernetes YAML standard.
+\end{itemize}
+
+\subsubsection{Linguaggi supportati e Runtime}
+Le funzioni supportano molteplici linguaggi di programmazione tramite i \textit{Language Packs}:
+\begin{itemize}
+    \item \textbf{Node.js}: utilizzando framework popolari come Express;
+    \item \textbf{Python}: con supporto a Flask e FastAPI;
+    \item \textbf{Go}: tramite handler HTTP nativi;
+    \item \textbf{Java}: utilizzando Spring Boot e Quarkus;
+    \item \textbf{TypeScript}: supporto completo TypeScript su runtime Node.js.
+    \item \textbf{Rust}: supporto tramite template community-based.
+\end{itemize}
+
+È inoltre possibile creare pacchetti linguistici personalizzati per adattare il container di output a specifiche esigenze progettuali.

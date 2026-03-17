@@ -1,0 +1,182 @@
+\section{Analisi Multi-CRD}
+L'ultima analisi presentata in questa tesi riguarda la gestione concorrente di molteplici Custom Resource Definitions (CRD). Una delle criticità del pattern standard basato su Kubebuilder risiede nel rapporto, spesso uno a uno, tra la tipologia di risorsa e il controller deputato alla sua riconciliazione. Sebbene garantisca un forte isolamento, questo approccio comporta un significativo overhead di risorse (in particolare memoria RAM) quando il numero di CRD cresce. L'obiettivo di questa sezione è dimostrare come l'architettura \textit{event-driven} proposta superi tale limitazione, valutando i benefici in termini di efficienza e densità di consolidamento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/multi-resource-kubebuilder.png}
+    \caption{Kubebuilder - Scenario Multi-CRD. Ad ogni CRD viene assegnato un controller.}
+    \label{fig:multi-resource-kubebuilder}
+\end{figure}
+
+\subsection{Proposta event-driven}
+La proposta di soluzione event-driven sfrutta l'architettura precedentemente illustrata, adattandola allo scenario multi-tenant. Per farlo, è necessario estendere le capacità del Watcher affinché sia in grado di monitorare $N$ risorse eterogenee contemporaneamente e, di conseguenza, configurare il message broker per instradare gli eventi verso $N$ funzioni serverless dedicate. La figura \ref{fig:multi-resource-eda} mostra l'astrazione della soluzione proposta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{Immagini/multi_resources_eda.png}
+    \caption{EDA - Scenario Multi-CRD. La soluzione event-driven riesce ad utilizzare un watcher solo per N CRD.}
+    \label{fig:multi-resource-eda}
+\end{figure}
+
+\subsection{Creazione delle CRD}
+Al fine di valutare l'impatto e i consumi derivanti dall'utilizzo di molteplici controller, sono state generate diverse varianti della CRD iniziale. Per semplificare la gestione, tutte le risorse condividono lo stesso API Group ma differiscono per il \textit{kind}. Le risorse seguono il template mostrato dal Listato \ref{lst:testN-template}.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template Definizione Risorsa}, label={lst:testN-template}]
+# resource_template.yaml
+apiVersion: tesi.benchmark.test/v1
+kind: TestN  # N intero progressivo 
+metadata:
+  name: $CR_NAME
+  namespace: test-workloads
+  annotations:
+    start-time: "${CURRENT_TIME}"
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Aggiornamento del Watcher}
+Per massimizzare l'efficienza del Watcher e mantenere un footprint di memoria ridotto, il codice è stato aggiornato per gestire una lista dinamica di GVR (GroupVersionResource). Questo permette a un singolo processo di sottoscrivere eventi per tutte le tipologie di CRD target.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={config.go - Generazione Dinamica GVR}]
+var resources []schema.GroupVersionResource
+
+// Generazione dinamica delle risorse da monitorare
+for i := 1; i <= crdsCount; i++ {
+    // La Resource deve essere plurale e minuscola (es. test1s)
+    resourceName := fmt.Sprintf("test%ds", i) 
+    
+    resources = append(resources, schema.GroupVersionResource{
+        Group:    group,
+        Version:  version,
+        Resource: resourceName,
+    })
+}
+\end{lstlisting}
+\vspace{0.3cm}
+
+Per quanto riguarda l'integrazione con NATS, lo stream JetStream rimane unico, ma la logica di pubblicazione è stata affinata per creare \textit{subjects} dinamici basati sul \textit{kind} della risorsa. Questo permette un routing preciso degli eventi verso le funzioni consumatrici specifiche.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={Funzione send.go aggiornata - Pubblicazione dinamica con subject parametrico basato su kind e tipologia di evento.}]
+func (c *Client) Send(eventType string, obj interface{}, name, namespace string, gvk schema.GroupVersionKind) error {
+    subject := fmt.Sprintf("k8s.events.%s.%s", gvk.Kind, eventType)
+    // ... marshaling dei dati ...
+    _, err = c.jetStream.Publish(subject, data)
+    fmt.Printf("Published event for Kind %s to subject %s\n", gvk.Kind, subject)
+    return nil
+}
+\end{lstlisting}
+\vspace{0.3cm}
+
+Infine, l'adeguamento architetturale si conclude nel punto di ingresso dell'applicazione (\texttt{main.go}). L'inizializzazione del controller è stata modificata per accettare l'intera lista delle \textit{GroupVersionResources} (GVRs) recuperata dalla configurazione, anziché una singola risorsa statica. Internamente, il costruttore del controller itera su questa lista per istanziare i relativi \textit{informer}. È rilevante notare che, nonostante l'estensione al supporto multi-risorsa, la logica dell'handler di eventi rimane invariata, preservando la coerenza del meccanismo di cattura e invio degli eventi.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=gostyle, caption={main.go - Creazione controller con passaggio di una lista di GroupVersionResources.}]
+	ctrl := controller.New(metadataClient, configuration.GVRs, disp)
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Adattamento delle Funzioni Consumer} 
+Per l'istanziazione delle N funzioni consumer, segregate per tipologia di CRD, è stata generalizzata la logica della funzione singola sviluppata nella fase precedente. L'adeguamento ha mirato a rendere il componente parametrico rispetto alla risorsa da gestire. L'implementazione sfrutta le variabili d'ambiente (\textit{environment variables}) per iniettare dinamicamente il \textit{subject} NATS specifico a cui la funzione deve sottoscriversi. Questo approccio ha permesso di utilizzare la medesima immagine container per tutte le N istanze, semplificando drasticamente la fase di deployment.
+
+È necessario sottolineare una specifica configurazione architetturale adottata per questo test: utilizzando un modello di consumo esplicitamente \textit{pull-based} diretto verso NATS (senza l'intermediazione di un Trigger Knative Eventing standard), i servizi sono stati configurati con \texttt{min-scale: 1}. Questa scelta garantisce che il processo consumer rimanga attivo per effettuare il polling dei messaggi dalla coda JetStream. Questa scelta risulta conforme con quanto fatto nei test di batch effettuati in precedenza. Il Listato \ref{lst:ksvc-testN} mostra il template del Knative Service aggiornato.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={service.yaml}, label={lst:ksvc-testN}]
+    apiVersion: serving.knative.dev/v1
+    kind: Service
+    metadata:
+      name: testN-func-nats
+      namespace: hello-world-knative
+    spec:
+      template:
+        metadata:
+          annotations:
+            autoscaling.knative.dev/min-scale: "1"
+        spec:
+          serviceAccountName: knative-service-account
+          containers:
+            - image: $IMAGE
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: NATS_STREAM
+                  value: "k8s_events"
+                - name: NATS_URL
+                  value: "nats://nats.nats-system.svc:4222"
+                - name: WATCH_RESOURCE
+                  value: "testN"
+                - name: EVENT_TYPE
+                  value: "created"
+\end{lstlisting}
+\vspace{0.3cm}
+
+\subsection{Evoluzione verso l'Architettura serverless con KEDA} 
+Inizialmente, l'istanziazione delle $N$ funzioni consumer era stata implementata tramite \textit{Knative Services}. Tuttavia, l'adozione di un modello di consumo \textit{pull-based} diretto verso NATS introduceva un vincolo architetturale: per permettere al processo consumer di effettuare il polling dei messaggi, era necessaria una configurazione con \texttt{min-scale: 1}. Tale approccio, seppur funzionale, risultava inefficiente in termini di risorse, mantenendo $N$ pod costantemente attivi anche in assenza di eventi.
+
+Per superare questo limite e abilitare un reale modello \textit{scale-to-zero}, l'architettura è stata evoluta sostituendo i servizi Knative con dei \textit{Kubernetes Deployments} standard coordinati da \textbf{KEDA} (\textit{Kubernetes Event-Driven Autoscaling}). In questa nuova configurazione, il compito di monitorare lo stato delle code (\textit{lag}) viene delegato al \textit{KEDA Operator}, un componente centralizzato e condiviso che interroga periodicamente l'endpoint di monitoraggio di NATS JetStream. 
+
+La scelta di utilizzare uno scaler esterno rispetto a quello nativo offerto da Knative è giustificata dallo stato attuale dell'arte: KEDA offre un'integrazione matura e stabile con NATS JetStream, ampiamente documentata e testata \cite{keda-nats}, mentre l'estensione corrispondente per Knative Eventing risulta tuttora in fase \textit{beta}.
+
+Questo cambiamento permette di azzerare completamente il numero di repliche dei consumer in periodi di inattività, riducendo drasticamente il \textit{memory footprint} complessivo del sistema. Solo al rilevamento di messaggi non elaborati nello stream, KEDA interviene scalando dinamicamente il Deployment interessato da 0 a 1 (o più) repliche.
+
+
+
+Per la realizzazione è stato necessario convertire i componenti da \textit{Knative Services} a \textit{Deployments} standard. Il Listato \ref{lst:testN-deployment} si riporta il template utilizzato per le $N$ istanze.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template Deployment per le funzioni consumer.}, label={lst:testN-deployment}]
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testN-func-nats
+  namespace: hello-world-knative
+spec:
+  replicas: 0 # Il controllo passa a KEDA
+  selector:
+    matchLabels:
+      app: testN-func-nats
+  template:
+    metadata:
+      labels:
+        app: testN-func-nats
+    spec:
+      serviceAccountName: knative-service-account
+      containers:
+        - name: user-container
+          image: $IMAGE
+          env:
+            - name: NATS_STREAM
+              value: "k8s_events"
+            - name: WATCH_RESOURCE
+              value: "testNs" # Parametrizzato per ogni risorsa
+\end{lstlisting}
+\vspace{0.3cm}
+
+Successivamente sono stati definiti gli oggetti \verb|ScaledObject| di KEDA, necessari per mappare la metrica esterna con l'azione di scaling su Kubernetes, come mostrato nel Listato \ref{lst:scaled-object}.
+
+\vspace{0.3cm}
+\begin{lstlisting}[style=yamlstyle, caption={Template ScaledObject per l'integrazione con NATS.}, label={lst:scaled-object}]
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: testN-nats-scaler
+  namespace: hello-world-knative
+spec:
+  scaleTargetRef:
+    name: testN-func-nats
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  cooldownPeriod: 30
+  pollingInterval: 1
+  triggers:
+  - type: nats-jetstream
+    metadata:
+      natsServerMonitoringEndpoint: "nats-headless.nats-system.svc:8222"
+      stream: "k8s_events"
+      consumer: "testNs-watcher-bin"
+      lagThreshold: "10"
+\end{lstlisting}
+\vspace{0.3cm}
+
+La modifica del \verb|cooldownPeriod| a 30 secondi e del \verb|pollingInterval| a un secondo permette di ottenere un sistema estremamente reattivo, garantendo al contempo un rientro tempestivo allo stato di riposo. Tale configurazione, seppur aggressiva nel campionamento delle metriche, risulta sostenibile grazie all'efficienza del \textit{KEDA Operator} e garantisce i migliori risultati in termini di densità di risorse.

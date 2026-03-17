@@ -1,0 +1,88 @@
+\section{Strategia di Ottimizzazione Runtime}
+
+Il limite riscontrato con le immagini Go statiche utilizzate nei test precedenti ha evidenziato come la cold start rimanga vincolata ai tempi di istanziazione del container Linux e del relativo runtime. Per scendere al di sotto della soglia del secondo, risulta essenziale capitalizzare i vantaggi di WebAssembly mostrati nella Sezione \ref{sec:wasm-advantages}. Per tale scopo, è richiestra un'evoluzione del container runtime del cluster dai container Linux \cite{container-linux} ai \textit{Lightweight WASM Modules}.
+
+Per implementare questo cambiamento, è stato necessario evolvere il container runtime del cluster. Sebbene Kubernetes sia nato per orchestrare container Linux tradizionali, l'ecosistema si è evoluto per supportare WebAssembly tramite l'interfaccia CRI (Container Runtime Interface) \cite{wasm-in-kubernetes}. La modifica non ha richiesto lo smantellamento dell'infrastruttura esistente, poiché Docker e Containerd permettono oggi di affiancare al runtime standard \verb|runc| dei gestori specializzati chiamati \verb|shims|\footnote{Un container runtime shim è un componente software che si interpone tra il container manager (come containerd, cri-o o podman) e il container runtime di basso livello (come runc o crun), risolvendo i problemi di integrazione tra queste due entità.}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.125]{Immagini/docker-runtime.png}
+    \caption{Varietà di container runtime shim a disposizione per l'utente.}
+    \label{fig:docker-runtime}
+\end{figure}
+
+\subsection{Integrazione del runtime WASM nel Cluster}
+
+Per l'implementazione, si è scelto di adottare il framework Spin \cite{spin-serverless}. L'installazione dell'operatore tramite Helm ha permesso di registrare nel cluster una nuova \texttt{RuntimeClass}\footnote{Risorsa a livello di cluster che permette di scegliere tra diverse container runtime configuration.} dedicata. Il Listato \ref{lst:runtime-class} mostra la creazione della risorsa nel cluster.
+
+\vspace{0.35cm}
+\begin{lstlisting}[style=yamlstyle, caption={Creazione della RuntimeClass dedicata.}, label = {lst:runtime-class}]
+  apiVersion: node.k8s.io/v1
+  kind: RuntimeClass
+  metadata:
+    name: wasmtime-spin
+  handler: spin
+  scheduling:
+    nodeSelector:
+      wasm-enabled: "true"
+\end{lstlisting}
+\vspace{0.25cm}
+
+Per la creazione del Knative Service, è stato necessario aggiungere un'annotazione per rendere compatibile l'applicazione al runtime WASM, come mostrato nel Listato \ref{lst:spin-service}.
+
+\vspace{0.25cm}
+
+L'attività si è quindi focalizzata sulla migrazione della logica applicativa: a livello infrastrutturale, è stato necessario configurare il runtime per il supporto a WebAssembly (tramite integrazione in Containerd); a livello codice, la logica di intercettazione è stata incapsulata all'interno dell'handler nativo \texttt{spinhttp.Handle} \cite{tinygo-spin}.
+
+La build del programma, effettuata tramite il compilatore TinyGo, ha permesso di generare un unico modulo Wasm di soli \textbf{602 KB}. Questo dato rappresenta una riduzione di \textbf{1600 volte} rispetto all'immagine iniziale da 1,07 GB e di oltre il 90\% rispetto alla già ottimizzata versione Go static.
+
+\vspace{0.35cm}
+\begin{lstlisting}[style=yamlstyle, caption={File Manifest della nostra funzione integrata con il framework Spin. Qui viene definito l'url e la funzione ad esso associata.}]
+# spin.toml
+spin_manifest_version = 2
+
+[application]
+name = "spin-test-func"
+version = "0.0.2"
+authors = ["Christian Galeone"]
+description = "Just a simple serverless app that print a message"
+
+[[trigger.http]]
+route = "/"
+component = "spin-test-func"
+
+[component.spin-test-func]
+source = "main.wasm"
+allowed_outbound_hosts = []
+[component.spin-test-func.build]
+command = "tinygo build -target=wasip1 -no-debug -o main.wasm main.go"
+watch = ["**/*.go", "go.mod"]
+\end{lstlisting}
+\vspace{0.25cm}
+
+Per la creazione del Knative Service, è stato necessario aggiungere un'annotazione per rendere compatibile l'applicazione al runtime WASM, come mostrato nel Listato \ref{lst:spin-service}.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=yamlstyle, label={lst:spin-service}, caption={Aggiornamento del deployment del nostro Knative Service per poter utilizzare spin come RuntimeClass.}]
+    spec:
+    template:
+      spec:
+        runtimeClassName: spin
+\end{lstlisting}
+
+\subsection{Analisi risultati intermedi} 
+Grazie alle modifiche apportate, la latenza di inizializzazione dell'applicazione (\textit{app initialization latency}) risulta virtualmente azzerata. Tuttavia, la \textit{queue latency} rimane il principale collo di bottiglia, mantenendosi sopra i 1000ms.
+
+Questo risultato evidenzia come, una volta eliminato l'overhead del runtime applicativo grazie a WASM, la criticità si sposti sulla catena di gestione delle richieste HTTP di Knative, come mostrato nella Sezione \ref{sub:knative-serving-http-flow}.
+
+
+\begin{comment}
+\section{Test su batch di risorse}
+Per rendere lo studio più realistico e completo, si procede a confrontare anche il caso in cui ci sia una creazione di N risorse tutto insieme, in un'operazione di batch, per poi mettere a paragone sia i risultati temporali con i log che i risultati sui consumi con l'utilizzo di Prometheus e Grafana.
+
+\subsection{Soluzione Knative}
+
+L'integrazione del Trigger RabbitMQ permette di configurare una \textit{Retry Policy} deterministica. In caso di fallimento della consegna dovuto al \textit{cold start} del runtime (che, come misurato, può eccedere la finestra di risposta immediata), il sistema non scarta l'evento. RabbitMQ implementa un meccanismo di \textit{exponential backoff}, riprovando la consegna a intervalli crescenti finché la funzione WASM non è pronta, garantendo così la \textit{at-least-once delivery} degli eventi di riconciliazione.
+
+\subsubsection{Comparazione delle tempistiche}
+\end{comment}

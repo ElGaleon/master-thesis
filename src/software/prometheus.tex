@@ -1,0 +1,59 @@
+\section{Prometheus}
+\label{sec:prometheus}
+
+Prometheus \cite{prometheus} è un toolkit di monitoraggio e alerting open source, la cui adozione è cresciuta parallelamente alla diffusione di Kubernetes. Sviluppato originariamente da SoundCloud, il progetto trae ispirazione da Borgmon, il sistema di monitoraggio interno di Google.
+
+Prometheus viene utilizzato per raccogliere metriche dalle applicazioni e dall'infrastruttura. Tali metriche sono fondamentali per monitorare lo stato di salute dei sistemi, identificare potenziali colli di bottiglia e facilitare la risoluzione dei problemi (\textit{troubleshooting}).
+
+Il sistema adotta un paradigma architetturale basato sul modello \textbf{pull}. Ciò significa che è il server Prometheus a inviare periodicamente richieste HTTP ai target configurati per prelevare le metriche, le quali vengono successivamente archiviate in un database di serie temporali. 
+
+\subsection{Metriche e Modello di Raccolta}
+A differenza di molti sistemi di monitoraggio tradizionali che utilizzano un modello \textit{push} (dove è l'applicazione a inviare i dati al server), Prometheus inverte la responsabilità eseguendo il polling delle risorse monitorate.
+Questo approccio offre diversi vantaggi:
+\begin{itemize}
+    \item \textbf{Disaccoppiamento}: non richiede che i sistemi monitorati conoscano l'indirizzo del server di monitoraggio;
+    \item \textbf{Efficienza}: le metriche vengono raccolte solo quando il server è attivo e pronto a riceverle, evitando congestioni di rete in caso di malfunzionamenti;
+    \item \textbf{Semplicità}: è più facile rilevare se un target è giù semplicemente notando il fallimento della richiesta di scraping.
+\end{itemize}
+
+Prometheus è in grado di individuare automaticamente le origini dati (Target) tramite diversi meccanismi:
+\begin{itemize}
+    \item \textbf{Service discovery}: Prometheus si integra con vari meccanismi di rilevamento dei servizi per individuare dinamicamente gli host. Ad esempio, può interrogare l'API di Kubernetes per scoprire automaticamente i nuovi Pod che espongono metriche;
+    \item \textbf{Configurazione dtatica}: è possibile configurare manualmente gli endpoint da monitorare (utile per risorse legacy o esterne al cluster);
+    \item \textbf{File-based discovery}: Prometheus può rilevare i target leggendo periodicamente file JSON o YAML generati da script esterni o strumenti di gestione della configurazione (es. Ansible, Chef).
+\end{itemize}
+
+\subsection{PromQL} 
+Prometheus fornisce un potente linguaggio di query funzionale chiamato \textbf{PromQL} (Prometheus Query Language) per interrogare i dati delle serie temporali. 
+Il linguaggio permette all'utente di selezionare, aggregare e manipolare i dati in tempo reale. Il risultato di un'espressione può essere visualizzato sotto forma di grafico o tabella nell'interfaccia nativa, oppure consumato da sistemi esterni tramite API HTTP.
+Strumenti come \textbf{Grafana} (per la visualizzazione) e \textbf{Alertmanager} (per la gestione degli allarmi) si basano pesantemente su PromQL per le loro funzionalità operative.
+
+\subsection{Architettura}
+L'ecosistema Prometheus è composto da diversi componenti modulari, mostrati nella Figura \ref{fig:prometheus-architecture}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{Immagini/prometheus-architecture.png}
+    \caption{Architettura di Prometheus e dei suoi componenti.}
+    \label{fig:prometheus-architecture}
+\end{figure}
+
+
+\begin{itemize}
+    \item \textbf{Prometheus Server}: il componente centrale che si occupa dello scraping e dell'archiviazione dei dati delle serie temporali;
+    \item \textbf{Client Libraries}: librerie per strumentare il codice applicativo;
+    \item \textbf{Exporters}: agenti software (es. Node Exporter) che raccolgono metriche da sistemi terzi (Linux, MySQL, HAProxy) e le espongono in un formato leggibile da Prometheus;
+    \item \textbf{Alertmanager}: gestisce gli avvisi inviati da Prometheus, occupandosi della deduplica, del raggruppamento e dell'instradamento verso i canali di notifica (email, Slack, PagerDuty);
+    \item \textbf{Pushgateway}: un componente intermedio che permette ai job effimeri o di breve durata (batch jobs) di esporre le proprie metriche. Poiché questi job potrebbero terminare prima che Prometheus esegua lo scraping, essi inviano (push) le metriche al Gateway, il quale le conserva per essere poi prelevate da Prometheus;
+    \item \textbf{Blackbox Exporter}: permette di monitorare la disponibilità e le prestazioni di endpoint esterni tramite protocolli come HTTP, HTTPS, DNS, TCP e ICMP.
+\end{itemize}
+
+\subsection{Vantaggi di Prometheus}
+L'adozione di Prometheus offre benefici specifici per le architetture Cloud Native:
+\begin{itemize}
+    \item \textbf{Standard CNCF}: essendo un progetto graduato della Cloud Native Computing Foundation, rappresenta lo standard \textit{de facto} per il monitoraggio in ambiente Kubernetes;
+    \item \textbf{Affidabilità}: ogni server Prometheus è autonomo e non dipende da storage di rete o servizi remoti, garantendo continuità anche in caso di guasti all'infrastruttura distribuita;
+    \item \textbf{Ecosistema}: la vasta community fornisce migliaia di Exporter pronti all'uso e dashboard Grafana preconfigurate;
+    \item \textbf{Integrazione nativa con Kubernetes}: supporta nativamente la scoperta dinamica dei servizi e dei pod, adattandosi automaticamente alla natura volatile dei container;
+    \item \textbf{Versatilità}: pur essendo nato per i container, si adatta perfettamente al monitoraggio di macchine virtuali, database e infrastrutture fisiche.
+\end{itemize}

@@ -1,0 +1,56 @@
+\section{CloudEvents}
+\label{sec:cloudevents}
+
+CloudEvents \cite{cloudevents} è una specifica open-source finalizzata a descrivere i dati degli eventi in un formato comune e standardizzato. Il progetto è ospitato dalla Cloud Native Computing Foundation (CNCF) ed è gestito dal \textit{Serverless Working Group}.
+
+In un'architettura distribuita, i produttori di eventi (\textit{event producers}) tendono a descrivere i messaggi in modi eterogenei, costringendo i consumatori a implementare logiche di parsing personalizzate per ogni fonte. CloudEvents risolve questo problema di interoperabilità definendo un set di metadati standard.
+
+L'adozione di questo standard porta tre benefici principali:
+\begin{itemize}
+    \item \textbf{Consistenza (Interoperabilità)}: l'introduzione di un formato comune per i metadati significa che gli sviluppatori non devono scrivere logiche di adattamento per ogni diversa sorgente di eventi;
+    \item \textbf{Accessibilità}: CloudEvents fornisce SDK ufficiali per i principali linguaggi (Go, JavaScript, Java, C\#, Rust, Python, ecc.), facilitando la creazione di router di eventi, sistemi di tracciamento e middleware senza dover reimplementare le specifiche da zero;
+    \item \textbf{Portabilità}: disaccoppiando il formato dell'evento dal protocollo di trasporto sottostante, si garantisce che i dati possano fluire attraverso cloud provider e stack tecnologici differenti senza alterazioni.
+\end{itemize}
+
+Sebbene CloudEvents supporti diversi protocolli (\textit{binding}), nel contesto di questa tesi e delle architetture Knative, il trasporto avviene principalmente tramite \textbf{HTTP}.
+
+\subsubsection{Struttura della richiesta HTTP}
+Nelle chiamate HTTP, CloudEvents supporta due modalità: strutturata e binaria. Nella modalità binaria (la più comune in scenari ad alte prestazioni), i metadati dell'evento sono mappati direttamente negli \textbf{Header HTTP}, mentre il corpo della richiesta contiene i dati applicativi.
+
+Di seguito viene mostrata la tabella con gli attributi obbligatori dello standard e come questi vengono mappati negli header.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2} 
+    \begin{tabular}{lp{9cm}}
+    \hline
+    \textbf{Header HTTP} & \textbf{Descrizione} \\ \hline
+    \texttt{ce-id} & Identificatore univoco dell'evento (UUID). \\
+    \texttt{ce-source} & URI che identifica il contesto o la risorsa che ha generato l'evento. \\
+    \texttt{ce-specversion} & La versione della specifica CloudEvents utilizzata (es. 1.0). \\
+    \texttt{ce-type} & Tipologia dell'evento, utilizzata per il routing (es. \texttt{dev.knative.crd.created}). \\
+    \texttt{ce-time} & Timestamp di generazione dell'evento in formato RFC3339. \\ \hline
+    \end{tabular}
+    \caption{Mappatura degli attributi CloudEvents negli Header HTTP}
+    \label{tab:cloudevents-headers}
+\end{table}
+
+Esempio di una richiesta HTTP conforme allo standard CloudEvents:
+
+\begin{verbatim}
+POST /webhook HTTP/1.1
+Host: my-sink.default.svc.cluster.local
+ce-specversion: 1.0
+ce-type: com.example.object.created
+ce-source: https://github.com/my-org/my-repo
+ce-id: 536808d3-88be-4077-9d7a-a3f162705f79
+ce-time: 2023-10-05T17:31:00Z
+Content-Type: application/json; charset=utf-8
+Content-Length: 25
+
+{"msg": "Hello serverless"}
+\end{verbatim}
+
+\subsubsection{Corpo della richiesta (Data)}
+Il corpo della richiesta HTTP (\textit{body}) contiene il payload dell'evento vero e proprio (attributo \texttt{data}). A differenza dei metadati negli header, il contenuto del body è dominio-specifico e non viene vincolato dalla specifica CloudEvents, se non per la necessità di essere coerente con il \texttt{Content-Type} dichiarato.
+Nel contesto di questa tesi, il corpo della richiesta conterrà tipicamente la rappresentazione JSON della Custom Resource (CR) Kubernetes che ha scatenato l'evento di riconciliazione.

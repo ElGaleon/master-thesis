@@ -1,0 +1,134 @@
+\section{Kubernetes}
+
+Kubernetes \cite{kubernetes} è una piattaforma portatile, estensibile e open-source per la gestione di carichi di lavoro e servizi containerizzati, in grado di facilitare sia la configurazione dichiarativa che l'automazione. Il nome Kubernetes deriva dal greco e significa timoniere o pilota. Google ha reso open-source il progetto Kubernetes nel 2014.\\
+Kubernetes fornisce un framework per far funzionare i sistemi distribuiti in modo resiliente, occupandosi della scalabilità, del failover e della distribuzione delle applicazioni. Per esempio, Kubernetes può gestire facilmente i rilasci con modalità Canary deployment.
+
+Kubernetes offre i seguenti servizi principali:
+\begin{itemize}
+    \item \textbf{Service Discovery e bilanciamento del carico}: Kubernetes può esporre un container usando un nome DNS o il suo indirizzo IP. Se il traffico verso un container è alto, Kubernetes è in grado di distribuire il traffico su più container in modo che il servizio rimanga stabile;
+    \item \textbf{Orchestrazione dello storage}: permette di montare automaticamente un sistema di archiviazione a scelta, come per esempio storage locale, dischi forniti da cloud pubblici e altro ancora;
+    \item \textbf{Rollout e rollback automatizzati}: è possibile utilizzare Kubernetes per descrivere lo stato desiderato per i propri container; il sistema si occuperà di cambiare lo stato attuale per raggiungere quello desiderato a una velocità controllata;
+    \item \textbf{Ottimizzazione dei carichi (bin packing)}: Kubernetes posiziona automaticamente i container sui nodi in base alle risorse richieste e ai vincoli impostati, ottimizzando l'uso delle risorse senza sacrificare la disponibilità;
+    \item \textbf{Self-healing}: Kubernetes riavvia i container che si bloccano, sostituisce e termina i container che non rispondono agli health checks, ed evita di indirizzare traffico ai container che non sono ancora pronti per rispondere correttamente.
+\end{itemize}
+
+\subsection{Architettura}
+Un cluster Kubernetes è costituito da un insieme di componenti che rappresentano, come minimo, un control plane e uno o più sistemi di elaborazione, detti nodi. \\
+Effettuando il deployment di Kubernetes, si ottiene un cluster.
+Un cluster Kubernetes è un insieme di macchine, chiamate nodi, che eseguono container gestiti da Kubernetes. Un cluster possiede almeno un Worker Node. \\
+Di seguito è mostrato un diagramma di un cluster Kubernetes con tutti i componenti e le loro relazioni.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.1]{Immagini/kubernetes-cluster.png}
+    \caption{Composizione di un Cluster Kubernetes: Control-Plane e Data-Plane. }
+    \label{fig:kubernetes-cluster}
+\end{figure}
+
+\subsection{Control Plane}
+Il control plane è l'insieme dei componenti che gestiscono lo stato globale del cluster. Non esegue i container applicativi dell'utente, ma prende decisioni su dove eseguirli e controlla che lo stato attuale corrisponda a quello desiderato.
+I componenti del control plane sono responsabili di tutte le decisioni globali sul cluster, oltre a rilevare e rispondere agli eventi del cluster. I componenti del control plane possono essere eseguiti su qualsiasi nodo del cluster stesso. Di seguito vengono elencati i componenti principali:
+
+\begin{itemize}
+    \item \textbf{kube-apiserver}: è il componente che espone l'API di Kubernetes e che permette di interagire con il cluster. L'API server è il front-end del control plane di Kubernetes;
+    \item \textbf{kube-etcd}: data store open source chiave-valore che aiuta a mantenere in esecuzione i sistemi distribuiti. Memorizza e gestisce i dati di stato, di configurazione e i metadati. etcd è considerato l'\textbf{unica fonte di verità} del cluster;
+    \item \textbf{kube-scheduler}: è il componente che si occupa di schedulare i container sulle macchine virtuali (o fisiche). I fattori presi in considerazione nell'individuare un nodo a cui assegnare l'esecuzione di un Pod includono la richiesta di risorse del Pod stesso e degli altri workload, i vincoli hardware/software/policy, le indicazioni di affinity e anti-affinity, i requisiti relativi alla disponibilità di dati/volumi, le interferenze tra diversi workload e le scadenze;
+    \item \textbf{kube-controller-manager}: è il componente che esegue i processi controller. Questi sono responsabili di gestire i vari aspetti del cluster, come il rollout e il rollback delle applicazioni, la scalabilità e il bilanciamento del carico;
+    \item \textbf{cloud-controller-manager}: permette di collegare il cluster con le API del cloud provider e separa le componenti che interagiscono con la piattaforma cloud da quelle che interagiscono solamente col cluster. Esegue logiche di controllo specifiche del provider cloud. Se si dispone di un'installazione Kubernetes on-premise o di un ambiente di laboratorio locale, il cluster non avrà un cloud-controller-manager;
+    \item \textbf{kube-dns}: è il componente che si occupa di risolvere i nomi DNS dei container (\textit{service discovery}).
+\end{itemize}
+
+\subsection{Data Plane}
+Il Data Plane è costituito dai Worker Nodes e dai componenti che eseguono materialmente i carichi di lavoro (Workloads) applicativi, fornendo la capacità computazionale (CPU/RAM/Storage). I componenti del nodo vengono eseguiti su ogni macchina:
+\begin{itemize}
+    \item \textbf{kubelet}: è l'agente che viene eseguito su ogni nodo del cluster. Si assicura che i container siano in esecuzione in un Pod;
+    \item \textbf{kube-proxy}: è il componente che si occupa di bilanciare il carico tra i container. Mantiene le regole di networking sui nodi, permettendo la comunicazione verso gli altri nodi del cluster o verso l'esterno;
+    \item \textbf{Container Runtime}: è il software responsabile dell'esecuzione dei container (es. Containerd, CRI-O).
+\end{itemize}
+
+\subsection{Comunicazione tra Control Plane e Data Plane}
+L'architettura distribuita di Kubernetes si fonda su un modello di comunicazione di tipo \textit{hub-and-spoke}, in cui l'API Server agisce come unico punto di mediazione e fonte di verità per l'intero cluster. Non esiste comunicazione diretta tra i componenti del piano di controllo e i nodi di lavoro, né tra i nodi stessi per scopi di orchestrazione: ogni scambio informativo transita obbligatoriamente attraverso l'API Server \cite{kubernetes-communication}.
+
+\subsubsection{Da Data Plane a Control Plane}
+Tutto l'utilizzo delle API da parte dei nodi (o dei pod in esecuzione) termina all'API server. Nessuno degli altri componenti del control plane è progettato per esporre servizi remoti. L'API server è configurato per ascoltare connessioni remote su una porta HTTPS sicura con una o più forme di autenticazione client abilitate. 
+I nodi dovrebbero essere forniti con il certificato radice pubblico del cluster in modo che possano connettersi in modo sicuro all'API server insieme a credenziali client valide.
+
+\subsubsection{Da Control Plane a Data Plane}
+Esistono due percorsi di comunicazione principali dal piano di controllo (API Server) ai nodi. Il primo va dall'API Server al processo kubelet su ciascun nodo; il secondo va dall'API Server a qualsiasi nodo, pod o servizio tramite la funzionalità proxy.
+
+\begin{itemize}
+    \item \textbf{Da API Server a kubelet}: la connessione viene usata per il recupero dei log dei pod, il collegamento ai pod in esecuzione (exec) e le chiamate di port-forwarding. Queste connessioni terminano all'endpoint HTTPS del kubelet. Di default, l'API server non verifica il certificato del kubelet, rendendo la connessione soggetta ad attacchi man-in-the-middle se eseguita su reti non affidabili;
+    \item \textbf{Da API Server a qualsiasi nodo, pod o servizio}: queste connessioni sono impostate di default come HTTP semplice e pertanto non sono né autenticate né crittografate. Possono essere eseguite su HTTPS anteponendo \verb|https:| all'URL, ma ciò non convaliderà il certificato fornito dall'endpoint né fornirà le credenziali del client. Pertanto, sebbene la connessione sia crittografata, non viene fornita alcuna garanzia di integrità. Attualmente queste connessioni \textbf{non sono sicure} se eseguite su reti pubbliche.
+\end{itemize}
+
+\subsection{Controller}
+In Kubernetes, i controller \cite{kubernetes-controller} sono circuiti di controllo (control loops) che osservano lo stato del cluster e apportano o richiedono modifiche quando necessario. Ogni controller tenta di portare lo stato corrente del cluster verso lo stato desiderato.
+Il funzionamento è analogo a un termostato: si imposta una temperatura desiderata e il sistema monitora costantemente quella attuale, attivando il riscaldamento o il raffreddamento per allineare i due valori.
+
+I controller Kubernetes monitorano le risorse e le condizioni richieste da un amministratore e le implementano automaticamente, assicurando che lo stato desiderato (\textit{desired state}) e quello effettivo (\textit{actual state}) siano allineati.
+Un controller monitora almeno un tipo di risorsa registrata in Kubernetes. Questi oggetti hanno una proprietà chiamata \verb|spec| (specifica) che rappresenta lo stato desiderato.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{Immagini/kubernetes-controller.png}
+    \caption{Ciclo di riconciliazione di un Kubernetes Controller. Il controller osserva lo stato del cluster e applica le modifiche necessarie per portare lo stato desiderato al suo stato attuale.}
+    \label{fig:kubernetes-controller-loop}
+\end{figure}
+
+Le funzioni principali di un controller includono:
+\begin{itemize}
+    \item \textbf{Osservazione del cluster}: monitoraggio continuo dei cambiamenti di stato;
+    \item \textbf{Applicazione dello stato desiderato}: confronto tra le condizioni desiderate e lo stato attuale, con applicazione automatica delle modifiche;
+    \item \textbf{Applicazione dei limiti delle risorse}: gestione delle quote in un namespace per impedire un uso eccessivo;
+    \item \textbf{Elaborazione degli eventi}: risposta agli eventi del ciclo di vita, come il riavvio automatico dei pod in caso di guasto;
+    \item \textbf{Manutenzione della salute del cluster}: rilevamento e gestione dei nodi non funzionanti.
+\end{itemize}
+
+I controller Kubernetes sono tipicamente utilizzati per gestire stati generici del cluster e funzionano al meglio per applicazioni con requisiti di automazione standard (scaling, backup). Utilizzano astrazioni predefinite e sono ideali quando l'obiettivo è estendere Kubernetes a livello di risorse API generiche, non legate a un dominio di business specifico.
+
+\subsubsection{Vantaggi dei Controller}
+\begin{itemize}
+    \item \textbf{Automazione}: riducono le operazioni manuali (es. auto-scaling);
+    \item \textbf{Affidabilità}: garantiscono la gestione delle repliche e la pianificazione dei Pod;
+    \item \textbf{Disponibilità}: gestiscono automaticamente gli eventi di errore;
+    \item \textbf{Efficienza}: ottimizzano le risorse tramite quote e scaling;
+    \item \textbf{Agilità}: facilitano aggiornamenti continui e gestione del ciclo di vita;
+    \item \textbf{Osservabilità}: forniscono visibilità sui cambiamenti di stato delle risorse.
+\end{itemize}
+
+\subsection{Operator}
+Gli Operatori Kubernetes (Operator) sono una sottocategoria di controller che utilizzano estensioni API, o risorse personalizzate (CR), per gestire applicazioni complesse. Mentre un controller standard lavora su risorse native (come Deployment o Service), un Operator incorpora la conoscenza operativa di un dominio specifico (\textit{domain knowledge}).
+
+Gli operatori sono particolarmente adatti a soddisfare le esigenze operative di un'applicazione specifica (es. un database distribuito), ma non supportano gli stati generici del cluster come i controller standard \cite{kubernetes-controller-vs-operator}.
+
+Le funzioni chiave che gli operatori possono fornire includono:
+\begin{itemize}
+    \item \textbf{Gestione del ciclo di vita}: gestione completa (deploy, update, scaling) di applicazioni stateful complesse.
+    \item \textbf{Gestione dichiarativa}: utilizzo di CRD per definire configurazioni complesse in modo semplice.
+    \item \textbf{Rilevamento errori e ottimizzazione}: rilevamento di anomalie specifiche dell'applicazione (es. deadlock di un DB) e intervento correttivo basato sulla logica di dominio.
+    \item \textbf{Disaster recovery}: esecuzione di workflow di backup e ripristino specifici per l'applicazione gestita.
+    \item \textbf{Codificazione della conoscenza operativa}: riduzione dell'errore umano automatizzando le best practice di gestione.
+\end{itemize}
+
+L'utilizzo di un Operator è la scelta ideale per le organizzazioni che necessitano di distribuire applicazioni stateful complesse in modo coerente su diversi ambienti, riducendo i costi operativi legati alla manutenzione manuale.
+
+\subsubsection{Vantaggi degli Operator}
+\begin{itemize}
+    \item \textbf{Gestione semplificata}: incapsulano operazioni complesse in interfacce dichiarative semplici;
+    \item \textbf{Maggiore produttività}: automatizzano la manutenzione ordinaria, liberando risorse di sviluppo;
+    \item \textbf{Coerenza di distribuzione}: garantiscono lo stesso comportamento dell'applicazione on-premise, in cloud o in ambienti ibridi;
+    \item \textbf{Estensibilità}: permettono di supportare una vasta gamma di applicazioni senza appesantire il core di Kubernetes.
+\end{itemize}
+
+\subsection{Custom Resource (CR)}
+Una risorsa \cite{custom-resources} è un endpoint nell'API Kubernetes che memorizza una raccolta di oggetti API di un certo tipo (es. la risorsa \verb|pod|).
+
+Una Custom Resource (CR) è un'estensione dell'API Kubernetes non disponibile nell'installazione predefinita. Rappresenta una personalizzazione del cluster e permette di rendere Kubernetes più modulare. Le risorse personalizzate possono essere aggiunte o rimosse dinamicamente in un cluster in esecuzione. Una volta installata una CR, gli utenti possono interagire con essa tramite \verb|kubectl|, analogamente alle risorse native.
+
+\subsubsection{Custom Controller}
+Da sole, le risorse personalizzate consentono solo di archiviare e recuperare dati strutturati. Quando si combina una Custom Resource con un \textbf{Custom Controller}, si ottiene una vera API dichiarativa.
+Il modello Operator nasce proprio dalla combinazione di una risorsa personalizzata (che definisce lo stato desiderato dell'applicazione specifica) e un controller personalizzato (che contiene la logica per attuare quello stato).
+
+\subsubsection{Custom Resource Definition (CRD)}
+La \verb|CustomResourceDefinition| (CRD) è la risorsa API che consente di definire nuove risorse personalizzate. Creando un oggetto CRD, si definisce un nuovo tipo di risorsa con un nome e uno schema specificati dall'utente. L'API Server di Kubernetes gestisce automaticamente l'endpoint REST e l'archiviazione per la nuova risorsa.
+Ciò libera lo sviluppatore dalla necessità di scrivere un proprio API Server, pur offrendo meno flessibilità rispetto all'implementazione di un server API aggregato (\textit{API aggregation}).

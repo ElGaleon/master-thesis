@@ -1,0 +1,52 @@
+\section{Serverless Computing}
+\label{sec:serverless-computing}
+
+Il serverless computing \cite{serverless-computing} è un modello di sviluppo ed esecuzione che consente agli sviluppatori di creare ed eseguire applicazioni senza dover effettuare il provisioning o gestire server e infrastrutture di backend. Il termine "serverless" non implica l'assenza fisica dei server, bensì indica la cessione del controllo e della gestione dell'infrastruttura al cloud provider. 
+
+Il fornitore di servizi si fa carico di tutte le attività operative, quali la gestione del sistema operativo, l'applicazione di patch di sicurezza, la gestione del file system, il capacity planning, il bilanciamento del carico, il monitoraggio e il logging. Di conseguenza, gli sviluppatori possono concentrarsi esclusivamente sulla progettazione della logica applicativa, beneficiando di un'infrastruttura economica, efficiente e altamente scalabile.
+
+Il paradigma serverless mira a fornire un'esperienza trasparente, eliminando l'onere della gestione sistemistica. Il provider esegue le operazioni necessarie per garantire la disponibilità delle risorse richieste per l'esecuzione del codice, evitando l'addebito per la capacità di calcolo inutilizzata. 
+
+Insieme, serverless computing, microservizi e container costituiscono i pilastri tecnologici alla base dello sviluppo di applicazioni cloud native.
+
+I vantaggi principali del serverless computing includono:
+\begin{itemize}
+    \item \textbf{Produttività}: gli sviluppatori si focalizzano unicamente sul codice e sulla logica di business, astraendo completamente la complessità infrastrutturale;
+    \item \textbf{Riduzione del time-to-market}: la rimozione delle attività di gestione operativa accelera i tempi di rilascio del software;
+    \item \textbf{Scalabilità}: le architetture serverless eseguono lo scaling (up o down) in maniera intrinseca e automatica, arrivando a sospendere completamente l'utilizzo delle risorse se non necessarie (\textit{zero-scaling});
+    \item \textbf{Efficienza dei costi}: il modello di fatturazione è basato esclusivamente sulle risorse effettivamente utilizzate (\textit{pay-as-you-go}). Se nessun codice viene eseguito, non viene sostenuto alcun costo.
+\end{itemize}
+
+\subsection{Casi d'uso}
+\label{sec:serverless-usecases}
+Esistono diversi scenari in cui l'adozione di sistemi serverless risulta particolarmente vantaggiosa. Di seguito vengono illustrati alcuni casi d'uso tipici:
+
+\begin{itemize}
+    \item \textbf{Applicazioni stateless}: l'architettura serverless è ideale per applicazioni asincrone e prive di stato che non richiedono la persistenza dei dati del client tra le sessioni (es. chatbot, task scheduler e API RESTful);
+    \item \textbf{Elaborazione batch}: le applicazioni di elaborazione in batch, che completano periodicamente processi su grandi volumi di dati (come backup, filtraggio e indicizzazione), beneficiano della capacità del serverless di scalare massivamente durante il picco di lavoro per poi azzerare i costi al termine dell'esecuzione;
+    \item \textbf{Analisi dati in tempo reale}: il modello è adatto per motori di streaming real-time che richiedono alta reattività. Le applicazioni serverless possono gestire flussi di dati provenienti da migliaia di sorgenti con bassa latenza e larghezza di banda elevata, permettendo di ottenere insight in pochi secondi.
+\end{itemize}
+
+\subsection{Tipologie di serverless Computing}
+\label{sec:serverless-types}
+
+\subsubsection{Backend as a Service (BaaS)}
+Il Backend-as-a-Service (BaaS) \cite{baas} è un modello di servizio cloud in cui gli sviluppatori esternalizzano l'intera gestione del backend di un'applicazione web o mobile, concentrandosi esclusivamente sullo sviluppo del frontend. 
+I provider BaaS forniscono servizi pre-configurati per funzionalità server-side comuni, quali autenticazione, gestione database, aggiornamenti remoti, notifiche push e cloud storage.
+
+Le funzionalità tipiche offerte dai fornitori BaaS includono:
+\begin{itemize}
+    \item Gestione delle API;
+    \item Gestione dei database;
+    \item Cloud storage (per contenuti generati dagli utenti);
+    \item Autenticazione e gestione identità;
+    \item Notifiche push;
+    \item Hosting.
+\end{itemize}
+
+Attualmente, tra le piattaforme BaaS più diffuse si annoverano Firebase \cite{firebase} di Google e Supabase \cite{supabase}.
+
+\subsubsection{Function as a Service (FaaS)}
+Il Function-as-a-Service (FaaS) è una tipologia di cloud computing serverless che consente di eseguire logica applicativa attivando singole funzioni in risposta a specifici eventi.
+Caratteristica fondamentale del FaaS è la natura effimera dell'esecuzione: l'infrastruttura viene allocata istantaneamente all'attivazione dell'evento e rilasciata immediatamente al termine dell'elaborazione, eliminando la necessità di mantenere server persistenti attivi.
+Essendo il FaaS la tecnologia principale per l'architettura proposta in questa tesi, esso verrà analizzato nel dettaglio nella Sezione \ref{sec:faas}.

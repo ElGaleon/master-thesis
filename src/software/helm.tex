@@ -1,0 +1,43 @@
+\section{Helm}
+\label{sec:helm}
+
+Lo sviluppo applicativo su Kubernetes è un'attività complessa: per ciascuna applicazione è necessario installare, gestire e aggiornare decine di risorse interconnesse.
+
+Helm \cite{helm} semplifica questo processo automatizzando la distribuzione delle applicazioni tramite un formato di pacchettizzazione denominato \textbf{Helm Chart}.
+Si tratta di un progetto open source, originariamente creato da DeisLabs e successivamente donato alla CNCF, che oggi ne cura la manutenzione. L'obiettivo del progetto è fornire agli utenti uno strumento efficiente per gestire la complessità dei manifest YAML di Kubernetes. Ad oggi, Helm è riconosciuto come il \textit{package manager}\footnote{Una collezione di strumenti software, presenti in un sistema operativo, che automatizzano il processo di installazione, configurazione, aggiornamento e rimozione dei pacchetti software in un computer, venendo dunque utilizzato per installare, aggiornare, verificare e rimuovere software del sistema operativo in maniera semplice ed intuitiva, aiutando spesso a risolvere anche le dipendenze tra i pacchetti.} standard di Kubernetes, svolgendo un ruolo analogo a quello di \texttt{apt} o \texttt{yum} per i sistemi Linux.
+
+Helm colma una lacuna funzionale di Kubernetes: la gestione dei template. Mentre lo scopo di Kubernetes è orchestrare i container, Helm si occupa di gestire la configurazione dinamica dei manifest necessari al deployment.
+
+Le Helm Chart sono raccolte di file che descrivono un set correlato di risorse Kubernetes. Un chart è composta da una struttura di directory standardizzata contenente tre elementi fondamentali:
+
+\begin{itemize}
+    \item \textbf{Il file \texttt{Chart.yaml}}: definisce i metadati dell'applicazione, come il nome, la versione, la descrizione e le dipendenze;
+    \begin{lstlisting}[style=yamlstyle, caption={Esempio di struttura di un file Chart.yaml}]
+apiVersion: v2
+name: my-app-chart
+version: 1.0.0
+kubeVersion: ">=1.19.0"
+description: A Helm chart for My App
+type: application
+keywords:
+  - serverless
+  - wasm
+maintainers:
+  - name: Christian Galeone
+dependencies:
+  - name: redis
+    version: 14.x.x
+    repository: https://charts.bitnami.com/bitnami
+    condition: redis.enabled
+\end{lstlisting}
+    
+    \item \textbf{Il file \texttt{values.yaml}}: contiene i valori di configurazione di default per il chart. Questo file espone le variabili che possono essere sovrascritte dall'utente durante l'installazione, permettendo di riutilizzare lo stesso pacchetto in ambienti diversi (es. dev, staging, prod) semplicemente cambiando i parametri;
+    
+    \item \textbf{La directory \texttt{templates/}}: contiene i file manifest di Kubernetes in formato template (basati sul motore di templating di Go). Helm elabora questi file combinandoli con le variabili definite in \texttt{values.yaml} per generare i manifest YAML finali validi;
+    
+    \item \textbf{La directory \texttt{charts/}}: (opzionale) utilizzata per archiviare le dipendenze della Chart, ovvero altri chart necessari al funzionamento dell'applicazione principale, gestite tramite i comandi di \textit{dependency build} o \textit{update}.
+\end{itemize}
+
+\subsubsection{Concetto di Release}
+Ogni volta che si installa un chart, Helm crea un'istanza dell'applicazione all'interno del cluster, denominata \textbf{release}. 
+Questo meccanismo permette di installare la stessa Chart più volte sullo stesso cluster con configurazioni diverse (ad esempio, due istanze dello stesso database). Helm mantiene uno storico di tutte le release, consentendo di effettuare il \textit{rollback} a una versione precedente della configurazione in caso di problemi con un aggiornamento.

@@ -1,0 +1,12 @@
+\chapter{Sperimentazione e Ottimizzazione}
+
+Questo capitolo esplora i risultati iniziali dei test e, successivamente, le ottimizzazioni implementate per massimizzare le prestazioni del sistema, affrontando il compromesso tra reattività e consumi infrastrutturali. Nelle sezioni seguenti si illustrerà l'integrazione di un Message-Oriented Middleware (MOM) per la gestione asincrona degli eventi e l'adozione di WebAssembly (Wasm) come runtime, dimostrando come tali scelte abbattano sia i tempi di cold start sia l'impronta complessiva delle risorse.
+
+\input{src/sperimentazione_e_ottimizzazione/analisi_iniziale.tex}
+
+\input{src/sperimentazione_e_ottimizzazione/ottimizzazione.tex}
+
+\input{src/sperimentazione_e_ottimizzazione/multi_crd.tex}
+
+\section{Sintesi}
+In conclusione, l'adozione congiunta di NATS e WebAssembly (Wasm) si dimostra risolutiva per i limiti legati all'attivazione dinamica dei container. Il sistema intercetta le variazioni di stato sulle CRD ponendosi direttamente tra le API di Kubernetes ed etcd, demandando successivamente il carico a un'infrastruttura di messaggistica avanzata. Questo design, unito all'uso di moduli leggeri, azzera di fatto la latenza iniziale e consolida l'efficienza del paradigma event-driven.

@@ -1,0 +1,96 @@
+
+\section{Ottimizzazione tramite Image Caching} Un ulteriore approccio per minimizzare il cold start in Knative consiste nell'implementazione dell'image caching. Pre-caricando le immagini sui nodi del cluster, è possibile eliminare il tempo di recupero dal registro (\textit{image pulling}), accelerando la creazione dei pod \cite{serverless-minimizing-cold-start}.
+
+Per questa implementazione, è stato utilizzato un \verb|DaemonSet|. Questa risorsa garantisce che una copia dell'immagine container sia presente su ogni nodo del cluster: in questo modo, il runtime locale dispone già dei layer necessari, riducendo la latenza di attivazione con un consumo di risorse minimo.
+
+\vspace{0.25cm}
+\begin{lstlisting}[style=yamlstyle, label={lst:daemon-set}, caption={Deployment del DaemonSet che garantisce la copia di un Pod con l'immagine scaricata su tutti i nodi del cluster \cite{daemon-set}.}]
+# image-cache.yaml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: static-test-func-cache
+  namespace: hello-world-knative
+spec:
+  selector:
+    matchLabels:
+      app: static-test-func-cache
+  template:
+    metadata:
+      labels:
+        app: static-test-func-cache
+    spec:
+      containers:
+      - name: static-test-func-cache
+        image: ghcr.io/elgaleon/static-test-func:0.0.5
+        imagePullPolicy: IfNotPresent
+\end{lstlisting}
+\vspace{0.5cm}
+
+Oltre all'aggiunta del DaemonSet, va aggiornato il Knative Service creato in precedenza, aggiungendo nelle \verb|annotations| il riferimento della cache, come mostrato nel Listato \ref{lst:daemon-set}
+
+\vspace{0.6cm}
+\begin{lstlisting}[style=yamlstyle, label={lst:knative-service-cache}, caption={Aggiornamento del file di deployment del Knative Service inserendo riferimento al nostro DaemonSet visto nel Listato \ref{lst:daemon-set}.}]
+	spec:
+  template:
+    metadata:
+      annotations:
+        caching.internal.knative.dev/image: "static-test-func-cache"
+\end{lstlisting}
+\vspace{0.2cm}
+
+\subsection{Analisi dei risultati intermedi}
+I risultati empirici emersi dalla nuova configurazione architetturale evidenziano un miglioramento tangibile delle prestazioni. Sebbene la latenza totale di reazione si mantenga fisiologicamente superiore rispetto all'approccio monolitico e \textit{always-on} di Kubebuilder, l'azione sinergica della compilazione statica del binario Go e della strategia di \textit{caching} delle immagini ha ridotto in modo sostanziale il divario prestazionale iniziale.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+      \begin{axis}[
+          boxplot/draw direction=y,
+          axis background/.style={fill=white},
+          ylabel={Latenza Totale (ms)},
+          ylabel style={yshift=0.5cm},
+          xtick={1, 2},
+          xticklabels={Knative Static, Knative con Image Cache},
+          ymin=0, ymax=4000, % Adattato per contenere il valore massimo (~3734)
+          width=12cm,
+          height=8cm,
+          title={Distribuzione della Latenza Totale: Static vs Cache},
+          ymajorgrids=true,
+          grid style=dashed
+      ]
+      
+      % 1. Dati Knative Static (Rosso)
+      \addplot+[
+          fill=red!20,
+          draw=red!80!black,
+          boxplot,
+          mark=*, mark options={fill=red!80!black}
+      ] table [row sep=\\, y index=0] {
+          data\\
+          2113\\ 2590\\ 2834\\ 2433\\ 2521\\ 2711\\ 3309\\ 2314\\ 2586\\ 1772\\
+          1757\\ 2218\\ 2900\\ 1958\\ 1737\\ 2057\\ 1785\\ 2543\\ 2654\\ 2710\\
+          2464\\ 1948\\ 3734\\ 3058\\ 2089\\
+      };
+
+      % 2. Dati Knative Cache (Verde)
+      \addplot+[
+          fill=green!20,
+          draw=green!60!black,
+          boxplot,
+          mark=*, mark options={fill=green!60!black}
+      ] table [row sep=\\, y index=0] {
+          data\\
+          1690\\ 3286\\ 1982\\ 1246\\ 1897\\ 2465\\ 2169\\ 1636\\ 1117\\ 2004\\
+          1350\\ 1232\\ 1287\\ 1984\\ 1281\\
+      };
+      
+      \end{axis}
+  \end{tikzpicture}
+  \caption{Confronto diretto della latenza totale tra l'utilizzo di un binario statico standard e l'introduzione di strategie di \textit{caching}. Si osserva un netto abbassamento della mediana e della variabilità.}
+  \label{fig:boxplot-static-vs-cache}
+\end{figure}
+
+Come illustrato visivamente nella Figura \ref{fig:boxplot-static-vs-cache}, l'introduzione della cache locale sul nodo produce un evidente abbassamento dell'intera distribuzione statistica. La mediana dei tempi totali subisce una forte contrazione, passando dai circa 2500 ms della sola versione statica a valori compresi tra 1600 e 1700 ms, accompagnata da una maggiore concentrazione dei campioni all'interno dell'intervallo interquartile.
+
+In termini comparativi, l'architettura Knative così ottimizzata richiede ora un tempo di elaborazione pari a circa 7 volte quello di Kubebuilder, segnando un drastico passo avanti rispetto al fattore 11 rilevato nella fase di misurazione iniziale. Questo progresso è direttamente riconducibile all'abbattimento della latenza infrastrutturale di avvio: il tempo speso dal sistema per la preparazione del \textit{container} è passato mediamente da 1796 ms a 1202 ms, registrando un incremento dell'efficienza netta pari al \textbf{33\%}. Tali dati confermano definitivamente che il collo di bottiglia legato al download dell'artefatto dal \textit{registry} remoto è stato mitigato con successo.

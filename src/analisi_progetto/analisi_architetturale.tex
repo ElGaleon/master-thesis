@@ -1,0 +1,41 @@
+\section{Analisi Architetturale Comparata}
+Prima di procedere alla visualizzazione dei primi test e risultati intermedi, si intende mostrare qual è il punto di partenza delle due soluzioni, al fine di far capire al lettore quali sono le motivazioni infrastrutturali che portano ad avere performance migliori per Kubebuilder.
+
+\subsection{Kubebuilder: Reconciliation Loop}
+Il fulcro di ogni Kubernetes Operator è il ciclo di riconcilazione (\textit{Reconciliation Loop}). Questa è una funzione che osserva lo stato attuale del sistema e lo compara con lo stato desiderato, definito nella CRD: se stato attuale e stato desiderato differiscono, il ciclo di riconciliazione effettua tutte le modifiche necessarie per portare il sistema allo stato desiderato.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/kubebuilder-reconciliation-loop.png}
+    \caption{Kubebuilder - Reconciliation Loop}
+    \label{fig:kubebuilder-reconciliation-loop}
+\end{figure}
+
+\subsection{Knative Serving: Flusso di richiesta HTTP}
+\label{subsub:knative-serving-http-flow}
+Come analizzato nel capitolo 2.2, l'architettura di Knative Serving presenta una complessità intrinseca maggiore rispetto a quella di Kubebuilder. Mentre quest'ultimo si basa monoliticamente sul \verb|controller-manager|, Knative orchestra il flusso di lavoro attraverso la coordinazione di molteplici componenti distribuiti.
+
+L'adozione di \verb|ApiServerSource| per intercettare le modifiche delle risorse implica che ogni evento rilevato venga tradotto in una richiesta HTTP (CloudEvents). Questo meccanismo, sebbene flessibile, introduce una catena di gestione della richiesta più articolata.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/knative-request-flow.png}
+    \caption{Knative - Flusso di richiesta}
+    \label{fig:knative-request-flow}
+\end{figure}
+
+La presenza di molteplici nodi di transito per la gestione della richiesta comporta inevitabilmente un \textit{overhead} di latenza, dovuto alla serializzazione, trasmissione e deserializzazione dei dati tra i componenti.
+Inoltre, una delle caratteristiche distintive delle funzioni serverless, ovvero la capacità di effettuare lo \textit{scale-to-zero} (spegnimento totale dei pod in assenza di traffico), introduce una problematica critica per le performance: il \textbf{cold start}.
+
+\subsubsection{Cold Start}
+Con il termine \textit{cold start} (partenza a freddo) si definisce la latenza aggiuntiva che si verifica quando una funzione viene invocata dopo un periodo di inattività. In questo scenario, la piattaforma non dispone di istanze attive pronte a servire la richiesta e deve procedere all'allocazione delle risorse, al download dell'immagine del container, all'avvio del pod e all'inizializzazione del runtime applicativo.
+Questa fase di preparazione introduce un ritardo non deterministico, variabile da poche centinaia di millisecondi a diversi secondi, che impatta direttamente sui tempi di risposta e, di conseguenza, sull'esperienza utente nelle applicazioni real-time.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=1.5]{Immagini/serverless-cold-start.png}
+    \caption{Cold Start}
+    \label{fig:serverless-cold-start}
+\end{figure}
+
+Per poter quantificare con precisione l'impatto di questo fenomeno, nel prossimo capitolo verrà definita una strategia di misurazione ad alta granularità. Sarà necessario isolare e tracciare gli istanti critici del ciclo di vita della richiesta: dal momento della creazione della risorsa (l'evento scatenante), passando per il provisioning del Pod (tempo infrastrutturale), fino all'effettiva esecuzione della logica di business.

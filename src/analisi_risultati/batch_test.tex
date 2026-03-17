@@ -1,0 +1,162 @@
+\section{Scenario di Batch}
+Per completezza di analisi, è fondamentale esaminare il comportamento del sistema in scenari di carico ordinario, dove il sistema non è sottoposto a stress critico.
+
+In questi contesti, i test hanno evidenziato una sostanziale \textbf{parità prestazionale} in termini temporali: il tempo di riconciliazione totale della soluzione EDA è comparabile a quello dell'Operator monolitico. L'overhead introdotto dalla serializzazione dei messaggi su NATS e dal transito di rete è infatti compensato dalla parallelizzazione intrinseca della pipeline.
+
+Tuttavia, sotto il profilo del consumo di risorse attive, la soluzione distribuita mostra un consumo maggiore rispetto al monolite. Mentre Kubebuilder gestisce tutto in un unico spazio di indirizzamento di memoria, l'architettura EDA deve sostenere il costo operazionale di tre processi distinti (Watcher, NATS, Func) e dei relativi meccanismi di supporto.
+
+Questo sovrapprezzo in termini di risorse rappresenta un trade-off architetturale consapevole. Si accetta, infatti, una minore efficienza locale in condizioni normali pur di ottenere la capacità di gestire picchi di carico estremi, i quali porterebbero un sistema monolitico al collasso.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo CPU fino a 50.000 risorse}},
+        xlabel={N. Risorse},
+        ylabel={Utilizzo CPU (millicore)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=400, xmax=60000,
+        ymin=0, ymax=300, % Alzato per contenere il picco di Kubebuilder a 265
+        xtick={500, 1000, 5000, 10000, 25000, 50000},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth, 
+        height=8cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (500,3.72)(1000,17.30)(5000,15.30)(10000,9.23)(25000,11.90)(50000,265.00)
+    };
+    \addlegendentry{Kubebuilder}
+
+    % Dati Func
+    \addplot[color=red, mark=triangle, thick]
+    coordinates {
+        (500,2.02)(1000,9.27)(5000,1.58)(10000,3.83)(25000,12.20)(50000,21.70)
+    };
+    \addlegendentry{Func (Wasm)}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (500,1.32)(1000,15.10)(5000,27.40)(10000,9.15)(25000,8.41)(50000,34.90)
+    };
+    \addlegendentry{CRD Watcher}
+
+    % Dati NATS
+    \addplot[color=orange, mark=pentagon, thick]
+    coordinates {
+        (500,2.89)(1000,14.60)(5000,126.00)(10000,7.77)(25000,10.10)(50000,11.40)
+    };
+    \addlegendentry{NATS}
+
+    % TOT SERVERLESS
+    \addplot[color=purple, mark=diamond, thick, dashed]
+    coordinates {
+        (500,6.23)(1000,38.97)(5000,154.98)(10000,20.75)(25000,30.71)(50000,68.00)
+    };
+    \addlegendentry{Totale serverless}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di CPU (millicore) delle soluzioni confrontate con numero di risorse crescente. Il consumo di Kubebuilder esplode con 50.000 risorse a causa della saturazione delle risorse a disposizione. }
+    \label{fig:confronto-cpu-50k}
+\end{figure}
+
+A 50.000 risorse si nota un picco anomalo di Kubebuilder (265 millicore) che precede il \textit{crash} del sistema, mentre l'architettura distribuita assorbe il carico in modo molto più controllato (68 millicore complessivi).
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={\textbf{Confronto Utilizzo Memoria (MiB) fino a 50.000 risorse}},
+        xlabel={N. Risorse},
+        ylabel={Memoria (MiB)},
+        ylabel near ticks,
+        ylabel style={yshift=0.5cm}, 
+        xmode=log,
+        log ticks with fixed point,
+        xmin=400, xmax=60000,
+        ymin=0, ymax=350, % Alzato per contenere i 287 MiB del totale serverless
+        xtick={500, 1000, 5000, 10000, 25000, 50000},
+        scaled x ticks=false,
+        x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
+        legend pos=north west,
+        legend style={font=\footnotesize},
+        ymajorgrids=true,
+        grid style=dashed,
+        width=0.9\textwidth,
+        height=8cm
+    ]
+
+    % Dati Kubebuilder
+    \addplot[color=blue, mark=square, thick]
+    coordinates {
+        (500,49.1)(1000,58.2)(5000,64.0)(10000,98.1)(25000,106.0)(50000,132.0)
+    };
+    \addlegendentry{Kubebuilder (OOM a 50k)}
+
+    % Dati Func
+    \addplot[color=red, mark=triangle, thick]
+    coordinates {
+        (500,28.5)(1000,17.6)(5000,21.1)(10000,17.1)(25000,14.5)(50000,19.2)
+    };
+    \addlegendentry{Func (Wasm)}
+
+    % Dati CRD Watcher
+    \addplot[color=green!70!black, mark=circle, thick]
+    coordinates {
+        (500,18.3)(1000,31.6)(5000,65.3)(10000,84.9)(25000,78.6)(50000,152.0)
+    };
+    \addlegendentry{CRD Watcher}
+
+    % Dati NATS
+    \addplot[color=orange, mark=pentagon, thick]
+    coordinates {
+        (500,89.8)(1000,98.6)(5000,104.0)(10000,68.2)(25000,58.8)(50000,116.0)
+    };
+    \addlegendentry{NATS}
+
+    % TOT SERVERLESS
+    \addplot[color=purple, mark=diamond, thick, dashed]
+    coordinates {
+        (500,136.6)(1000,147.8)(5000,190.4)(10000,170.2)(25000,151.9)(50000,287.2)
+    };
+    \addlegendentry{Totale serverless}
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Andamento del consumo di memoria RAM delle soluzioni confrontate con numero di risorse crescente. Il consumo dell'event-driven risulta superiore a quello dell'operator. }
+    \label{fig:confronto-memoria-50k}
+\end{figure}
+
+Sotto il carico estremo di 50.000 risorse, Kubebuilder va in saturazione (\textit{out of memory}) ed elide il processo, fallendo la riconciliazione. L'architettura serverless, benché globalmente più esigente (287,2 MiB), frammenta l'allocazione sui vari componenti, garantendo la continuità operativa del cluster.
+
+\subsubsection{Stress Test 50.000 Risorse}
+È nello scenario di \textit{stress test} massivo, caratterizzato dall'iniezione simultanea di 50.000 risorse CRD, che la soluzione basata su NATS JetStream rivela il suo vantaggio competitivo netto, evidenziando i limiti strutturali sia dell'approccio monolitico che dei broker di messaggistica tradizionali.
+
+Di fronte a tale picco di carico, l'Operator Kubebuilder ha mostrato un'immediata incapacità di gestione verticale: il tentativo di riconciliare simultaneamente l'enorme volume di oggetti ha portato a una rapida saturazione della memoria disponibile (cache dell'Informer), culminando nell'arresto forzato del processo per \texttt{OOMKilled}.
+
+È fondamentale sottolineare un aspetto architetturale spesso trascurato: il componente \textbf{Watcher}, utilizzato nella nostra soluzione EDA, non possiede intrinsecamente capacità superiori rispetto al controller dell'Operator monolitico o al Watcher accoppiato con RabbitMQ.
+Tutti e tre i componenti condividono la medesima interfaccia di ascolto verso le API di Kubernetes (basata su \texttt{client-go} e \texttt{Informer}) e sono soggetti agli stessi vincoli fisici di gestione della memoria quando vengono investiti da un'ondata di 50.000 eventi simultanei.
+
+La differenza determinante risiede nella capacità del sistema a valle di accettare l'offloading dei dati.
+\begin{itemize}
+    \item \textbf{Kubebuilder:} L'Operator è costretto a mantenere lo stato in memoria (nella workqueue) in attesa che il loop di riconciliazione processi gli oggetti. L'accumulo porta all'\texttt{OOMKilled};
+    \item \textbf{RabbitMQ:} Il \textit{watcher}, pur tentando di esternalizzare lo stato, si è scontrato con la \textit{backpressure} del \textit{broker}. RabbitMQ, non riuscendo a scrivere su disco alla velocità di ingresso, ha rallentato l'accettazione dei messaggi (\textit{TCP window full}), costringendo il \textit{watcher} a bufferizzare internamente gli eventi fino al collasso;
+    \item \textbf{NATS JetStream:} Grazie alla sua architettura \textit{zero-allocation} e alla scrittura sequenziale su file (\textit{append-only}), NATS è stato l'unico middleware capace di accettare i payload alla stessa velocità con cui il Watcher li riceveva da Kubernetes.
+\end{itemize}
+
+In sintesi, NATS ha permesso al Watcher di operare in modalità \textbf{stateless di fatto}: il componente ha potuto svuotare la propria memoria istantaneamente per ogni evento ricevuto, delegando con successo la persistenza al middleware. Non è il Watcher ad essere più efficiente, è NATS che gli ha permesso di sopravvivere dove gli altri hanno fallito.
+
+\subsubsection{Sintesi risultati}
+Dall'analisi precedente si evince come la soluzione \textit{event-driven} risulti più onerosa in termini di efficienza nelle risorse, ma al contempo significativamente più robusta. La netta separazione delle responsabilità consente infatti di gestire agevolmente carichi di lavoro maggiori rispetto all'approccio monolitico di Kubebuilder, prevenendo la saturazione del sistema sotto stress.

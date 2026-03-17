@@ -1,0 +1,30 @@
+\section{Architettura del Sistema}
+L'architettura del sistema è stata progettata per permettere un confronto equo e riproducibile tra l'approccio basato su \textit{Kubernetes Operator} e quello \textit{event-driven}. Al fine di analizzare correttamente le prestazioni, l'infrastruttura è stata suddivisa in una componente fisica, relativa alle risorse computazionali e alla configurazione del cluster, e una componente logica, che definisce l'organizzazione del software e l'isolamento dei processi.
+
+\subsection{Architettura Fisica}
+
+Per lo svolgimento dell'applicazione, si è scelto di utilizzare un cluster K3s, in quanto è un'implementazione leggera di Kubernetes che risulta essere più veloce rispetto al cluster Kubernetes tradizionale e più adatta a questo tipo di applicazione, nonché in grado di gestire le risorse in modo efficiente anche con un computer di media potenza.
+Il cluster K3s è stato installato su una macchina virtuale Ubuntu 22.04 LTS fornita da OrbStack con 12GB di RAM.
+Nel cluster sono stati creati tre nodi, di cui uno è il nodo server e gli altri due sono i nodi agent che eseguono i container. I nodi agent sono stati configurati in modo da eseguire i carichi di lavoro in modalità daemon, così da poter operare in modo efficiente e scalabile. La Figura \ref{fig:architettura-fisica} mostra l'architettura delle macchine fisiche.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.175]{Immagini/cluster-infrastructure.png}
+\caption{Architettura fisica del sistema con utilizzo di macchine Linux OrbStack. L'icona in alto a sinistra rappresenta il logo di OrbStack.}
+\label{fig:architettura-fisica}
+\end{figure}
+
+\subsection{Architettura Logica}
+L'architettura logica descrive come i componenti software sono stati organizzati e isolati all'interno del cluster Kubernetes tramite l'astrazione dei namespace: questa segmentazione è fondamentale per isolare le risorse e per garantire la sicurezza e la scalabilità dell'applicazione, nonché per permettere un controllo granulare sulle risorse utilizzate.
+Per lo svolgimento del progetto di tesi, oltre ai namespace di default, sono stati creati i seguenti namespace:
+\begin{itemize}
+\item \textbf{test-workload}: namespace nel quale risiedono le risorse per il test del workload;
+\item \textbf{test-operator-system}: namespace per l'operatore creato tramite Kubebuilder;
+\item \textbf{test-knative}: namespace corrispettivo per Knative, contenente le CRD di Knative;
+\item \textbf{knative-eventing}: namespace per Knative Eventing - ne ospita il control plane;
+\item \textbf{knative-serving}: namespace per Knative Serving - ne ospita il control plane;
+\item \textbf{kube-system}: namespace creato automaticamente all'avvio di Kubernetes, serve a ospitare tutti i componenti interni e vitali che fanno funzionare il cluster stesso;
+\item \textbf{monitoring}: ospita lo stack di osservabilità composto da Prometheus, Grafana e Alertmanager;
+\item \textbf{nats-system}: ospita il sistema NATS derivante dall'installazione tramite Helm Chart;
+\item \textbf{rabbit-system}: ospita l'ecosistema RabbitMQ derivante dall'installazione tramite Helm Chart.
+\end{itemize}

@@ -1,0 +1,95 @@
+\section{Knative Serving}
+\label{sec:knative-serving}
+
+Knative Serving \cite{knative-serving} definisce un insieme di oggetti sotto forma di Custom Resource Definitions (CRD) di Kubernetes. Queste risorse vengono utilizzate per definire e controllare il comportamento dei carichi di lavoro serverless sul cluster, astraendo la complessità dei deployment tradizionali. La figura \ref{fig:knative-serving-resources} mostra le risorse primarie del Knative Serving e come interagiscono tra di loro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-serving.png}
+    \caption{Le risorse primarie di Knative Serving: Service, Route, Configuration e Revision.}
+    \label{fig:knative-serving-resources}
+\end{figure}
+
+Le risorse principali di Knative Serving sono le seguenti:
+
+\begin{itemize}
+    \item \textbf{Service (\texttt{ksvc})}: gestisce automaticamente l'intero ciclo di vita del carico di lavoro. Controlla la creazione degli altri oggetti (Configuration, Route) per garantire che l'applicazione disponga di un percorso di rete e di una nuova revisione per ogni aggiornamento. Il servizio può essere configurato per indirizzare sempre il traffico alla revisione più recente (\textit{latest}) o a una specifica revisione;
+    \item \textbf{Configuration}: mantiene lo stato desiderato per il deployment. Fornisce una netta separazione tra codice e configurazione: ogni modifica alla configurazione genera una nuova revisione immutabile;
+    \item \textbf{Route}: mappa un endpoint di rete a una o più revisioni. Consente di gestire il traffico in modi avanzati, inclusi il frazionamento percentuale (\textit{traffic splitting}) per deployment Canary o Blue/Green;
+    \item \textbf{Revision}: rappresenta uno snapshot immutabile del codice e della configurazione in un preciso istante temporale. Le revisioni non possono essere modificate una volta create e possono essere scalate automaticamente (fino a zero) in base al traffico in entrata.
+\end{itemize}
+
+\subsection{Caratteristiche Principali}
+Knative Serving introduce funzionalità avanzate rispetto ai carichi di lavoro Kubernetes standard:
+
+\begin{itemize}
+    \item \textbf{Autoscaling (incluso scale-to-zero)}: i servizi scalano automaticamente in base alle richieste concorrenti. Se non c'è traffico, le istanze vengono terminate (riducendo a zero il consumo di risorse) e riattivate su richiesta (\textit{activation});
+    \item \textbf{Gestione progressiva del traffico}: supporto nativo per deployment Blue-Green, rilasci Canary e roll-out graduali percentuali tra diverse revisioni;
+    \item \textbf{Networking astratto}: configurazione automatica delle risorse di Ingress, gestione dei domini personalizzati e terminazione TLS, con possibilità di integrazione con service mesh (es. Istio, Linkerd);
+    \item \textbf{Kubernetes Native}: essendo costruito sopra le primitive di Kubernetes (Pod, ServiceAccount), eredita tutte le funzionalità di sicurezza e gestione delle risorse della piattaforma sottostante.
+\end{itemize}
+
+\subsection{Architettura e Componenti}
+Per comprendere il funzionamento di un servizio Knative, è necessario analizzare i componenti del Data Plane e del control plane che cooperano per gestire il traffico e lo scaling.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-serving-architecture.png}
+    \caption{Architettura con i principali componenti di Knative Serving.}
+    \label{fig:knative-serving-architecture}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Activator}: componente del Data Plane responsabile di mettere in coda le richieste quando un servizio è scalato a zero. Comunica con l'Autoscaler per innescare lo scaling da zero e funge da buffer per gestire i picchi improvvisi di traffico (\textit{burst}) in attesa che i nuovi Pod siano pronti;
+    \item \textbf{Autoscaler}: analizza le metriche di traffico (concorrenza o RPS) e decide il numero ottimale di Pod necessari, aggiornando la dimensione del Deployment;
+    \item \textbf{Controller}: componente del control plane che riconcilia lo stato delle risorse CRD (Service, Route, Configuration) con le risorse Kubernetes sottostanti;
+    \item \textbf{Queue-Proxy}: un container \textit{sidecar} iniettato automaticamente in ogni Pod Knative. Ha il compito di misurare la concorrenza delle richieste in ingresso, applicare i limiti di concorrenza (\texttt{containerConcurrency}) e inviare le metriche all'Autoscaler;
+    \item \textbf{Webhook}: intercetta le chiamate API di Kubernetes per validare le risorse Knative, applicare valori di default e mutare le configurazioni prima della persistenza.
+\end{itemize}
+
+\subsection{Flusso della Richiesta HTTP (Request Flow)}
+\label{sub:knative-serving-http-flow}
+Il diagramma seguente illustra il percorso di una richiesta HTTP attraverso i componenti di rete di Knative Serving. È importante notare la distinzione tra il percorso dei dati (\textit{data plane}) e il percorso di controllo (\textit{control plane}), che opera in modo asincrono.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{Immagini/knative-request-flow.png}
+    \caption{Flusso di richiesta in Knative Serving. Per arrivare al pod di riferimento, la chiamata passa dall'activator e dell'autoscaler.}
+    \label{fig:knative-request-flow}
+\end{figure}
+
+Le decisioni di routing vengono prese a livello di Ingress Gateway. Una volta che una richiesta è assegnata a una specifica Revisione, il percorso successivo dipende dallo stato di scaling:
+\begin{itemize}
+    \item \textbf{Traffico elevato}: se ci sono Pod attivi e capacità disponibile, il traffico viene instradato direttamente ai Pod dell'applicazione;
+    \item \textbf{Scale-to-zero o traffico basso}: le richieste vengono deviate verso l'\textbf{Activator}, che le bufferizza e richiede all'Autoscaler di provisionare nuovi Pod.
+\end{itemize}
+
+\subsection{Meccanismo di scale-to-zero e cold start}
+Quando una revisione non riceve traffico per un periodo configurabile (\textit{scale-down-delay}), il sistema scala il numero di repliche a zero.
+In questo stato, la rotta di rete viene aggiornata per puntare all'activator anziché ai pod applicativi.
+
+Quando giunge una nuova richiesta:
+\begin{enumerate}
+    \item L'Ingress invia la richiesta all'Activator;
+    \item L'Activator la accoda e invia un segnale all'Autoscaler;
+    \item L'Autoscaler ordina al Deployment di scalare da 0 a 1 (o più) repliche;
+    \item Kubernetes avvia i Pod. Questo tempo di attesa è definito \textbf{cold start};
+    \item Non appena il Pod è pronto, l'Activator inoltra la richiesta in coda al Queue-Proxy del Pod.
+\end{enumerate}
+
+\subsubsection{Gestione del Burst e Modalità Proxy}
+Se il traffico supera la capacità corrente, l'Activator può intervenire anche se i Pod sono già attivi, fungendo da buffer per proteggere l'applicazione dal sovraccarico.
+La soglia di intervento è determinata dalla formula:
+\[
+\text{Current Demand} + \text{Target Burst Capacity} > (\text{Pods} \times \text{Concurrency Target})
+\]
+Quando il traffico scende sotto questa soglia, il router di Ingress viene riprogrammato per bypassare l'Activator e inviare il traffico direttamente ai Pod, riducendo la latenza di rete (modalità \textit{direct routing}).
+
+\subsection{Il ruolo del Queue-Proxy}
+Il sidecar Queue-Proxy è fondamentale per l'osservabilità e la stabilità del sistema, implementando:
+\begin{itemize}
+    \item \textbf{Misurazione delle metriche}: calcola le richieste attive (concorrenza) e le invia all'Autoscaler tramite un canale WebSocket sicuro;
+    \item \textbf{Limitazione della concorrenza}: applica limiti di \texttt{containerConcurrency} rifiutando o accodando le richieste in eccesso localmente;
+    \item \textbf{Graceful shutdown}: gestisce la terminazione del Pod, rifiutando nuove connessioni ma permettendo il completamento di quelle in corso;
+    \item \textbf{Health check aggressivo}: esegue controlli di salute (\textit{health check}) sullo user-container ad alta frequenza durante l'avvio, permettendo di servire traffico non appena l'applicazione è pronta, riducendo i tempi di cold start rispetto alle sonde standard del Kubelet.
+\end{itemize}

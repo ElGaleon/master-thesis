@@ -1,0 +1,58 @@
+\section{Knative Eventing}
+\label{sec:knative-eventing}
+
+Knative Eventing \cite{knative-eventing} è un insieme di API e componenti middleware progettati per abilitare architetture \textit{event-driven} su Kubernetes. 
+Queste primitive consentono di creare flussi di lavoro in cui gli eventi vengono instradati dai produttori (noti come \textbf{Sources}) ai consumatori (noti come \textbf{Sinks}) in modo asincrono.
+
+L'obiettivo primario di questo modulo è il completo disaccoppiamento tra le entità che generano i segnali e quelle che li elaborano. Questo approccio supera i limiti delle comunicazioni sincrone dirette (HTTP Request/Response), introducendo meccanismi di routing dichiarativo, gestione dei fallimenti (\textit{dead letter queue}) e buffering dei messaggi. La figura \ref{fig:knative-eventing} mostra il flusso logico di un evento in Knative Eventing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/knative-eventing.png}
+    \caption{Flusso logico in Knative Eventing. La richiesta viene generata da una sorgente di evento e, prima di arrivare a destinazione, può passare dai componenti principali di Knative, quali Broker e Trigger.}
+    \label{fig:knative-eventing}
+\end{figure}
+
+\subsection{Lo standard CloudEvents}
+Alla base dell'interoperabilità di Knative Eventing vi è l'adozione nativa delle specifiche \textbf{CloudEvents} \cite{cloudevents}, uno standard della Cloud Native Computing Foundation (CNCF).
+Ogni messaggio che transita nel sistema viene incapsulato in questo formato, che definisce un set di metadati comuni (come \texttt{id}, \texttt{source}, \texttt{type}, \texttt{subject}) indipendentemente dal payload applicativo effettivo.
+
+Questa standardizzazione garantisce che componenti eterogenei possano comunicare con le funzioni serverless utilizzando un protocollo comune, eliminando la necessità di sviluppare adattatori specifici per ogni coppia produttore-consumatore. Maggiori informazioni sono presenti nella Sezione \ref{sec:cloudevents}
+
+
+\subsection{Componenti Primitivi: Sources e Sinks}
+Il flusso dei dati in Knative inizia dalle \textbf{event sources}. Si tratta di oggetti Kubernetes (CRD) responsabili di intercettare eventi da sistemi esterni o interni, convertirli in CloudEvents e inoltrarli al cluster. Le sorgenti più comuni includono:
+
+\begin{itemize}
+    \item \textbf{PingSource}: genera eventi periodici basati su una schedulazione cron (utile per trigger temporali o heartbeat);
+    \item \textbf{ApiServerSource}: ascolta gli eventi generati dal Kubernetes API Server (es. creazione di un Pod, modifica di una CRD, aggiornamento di un ConfigMap). Questo componente è fondamentale nello sviluppo di Operator serverless, in quanto agisce in modo analogo ai \textit{watcher} dei controller tradizionali;
+    \item \textbf{ContainerSource}: permette di utilizzare un container generico come sorgente, purché questo invii richieste HTTP conformi a CloudEvents verso una destinazione iniettata;
+    \item \textbf{SinkBinding}: un meccanismo che permette di collegare (\textit{binding}) l'output di un'applicazione Kubernetes esistente a una destinazione gestita da Knative, senza dover modificare il codice sorgente dell'applicazione stessa.
+\end{itemize}
+
+I consumatori sono invece definiti genericamente come \textbf{sinks}: qualsiasi risorsa Kubernetes indirizzabile (ovvero dotata di un endpoint URL risolvibile) può fungere da destinazione, inclusi i Knative Services (KSVC) o i servizi Kubernetes standard.
+
+\subsection{Modelli di Messaggistica}
+Knative Eventing supporta diversi pattern di distribuzione dei messaggi, che variano in complessità e garanzie di consegna.
+
+\subsubsection{Canali e Sottoscrizioni (Channels and Subscriptions)}
+Questo modello implementa il pattern \textit{event pipe}. Fornisce un meccanismo di persistenza e fan-out semplice.
+
+\begin{itemize}
+    \item \textbf{Channel}: rappresenta il livello di trasporto e persistenza. Un canale riceve gli eventi e li memorizza (\textit{buffering}). L'implementazione sottostante è pluggabile (es. In-Memory Channel per sviluppo, KafkaChannel o NATS JetStream Channel per produzione);
+    \item \textbf{Subscription}: collega un canale a un servizio consumatore (sink). Più sottoscrizioni possono essere collegate allo stesso canale, permettendo il \textit{fan-out} dello stesso messaggio a destinatari multipli.
+\end{itemize}
+
+Questo approccio è ideale quando si necessita di garanzie sull'ordine di consegna (FIFO) o sulla persistenza, ma crea un accoppiamento statico tra i produttori e lo specifico canale di destinazione.
+
+
+
+\subsubsection{Broker e Trigger (Event Mesh)}
+Il modello architetturale più evoluto, e quello utilizzato principalmente in questa tesi, è basato sul concetto di \textbf{Broker}. Questo approccio implementa un modello di routing basato sul contenuto (\textit{content-based routing}).
+
+\begin{itemize}
+    \item \textbf{Broker}: agisce come un hub centralizzato (Event Bus) per un intero namespace. I produttori inviano eventi al Broker senza conoscere chi li consumerà. Il Broker gestisce internamente l'ingestione e l'instradamento;
+    \item \textbf{Trigger}: è una risorsa dichiarativa che agisce come un filtro. Un Trigger sottoscrive il Broker specificando criteri di selezione sui metadati CloudEvents (es. "Inoltra al mio servizio solo gli eventi di tipo \texttt{dev.knative.crd.created}").
+\end{itemize}
+
+L'utilizzo combinato di Broker e Trigger realizza un vero e proprio \textbf{event mesh}: permette di aggiungere, rimuovere o modificare i consumatori in modo dinamico senza mai dover riconfigurare i produttori, massimizzando la flessibilità e la scalabilità del sistema.

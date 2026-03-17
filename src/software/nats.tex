@@ -1,0 +1,80 @@
+\section{NATS}
+\label{sec:nats}
+
+NATS \cite{nats} è un sistema di messaggistica open source ad alte prestazioni, progettato per la realizzazione di moderni sistemi distribuiti in ambienti Cloud ed Edge. Scritto in linguaggio Go, si distingue dai broker tradizionali (come RabbitMQ o Kafka) per la sua estrema leggerezza e semplicità operativa, caratteristiche che lo rendono intrinsecamente affine alle infrastrutture cloud-native basate su Kubernetes e Knative.
+
+Il sistema supporta nativamente i pattern di comunicazione publish/subscribe \cite{what-is-pub-sub}, request/reply e, tramite il sottosistema JetStream, lo streaming di dati con persistenza garantita. Il tutto è offerto attraverso un unico binario compatto, capace di operare con un utilizzo minimo di risorse (CPU/RAM) e garantire latenze nell'ordine dei microsecondi.
+
+L'ecosistema NATS offre client ufficiali per i principali linguaggi di programmazione (Go, Rust, Java, Python, C\#, ecc.), facilitando l'integrazione in stack tecnologici eterogenei. I dati vengono scambiati sotto forma di messaggi: un \textit{publisher} invia i dati su un determinato canale (\textit{subject}), e uno o più \textit{subscriber} ricevono, decodificano ed elaborano tali informazioni.
+
+Le caratteristiche distintive di NATS includono:
+
+\begin{itemize}
+    \item \textbf{Alte Prestazioni}: NATS utilizza un ciclo di I/O non bloccante e single-threaded (basato sulle goroutine di Go), supporta l'invio di messaggi \textit{zero-copy} e impiega un routing basato su stringhe con un overhead di protocollo minimo. Ciò consente di gestire milioni di messaggi al secondo con latenze estremamente ridotte.
+    \item \textbf{Leggerezza (lightweight)}: il server è distribuito come un singolo file binario statico di pochi megabyte, senza dipendenze esterne. In esecuzione, un server NATS può consumare meno di 20 MB di RAM, rendendolo ideale sia per dispositivi Edge con risorse limitate che per cluster Cloud su larga scala.
+    \item \textbf{Deployment universale}: NATS può essere eseguito su bare metal, macchine virtuali, container Docker o direttamente come Pod all'interno di Kubernetes. La sua architettura non richiede complessi setup di sicurezza perimetrale, integrandosi nativamente con le policy di rete esistenti.
+    \item \textbf{Open source}: il progetto è rilasciato con licenza Apache 2.0 ed è parte della Cloud Native Computing Foundation (CNCF), garantendo trasparenza e supporto della community.
+\end{itemize}
+
+\subsection{Architettura e Concetti Fondamentali}
+
+\subsubsection{Messaggistica Basata su Soggetti (Subject-Based Messaging)}
+NATS implementa un modello di messaggistica basato sui soggetti (\textit{subjects}). Un soggetto è una stringa alfanumerica che funge da identificativo per il canale di comunicazione. I publisher e i subscriber si disaccoppiano completamente: non hanno bisogno di conoscere l'indirizzo IP o la posizione fisica della controparte, ma solo il nome del soggetto a cui sono interessati.
+NATS supporta anche l'uso di \textit{wildcards} per la sottoscrizione a gerarchie di soggetti (es. \texttt{sensors.*} o \texttt{logs.>}), permettendo pattern di routing flessibili e semantici.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/nats-pub-sub.png}
+    \caption{Modello di messaggistica Publish-Subscribe in NATS}
+    \label{fig:nats-pub-sub}
+\end{figure}
+
+Un messaggio NATS è composto da:
+\begin{itemize}
+    \item \textbf{Subject}: Il canale di destinazione.
+    \item \textbf{Payload}: Il corpo del messaggio (array di byte arbitrari).
+    \item \textbf{Header}: Metadati opzionali (coppie chiave-valore).
+    \item \textbf{Reply}: Un soggetto opzionale per la risposta (nel pattern Request/Reply).
+\end{itemize}
+
+La dimensione massima del payload è configurabile (default 1 MB), ma può essere aumentata fino a 64 MB per supportare messaggi più grandi, sebbene per grossi volumi di dati si raccomandi l'uso di object store dedicati.
+
+\subsubsection{Trasparenza della Posizione e Clustering}
+Attraverso l'indirizzamento logico basato sui soggetti, NATS fornisce una completa trasparenza della posizione. In un cluster di server NATS interconnessi, le sottoscrizioni vengono propagate automaticamente a tutti i nodi. Un messaggio pubblicato su un server viene instradato in modo trasparente a tutti i subscriber interessati, indipendentemente dal nodo a cui sono fisicamente connessi.
+Se un messaggio viene pubblicato su un soggetto per il quale non esistono subscriber attivi, il server NATS lo scarta immediatamente (\textit{fire-and-forget}), a meno che non si utilizzi la persistenza di JetStream.
+
+\subsection{JetStream: Streaming e Persistenza}
+\label{sec:jetstream}
+
+JetStream \cite{nats-jetstream} è il sottosistema di persistenza di NATS di nuova generazione, progettato per superare i limiti del precedente NATS Streaming (STAN).
+Mentre il core NATS è un sistema \textit{at-most-once} (se non c'è nessuno ad ascoltare, il messaggio è perso), JetStream introduce il concetto di \textbf{Stream}: un archivio log immutabile che cattura i messaggi pubblicati su uno o più soggetti e li conserva secondo policy definite (limiti di tempo, dimensione o numero di messaggi).
+
+JetStream garantisce la consegna \textit{at-least-once} e supporta funzionalità avanzate come:
+\begin{itemize}
+    \item \textbf{Orizzontalmente scalabile}: supporta la replica dei dati su più nodi per alta disponibilità (HA) tramite algoritmo Raft.
+    \item \textbf{Replay dei messaggi}: i consumatori possono richiedere la ritrasmissione di messaggi passati o riprendere l'elaborazione da un punto specifico nel tempo.
+    \item \textbf{Integrazione nativa}: non è un componente separato, ma è integrato direttamente nel binario del server NATS, condividendo le stesse API e protocolli.
+\end{itemize}
+
+\subsubsection{Strategie di Archiviazione (Storage Engines)}
+JetStream offre due modalità di archiviazione per gli stream \cite{nats-file-storage}:
+
+\begin{itemize}
+    \item \textbf{Memory Storage}: I messaggi sono conservati nella RAM. Offre le prestazioni massime in termini di throughput, ma è volatile: i dati vengono persi al riavvio del server. Ideale per cache temporanee o buffer ad alta velocità.
+    \item \textbf{File Storage}: I messaggi sono scritti su disco in modo sequenziale (Log-Structured). Questa modalità garantisce la durabilità dei dati anche in caso di crash o riavvio del broker. È la scelta raccomandata per sistemi di messaggistica critici, poiché permette di gestire volumi di dati che superano la capacità della RAM disponibile.
+\end{itemize}
+
+\subsubsection{Modelli di Consumo (Consumers)}
+JetStream disaccoppia l'archiviazione (\textit{stream}) dal consumo (\textit{consumer}). Un Consumer è una vista sullo stream che tiene traccia di quali messaggi sono stati consegnati e confermati (\textit{ack}) da un client. Esistono due modelli di interazione \cite{nats-consumers}: push e pull consumers.
+
+\paragraph{Push Consumer}
+Il server invia attivamente i messaggi al client non appena disponibili. È ideale per la bassa latenza, ma richiede che il client sia sempre in grado di gestire il flusso in ingresso per evitare sovraccarichi (anche se NATS applica meccanismi di controllo di flusso).
+
+\paragraph{Pull Consumer}
+Il modello \textbf{pull} inverte la logica di consegna: è il consumatore a richiedere esplicitamente un batch di messaggi (es. "\texttt{fetch next 10}") quando le risorse computazionali sono disponibili.
+Sebbene il serverless sia concettualmente associato al modello push (\textit{event-driven}), il pattern pull risulta architetturalmente superiore in scenari ad alta concorrenza per tre motivi critici:
+\begin{itemize}
+    \item \textbf{Backpressure\footnote{Quando vengono inviati troppi dati troppo rapidamente, alcune parti del sistema possono andare in sovraccarico, causando ritardi o guasti. La backpressure funziona come un controllo del traffico, rallentando o arrestando il flusso di dati per evitare sovraccarichi.} Implicita}: Il consumatore controlla il flusso dei dati (\textit{flow control}), prevenendo il sovraccarico del Pod durante i picchi di traffico improvvisi (traffic spikes) e azzerando il rischio di crash per out-of-memory;
+    \item \textbf{Batch processing}: Permette di ottimizzare le risorse richiedendo gruppi di messaggi (\textit{batch fetching}), riducendo l'overhead di rete e migliorando il throughput rispetto all'elaborazione atomica messaggio-per-messaggio tipica del push HTTP;
+    \item \textbf{Gestione robusta dello scale-to-zero}: In combinazione con autoscaler come KEDA, i messaggi rimangono persisiti nello stream durante la fase di spegnimento o riavvio del consumatore, eliminando la necessità di complessi meccanismi di \textit{retry} lato broker.
+\end{itemize}

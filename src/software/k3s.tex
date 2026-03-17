@@ -1,0 +1,26 @@
+\section{K3s}
+\label{sec:k3s}
+
+K3s \cite{k3s} è una distribuzione Kubernetes leggera (lightweight), sviluppata da Rancher Labs e pienamente certificata dalla Cloud Native Computing Foundation (CNCF). Progettata per essere altamente disponibile e idonea per ambienti di produzione, K3s si distingue per un binario di dimensioni estremamente ridotte e requisiti di risorse minimi.
+
+Essenzialmente, K3s rappresenta una versione di Kubernetes ottimizzata, epurata dalle componenti accessorie (driver di storage legacy, provider cloud non necessari) e dotata di un datastore di supporto differente rispetto a etcd standard. È importante sottolineare che K3s non è un fork, in quanto non altera le funzionalità core di Kubernetes e mantiene la piena compatibilità con le API della versione standard \cite{k3s-explained}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.25]{Immagini/k3s-architecture.jpg}
+    \caption{Architettura K3s: Processi Server e Agent e comunicazione tra i componenti.}
+    \label{fig:k3s-architecture}
+\end{figure}
+
+\subsubsection{Vantaggi di K3s}
+K3s viene distribuito come un singolo binario facile da installare e configurare, risolvendo diverse complessità operative presenti nella versione upstream di Kubernetes.
+
+\begin{itemize}
+    \item \textbf{Dimensioni ridotte (Small Footprint)}: K3s è racchiuso in un unico file binario di circa 50-100 MB. Una volta eseguito, include automaticamente tutti i componenti necessari per il control plane e i worker nodes. Lo stack integrato comprende \textit{Containerd} come Container Runtime Interface (CRI), \textit{Flannel} come Container Network Interface (CNI), \textit{SQLite} (o etcd embedded) per lo storage dei dati, oltre a componenti critici come CoreDNS e Traefik come Ingress Controller. Include inoltre un service load balancer nativo, rendendolo ideale anche per cluster a nodo singolo.
+    
+    \item \textbf{Semplicità architetturale}: A differenza del Kubernetes tradizionale, che esegue i propri componenti come processi distinti, K3s consolida i processi del control plane (API Server, Scheduler, Controller Manager), il kubelet e il kube-proxy in un unico processo (denominato \textit{server} o \textit{agent}).
+    
+    \item \textbf{Flessibilità}: K3s può essere configurato all'avvio tramite argomenti da riga di comando o variabili d'ambiente. Lo stesso binario può fungere da nodo di controllo o unirsi a un cluster esistente come worker. Inoltre, K3s disaccoppia il runtime dai carichi di lavoro: il sottosistema K3s può essere riavviato o aggiornato senza interrompere i container in esecuzione. Sebbene venga fornito con Containerd, è possibile configurarlo per utilizzare un motore Docker preesistente.
+    
+    \item \textbf{Adattabilità (Edge Computing)}: Il ridotto consumo di risorse consente di orchestrare carichi di lavoro in contesti precedentemente inaccessibili a Kubernetes standard. K3s è ampiamente utilizzato in scenari edge e IoT, inclusi sistemi embedded, satelliti, veicoli industriali e infrastrutture smart city.
+\end{itemize}

@@ -1,0 +1,51 @@
+\subsection{Ambiente di Esecuzione e Strumenti}
+
+Al fine di garantire la validità, la coerenza e la riproducibilità dei risultati ottenuti, tutte le misurazioni prestazionali sono state eseguite all'interno di un ambiente di test controllato e isolato. 
+
+L'infrastruttura di base è stata ospitata su macchine virtuali Linux gestite tramite \textbf{OrbStack}, un framework leggero e ad alte prestazioni ottimizzato per sistemi macOS. 
+La Tabella \ref{tab:hardware-specs} riassume le specifiche hardware della macchina \textit{host} e le risorse assegnate al nodo \textit{worker} virtuale utilizzato per il deployment dei carichi di lavoro.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Componente} & \textbf{Specifica} \\
+    \hline
+    Macchina Host (Architettura) & Apple Mac con chip M4 Pro - ARM64 \\
+    \hline
+    Processore VM (vCPU) & 4 vCPU allocate dinamicamente \\
+    \hline
+    Memoria RAM VM & 12 GB allocati dinamicamente \\
+    \hline
+    Sistema Operativo (Guest) & Ubuntu 22.04 LTS \\
+    \hline                                        
+    \end{tabular}
+    \caption{Specifiche hardware dell'ambiente di test.}
+    \label{tab:hardware-specs}
+\end{table}
+
+Per quanto riguarda lo stack software, si è scelto di mantenere le versioni dei framework il più aggiornate possibile al momento dello sviluppo, per beneficiare delle ultime ottimizzazioni in termini di prestazioni e sicurezza. Il cluster Kubernetes locale è stato configurato per eseguire sia i componenti standard del \textit{control-plane}, sia i moduli aggiuntivi necessari all'architettura \textit{event-driven}.
+Le versioni dei principali componenti software sono riportate nella Tabella \ref{tab:software-specs}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Software / Framework} & \textbf{Versione} \\
+    \hline
+    Virtualizzazione & OrbStack v2.0.5 \\
+    \hline
+    Kubernetes (K8s) & v1.34.3+k3s1 \\
+    \hline
+    Container Runtime & containerd v2.1.5-k3s1 \\
+    \hline
+    Linguaggio di programmazione & Go v1.25.3 \\
+    \hline
+    Kubebuilder & v4.6.0 \\
+    \hline
+    Knative Serving \& Eventing & v0.47.0 \\
+    \hline
+    \end{tabular}
+    \caption{Stack software e versioni dei framework utilizzati.}
+    \label{tab:software-specs}
+\end{table}

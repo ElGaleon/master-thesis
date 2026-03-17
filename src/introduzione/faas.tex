@@ -1,0 +1,53 @@
+\section{Function-as-a-Service (FaaS)}
+\label{sec:faas}
+
+Function-as-a-Service (FaaS) è un modello di cloud computing che consente ai clienti di sviluppare piccole parti di codice modulari, chiamate funzioni, e di eseguirle in risposta agli eventi, senza dover gestire l'infrastruttura complessa tipicamente associata alla creazione e al rilascio delle applicazioni a microservizi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{Immagini/faas.png}
+    \caption{Confronto tra Function-as-a-Service e PaaS. Faas lascia soltanto la logica dell'applicazione al cliente, mentre il resto è gestito dal provider.}
+    \label{figura-faas}
+\end{figure}
+
+Serverless e Function-as-a-Service (FaaS) sono spesso confusi tra loro, ma in realtà il FaaS rappresenta un sottoinsieme del paradigma serverless.
+
+Questo approccio differisce dalle applicazioni tradizionali basate su server o dalle architetture monolitiche. In questi modelli precedenti, in genere si gestisce un server che rimane in esecuzione continuamente, anche quando nessuno utilizza l'applicazione. Con FaaS, la piattaforma esegue il codice solo quando viene attivato da un evento specifico. Ciò consente di creare applicazioni in modo efficiente, poiché le risorse vengono consumate solo quando necessario \cite{faas}.
+
+\subsubsection{Come funziona Function-as-a-Service}
+Il workflow FaaS può essere semplice ed efficiente. Spesso si basa su un modello a eventi in cui le azioni attivano l'esecuzione del codice.
+
+\begin{enumerate}
+    \item \textbf{Deployment del codice}: viene sviluppata una piccola porzione di codice o una funzione che esegue una singola attività e viene caricata sul provider di servizi cloud;
+    \item \textbf{Attivazione dell'evento}: si verifica un evento, ad esempio un utente che fa clic su un pulsante, il caricamento di un file in uno storage o l'arrivo di un messaggio in una coda;
+    \item \textbf{Allocazione delle risorse}: il provider cloud riconosce l'evento e fornisce immediatamente l'ambiente di esecuzione necessario;
+    \item \textbf{Esecuzione della funzione}: il codice viene eseguito, svolge la sua attività e produce un risultato, ad esempio l'elaborazione dei dati o l'invio di una notifica;
+    \item \textbf{Disattivazione e fatturazione}: una volta completata l'attività, le risorse vengono rilasciate immediatamente e vengono addebitati solo i millisecondi effettivi di esecuzione del codice.
+\end{enumerate}
+
+Kubernetes e Knative costituiscono il substrato tecnologico abilitante per le moderne architetture FaaS. Mentre Kubernetes fornisce l'orchestrazione fondamentale per la gestione del ciclo di vita dei container, Knative ne estende le primitive per introdurre il paradigma serverless direttamente nel cluster.
+
+Questa integrazione permette di coniugare la robustezza operativa di Kubernetes (osservabilità, sicurezza, gestione degli accessi) con le astrazioni di alto livello tipiche del serverless, quali lo scaling a zero e la gestione guidata dagli eventi. L'obiettivo architetturale è superare la dicotomia tra container e serverless, offrendo un modello ibrido che garantisce la portabilità dei container unita all'efficienza allocativa dell'esecuzione \textit{on-demand}.
+
+
+\subsubsection{Best Practice}
+Esistono diverse best practice da seguire per rendere l'implementazione FaaS più efficace:
+
+\begin{itemize}
+    \item \textbf{Single Responsibility Principle}: le funzioni FaaS devono essere progettate per eseguire un singolo compito in risposta a un evento. È fondamentale rendere l'ambito del codice limitato, efficiente e leggero affinché le funzioni vengano caricate ed eseguite rapidamente;
+    \item \textbf{Evitare funzioni a cascata}: il valore aggiunto di FaaS consiste nell'isolamento delle funzioni. Concatenare troppe funzioni aumenta i costi, la latenza e riduce i benefici dell'isolamento;
+    \item \textbf{Dipendenze minime}: l'utilizzo di un numero eccessivo di librerie può rallentare l'avvio delle funzioni e renderle più difficili da scalare.
+\end{itemize}
+
+\subsubsection{Cold start}
+Uno dei problemi più comuni che gli sviluppatori devono affrontare con FaaS è il \textit{cold start}. Quando la funzione non viene eseguita per un certo periodo, il provider cloud arresta l'ambiente per risparmiare risorse (scale-to-zero). La volta successiva in cui un evento attiva la funzione, si verifica un ritardo fisiologico mentre il sistema configura l'ambiente e carica il codice. Questo ritardo, chiamato avvio a freddo, può rallentare l'applicazione.
+
+\paragraph{Come ridurre il cold start}
+Se l'applicazione richiede risposte immediate, è possibile adottare le seguenti strategie per minimizzare la latenza:
+
+\begin{enumerate}
+    \item \textbf{Ridurre le dimensioni del codice}: revisionare il codice e rimuovere eventuali librerie o dipendenze di grandi dimensioni non strettamente necessarie. Più piccola è la funzione, più veloce sarà il caricamento;
+    \item \textbf{Lazy loading}: strutturare il codice in modo che carichi variabili o connessioni pesanti solo quando sono effettivamente necessarie all'interno della logica della funzione, anziché all'avvio globale;
+    \item \textbf{Configurazione di istanze minime}: la maggior parte dei provider consente di impostare un numero di istanze minime (\textit{provisioned concurrency}). In questo modo, almeno un'istanza della funzione rimane sempre attiva (\textit{warm}), eliminando il ritardo di avvio;
+    \item \textbf{Scelta di un runtime più veloce}: alcuni linguaggi di programmazione, come Go o Rust (o l'uso di WebAssembly), offrono tempi di avvio nettamente inferiori rispetto a runtime basati su JVM (come Java). Se la latenza è un requisito critico, è preferibile utilizzare linguaggi compilati e leggeri.
+\end{enumerate}
