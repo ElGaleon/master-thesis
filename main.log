@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  17 MAR 2026 18:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  17 MAR 2026 18:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1046,10 +1046,10 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 [7]
 Capitolo 1.
 (./src/introduzione/cloud_computing.tex
-<Immagini/cloud_computing.png, id=590, 1072.005pt x 790.955pt>
-File: Immagini/cloud_computing.png Graphic file (type png)
-<use Immagini/cloud_computing.png>
-Package pdftex.def Info: Immagini/cloud_computing.png  used on input line 9.
+<images/cloud_computing.png, id=590, 1072.005pt x 790.955pt>
+File: images/cloud_computing.png Graphic file (type png)
+<use images/cloud_computing.png>
+Package pdftex.def Info: images/cloud_computing.png  used on input line 9.
 (pdftex.def)             Requested size: 268.0006pt x 197.73827pt.
 
 
@@ -1057,65 +1057,65 @@ Package pdftex.def Info: Immagini/cloud_computing.png  used on input line 9.
 
 ]
 
-[9{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./Immagini/cloud_computing.png>]
-<Immagini/iaas-paas-saas.png, id=608, 1644.1425pt x 1049.9225pt>
-File: Immagini/iaas-paas-saas.png Graphic file (type png)
-<use Immagini/iaas-paas-saas.png>
-Package pdftex.def Info: Immagini/iaas-paas-saas.png  used on input line 49.
+[9{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./images/cloud_computing.png>]
+<images/iaas-paas-saas.png, id=608, 1644.1425pt x 1049.9225pt>
+File: images/iaas-paas-saas.png Graphic file (type png)
+<use images/iaas-paas-saas.png>
+Package pdftex.def Info: images/iaas-paas-saas.png  used on input line 49.
 (pdftex.def)             Requested size: 411.03462pt x 262.47998pt.
 )
 
 [10] (./src/introduzione/serverless_computing.tex
 
-[11 <./Immagini/iaas-paas-saas.png>]
+[11 <./images/iaas-paas-saas.png>]
 
 [12]) (./src/introduzione/faas.tex
 
 [13]
-<Immagini/faas.png, id=649, 492.84125pt x 308.15125pt>
-File: Immagini/faas.png Graphic file (type png)
-<use Immagini/faas.png>
-Package pdftex.def Info: Immagini/faas.png  used on input line 8.
+<images/faas.png, id=649, 492.84125pt x 308.15125pt>
+File: images/faas.png Graphic file (type png)
+<use images/faas.png>
+Package pdftex.def Info: images/faas.png  used on input line 8.
 (pdftex.def)             Requested size: 246.42001pt x 154.07524pt.
 
 
-[14 <./Immagini/faas.png>]
+[14 <./images/faas.png>]
 
 [15]) (./src/introduzione/deployment_applicazioni.tex
 
 [16]
 
 [17]
-<Immagini/vm-vs-container.png, id=690, 1082.0425pt x 408.52625pt>
-File: Immagini/vm-vs-container.png Graphic file (type png)
-<use Immagini/vm-vs-container.png>
-Package pdftex.def Info: Immagini/vm-vs-container.png  used on input line 39.
+<images/vm-vs-container.png, id=690, 1082.0425pt x 408.52625pt>
+File: images/vm-vs-container.png Graphic file (type png)
+<use images/vm-vs-container.png>
+Package pdftex.def Info: images/vm-vs-container.png  used on input line 39.
 (pdftex.def)             Requested size: 432.80933pt x 163.4076pt.
 
 
 [18]
 
-[19 <./Immagini/vm-vs-container.png>]
-<Immagini/Docker.png, id=713, 2055.68pt x 1051.93pt>
-File: Immagini/Docker.png Graphic file (type png)
-<use Immagini/Docker.png>
-Package pdftex.def Info: Immagini/Docker.png  used on input line 70.
+[19 <./images/vm-vs-container.png>]
+<images/Docker.png, id=713, 2055.68pt x 1051.93pt>
+File: images/Docker.png Graphic file (type png)
+<use images/Docker.png>
+Package pdftex.def Info: images/Docker.png  used on input line 70.
 (pdftex.def)             Requested size: 256.95937pt x 131.49092pt.
 
 
 [20]
 
-[21 <./Immagini/Docker.png>]
-<Immagini/devops-lifecycle.jpeg, id=735, 642.4pt x 361.35pt>
-File: Immagini/devops-lifecycle.jpeg Graphic file (type jpg)
-<use Immagini/devops-lifecycle.jpeg>
-Package pdftex.def Info: Immagini/devops-lifecycle.jpeg  used on input line 100.
+[21 <./images/Docker.png>]
+<images/devops-lifecycle.jpeg, id=735, 642.4pt x 361.35pt>
+File: images/devops-lifecycle.jpeg Graphic file (type jpg)
+<use images/devops-lifecycle.jpeg>
+Package pdftex.def Info: images/devops-lifecycle.jpeg  used on input line 100.
 (pdftex.def)             Requested size: 449.67694pt x 252.94327pt.
 
 
 [22]
 
-[23 <./Immagini/devops-lifecycle.jpeg>]
+[23 <./images/devops-lifecycle.jpeg>]
 
 [24]
 
@@ -1130,16 +1130,16 @@ Capitolo 2.
 [28
 
 ]
-<Immagini/kubernetes-cluster.png, id=783, 4336.2pt x 1980.198pt>
-File: Immagini/kubernetes-cluster.png Graphic file (type png)
-<use Immagini/kubernetes-cluster.png>
-Package pdftex.def Info: Immagini/kubernetes-cluster.png  used on input line 23.
+<images/kubernetes-cluster.png, id=783, 4336.2pt x 1980.198pt>
+File: images/kubernetes-cluster.png Graphic file (type png)
+<use images/kubernetes-cluster.png>
+Package pdftex.def Info: images/kubernetes-cluster.png  used on input line 23.
 (pdftex.def)             Requested size: 433.6454pt x 198.0314pt.
 
 
 [29]
 
-[30 <./Immagini/kubernetes-cluster.png>]
+[30 <./images/kubernetes-cluster.png>]
 
 [31]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 61.
@@ -1148,54 +1148,54 @@ File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 
 [32{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-<Immagini/kubernetes-controller.png, id=810, 2129.9575pt x 1124.2pt>
-File: Immagini/kubernetes-controller.png Graphic file (type png)
-<use Immagini/kubernetes-controller.png>
-Package pdftex.def Info: Immagini/kubernetes-controller.png  used on input line 73.
+<images/kubernetes-controller.png, id=810, 2129.9575pt x 1124.2pt>
+File: images/kubernetes-controller.png Graphic file (type png)
+<use images/kubernetes-controller.png>
+Package pdftex.def Info: images/kubernetes-controller.png  used on input line 73.
 (pdftex.def)             Requested size: 425.98396pt x 224.83601pt.
 
 
-[33 <./Immagini/kubernetes-controller.png>]
+[33 <./images/kubernetes-controller.png>]
 
 [34]
 
 [35]) (./src/software/k3s.tex
 
 [36]
-<Immagini/k3s-architecture.jpg, id=842, 1606.0pt x 928.46875pt>
-File: Immagini/k3s-architecture.jpg Graphic file (type jpg)
-<use Immagini/k3s-architecture.jpg>
-Package pdftex.def Info: Immagini/k3s-architecture.jpg  used on input line 10.
+<images/k3s-architecture.jpg, id=842, 1606.0pt x 928.46875pt>
+File: images/k3s-architecture.jpg Graphic file (type jpg)
+<use images/k3s-architecture.jpg>
+Package pdftex.def Info: images/k3s-architecture.jpg  used on input line 10.
 (pdftex.def)             Requested size: 401.49902pt x 232.11662pt.
 
 
-[37 <./Immagini/k3s-architecture.jpg>]) (./src/software/kubebuilder.tex
+[37 <./images/k3s-architecture.jpg>]) (./src/software/kubebuilder.tex
 
 [38]
-<Immagini/kubebuilder-architecture.png, id=856, 584.1825pt x 522.95375pt>
-File: Immagini/kubebuilder-architecture.png Graphic file (type png)
-<use Immagini/kubebuilder-architecture.png>
-Package pdftex.def Info: Immagini/kubebuilder-architecture.png  used on input line 14.
+<images/kubebuilder-architecture.png, id=856, 584.1825pt x 522.95375pt>
+File: images/kubebuilder-architecture.png Graphic file (type png)
+<use images/kubebuilder-architecture.png>
+Package pdftex.def Info: images/kubebuilder-architecture.png  used on input line 14.
 (pdftex.def)             Requested size: 438.13579pt x 392.21434pt.
 
 
-[39 <./Immagini/kubebuilder-architecture.png>]) (./src/software/cloudevents.tex
+[39 <./images/kubebuilder-architecture.png>]) (./src/software/cloudevents.tex
 
 [40]
 
 [41]) (./src/software/nats.tex
 
 [42]
-<Immagini/nats-pub-sub.png, id=888, 495.8525pt x 128.48pt>
-File: Immagini/nats-pub-sub.png Graphic file (type png)
-<use Immagini/nats-pub-sub.png>
-Package pdftex.def Info: Immagini/nats-pub-sub.png  used on input line 27.
+<images/nats-pub-sub.png, id=888, 495.8525pt x 128.48pt>
+File: images/nats-pub-sub.png Graphic file (type png)
+<use images/nats-pub-sub.png>
+Package pdftex.def Info: images/nats-pub-sub.png  used on input line 27.
 (pdftex.def)             Requested size: 247.92564pt x 64.23984pt.
 
 
 [43]
 
-[44 <./Immagini/nats-pub-sub.png>]
+[44 <./images/nats-pub-sub.png>]
 Overfull \hbox (4.95262pt too wide) in paragraph at lines 64--65
 []\T1/cmr/bx/n/12 File Sto-ra-ge\T1/cmr/m/n/12 : I mes-sag-gi so-no scrit-ti su di-sco in mo-do se-quen-zia-le (Log-Structured).
  []
@@ -1208,40 +1208,40 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 77.
 ) (./src/software/wasm.tex
-<Immagini/wasm-diagram.png, id=916, 2890.8pt x 1517.67pt>
-File: Immagini/wasm-diagram.png Graphic file (type png)
-<use Immagini/wasm-diagram.png>
-Package pdftex.def Info: Immagini/wasm-diagram.png  used on input line 11.
+<images/wasm-diagram.png, id=916, 2890.8pt x 1517.67pt>
+File: images/wasm-diagram.png Graphic file (type png)
+<use images/wasm-diagram.png>
+Package pdftex.def Info: images/wasm-diagram.png  used on input line 11.
 (pdftex.def)             Requested size: 289.09694pt x 151.77588pt.
 
 
 [46]
 
-[47 <./Immagini/wasm-diagram.png (PNG copy)>]) (./src/software/prometheus.tex
+[47 <./images/wasm-diagram.png (PNG copy)>]) (./src/software/prometheus.tex
 
 [48]
 
 [49]
-<Immagini/prometheus-architecture.png, id=947, 654.445pt x 385.44pt>
-File: Immagini/prometheus-architecture.png Graphic file (type png)
-<use Immagini/prometheus-architecture.png>
-Package pdftex.def Info: Immagini/prometheus-architecture.png  used on input line 36.
+<images/prometheus-architecture.png, id=947, 654.445pt x 385.44pt>
+File: images/prometheus-architecture.png Graphic file (type png)
+<use images/prometheus-architecture.png>
+Package pdftex.def Info: images/prometheus-architecture.png  used on input line 36.
 (pdftex.def)             Requested size: 392.67003pt x 231.26578pt.
 
 
 [50]
 
-[51 <./Immagini/prometheus-architecture.png>]) (./src/software/grafana.tex
-<Immagini/grafana-dashboard.png, id=959, 782.925pt x 437.38406pt>
-File: Immagini/grafana-dashboard.png Graphic file (type png)
-<use Immagini/grafana-dashboard.png>
-Package pdftex.def Info: Immagini/grafana-dashboard.png  used on input line 9.
+[51 <./images/prometheus-architecture.png>]) (./src/software/grafana.tex
+<images/grafana-dashboard.png, id=959, 782.925pt x 437.38406pt>
+File: images/grafana-dashboard.png Graphic file (type png)
+<use images/grafana-dashboard.png>
+Package pdftex.def Info: images/grafana-dashboard.png  used on input line 9.
 (pdftex.def)             Requested size: 391.46155pt x 218.69148pt.
 
 
 [52]) (./src/software/helm.tex
 
-[53 <./Immagini/grafana-dashboard.png>]
+[53 <./images/grafana-dashboard.png>]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 15.
 
 
@@ -1259,76 +1259,76 @@ Underfull \hbox (badness 10000) in paragraph at lines 4--6
 [56
 
 ]
-<Immagini/knative-architecture.png, id=1011, 805.0075pt x 432.61626pt>
-File: Immagini/knative-architecture.png Graphic file (type png)
-<use Immagini/knative-architecture.png>
-Package pdftex.def Info: Immagini/knative-architecture.png  used on input line 24.
+<images/knative-architecture.png, id=1011, 805.0075pt x 432.61626pt>
+File: images/knative-architecture.png Graphic file (type png)
+<use images/knative-architecture.png>
+Package pdftex.def Info: images/knative-architecture.png  used on input line 24.
 (pdftex.def)             Requested size: 402.50278pt x 216.3076pt.
 
 
 [57]
 
-[58 <./Immagini/knative-architecture.png>] (./src/knative/serving.tex
-<Immagini/knative-serving.png, id=1024, 557.08125pt x 431.6125pt>
-File: Immagini/knative-serving.png Graphic file (type png)
-<use Immagini/knative-serving.png>
-Package pdftex.def Info: Immagini/knative-serving.png  used on input line 8.
+[58 <./images/knative-architecture.png>] (./src/knative/serving.tex
+<images/knative-serving.png, id=1024, 557.08125pt x 431.6125pt>
+File: images/knative-serving.png Graphic file (type png)
+<use images/knative-serving.png>
+Package pdftex.def Info: images/knative-serving.png  used on input line 8.
 (pdftex.def)             Requested size: 278.53995pt x 215.80571pt.
 
 
 [59]
 
-[60 <./Immagini/knative-serving.png>]
-<Immagini/knative-serving-architecture.png, id=1038, 652.4375pt x 616.3025pt>
-File: Immagini/knative-serving-architecture.png Graphic file (type png)
-<use Immagini/knative-serving-architecture.png>
-Package pdftex.def Info: Immagini/knative-serving-architecture.png  used on input line 37.
+[60 <./images/knative-serving.png>]
+<images/knative-serving-architecture.png, id=1038, 652.4375pt x 616.3025pt>
+File: images/knative-serving-architecture.png Graphic file (type png)
+<use images/knative-serving-architecture.png>
+Package pdftex.def Info: images/knative-serving-architecture.png  used on input line 37.
 (pdftex.def)             Requested size: 326.21794pt x 308.1505pt.
 
 
 [61]
 
-[62 <./Immagini/knative-serving-architecture.png>]
-<Immagini/knative-request-flow.png, id=1050, 941.5175pt x 437.635pt>
-File: Immagini/knative-request-flow.png Graphic file (type png)
-<use Immagini/knative-request-flow.png>
-Package pdftex.def Info: Immagini/knative-request-flow.png  used on input line 56.
+[62 <./images/knative-serving-architecture.png>]
+<images/knative-request-flow.png, id=1050, 941.5175pt x 437.635pt>
+File: images/knative-request-flow.png Graphic file (type png)
+<use images/knative-request-flow.png>
+Package pdftex.def Info: images/knative-request-flow.png  used on input line 56.
 (pdftex.def)             Requested size: 376.60033pt x 175.05089pt.
 
 
-[63 <./Immagini/knative-request-flow.png>]
+[63 <./images/knative-request-flow.png>]
 
 [64]) (./src/knative/eventing.tex
-<Immagini/knative-eventing.png, id=1071, 423.5825pt x 469.755pt>
-File: Immagini/knative-eventing.png Graphic file (type png)
-<use Immagini/knative-eventing.png>
-Package pdftex.def Info: Immagini/knative-eventing.png  used on input line 11.
+<images/knative-eventing.png, id=1071, 423.5825pt x 469.755pt>
+File: images/knative-eventing.png Graphic file (type png)
+<use images/knative-eventing.png>
+Package pdftex.def Info: images/knative-eventing.png  used on input line 11.
 (pdftex.def)             Requested size: 211.79073pt x 234.87692pt.
 
 
 [65]
 
-[66 <./Immagini/knative-eventing.png>]
+[66 <./images/knative-eventing.png>]
 
 [67]) (./src/knative/func.tex
 
 [68]
-<Immagini/func-architecture.png, id=1098, 682.55pt x 336.25626pt>
-File: Immagini/func-architecture.png Graphic file (type png)
-<use Immagini/func-architecture.png>
-Package pdftex.def Info: Immagini/func-architecture.png  used on input line 16.
+<images/func-architecture.png, id=1098, 682.55pt x 336.25626pt>
+File: images/func-architecture.png Graphic file (type png)
+<use images/func-architecture.png>
+Package pdftex.def Info: images/func-architecture.png  used on input line 16.
 (pdftex.def)             Requested size: 409.53316pt x 201.75531pt.
 
 
-[69 <./Immagini/func-architecture.png>]
-<Immagini/knative-function.png, id=1105, 629.35126pt x 473.77pt>
-File: Immagini/knative-function.png Graphic file (type png)
-<use Immagini/knative-function.png>
-Package pdftex.def Info: Immagini/knative-function.png  used on input line 27.
+[69 <./images/func-architecture.png>]
+<images/knative-function.png, id=1105, 629.35126pt x 473.77pt>
+File: images/knative-function.png Graphic file (type png)
+<use images/knative-function.png>
+Package pdftex.def Info: images/knative-function.png  used on input line 27.
 (pdftex.def)             Requested size: 314.67485pt x 236.88441pt.
 
 
-[70 <./Immagini/knative-function.png>]
+[70 <./images/knative-function.png>]
 
 [71]
 Overfull \hbox (1.65489pt too wide) in paragraph at lines 64--65
@@ -1351,28 +1351,28 @@ Underfull \hbox (badness 10000) in paragraph at lines 3--5
 [74
 
 ]
-<Immagini/application-flow-diagram.png, id=1137, 2049.6575pt x 1262.7175pt>
-File: Immagini/application-flow-diagram.png Graphic file (type png)
-<use Immagini/application-flow-diagram.png>
-Package pdftex.def Info: Immagini/application-flow-diagram.png  used on input line 12.
+<images/application-flow-diagram.png, id=1137, 2049.6575pt x 1262.7175pt>
+File: images/application-flow-diagram.png Graphic file (type png)
+<use images/application-flow-diagram.png>
+Package pdftex.def Info: images/application-flow-diagram.png  used on input line 12.
 (pdftex.def)             Requested size: 409.92424pt x 252.53903pt.
 ) (./src/analisi_progetto/architettura.tex
 
-[75 <./Immagini/application-flow-diagram.png>]
-<Immagini/cluster-infrastructure.png, id=1145, 2049.6575pt x 1258.7025pt>
-File: Immagini/cluster-infrastructure.png Graphic file (type png)
-<use Immagini/cluster-infrastructure.png>
-Package pdftex.def Info: Immagini/cluster-infrastructure.png  used on input line 12.
+[75 <./images/application-flow-diagram.png>]
+<images/cluster-infrastructure.png, id=1145, 2049.6575pt x 1258.7025pt>
+File: images/cluster-infrastructure.png Graphic file (type png)
+<use images/cluster-infrastructure.png>
+Package pdftex.def Info: images/cluster-infrastructure.png  used on input line 12.
 (pdftex.def)             Requested size: 358.69543pt x 220.27623pt.
 
 
-[76 <./Immagini/cluster-infrastructure.png>]) (./src/analisi_progetto/kubebuilder.tex
+[76 <./images/cluster-infrastructure.png>]) (./src/analisi_progetto/kubebuilder.tex
 
 [77]
-<Immagini/kubebuilder-flow-diagram.png, id=1159, 1123.19624pt x 1256.695pt>
-File: Immagini/kubebuilder-flow-diagram.png Graphic file (type png)
-<use Immagini/kubebuilder-flow-diagram.png>
-Package pdftex.def Info: Immagini/kubebuilder-flow-diagram.png  used on input line 12.
+<images/kubebuilder-flow-diagram.png, id=1159, 1123.19624pt x 1256.695pt>
+File: images/kubebuilder-flow-diagram.png Graphic file (type png)
+<use images/kubebuilder-flow-diagram.png>
+Package pdftex.def Info: images/kubebuilder-flow-diagram.png  used on input line 12.
 (pdftex.def)             Requested size: 308.87135pt x 345.58261pt.
 
 
@@ -1381,17 +1381,17 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <10.95> on input line 21.
 
 
-[79 <./Immagini/kubebuilder-flow-diagram.png>]) (./src/analisi_progetto/knative.tex
-<Immagini/knative-flow-diagram.png, id=1180, 382.42876pt x 926.46124pt>
-File: Immagini/knative-flow-diagram.png Graphic file (type png)
-<use Immagini/knative-flow-diagram.png>
-Package pdftex.def Info: Immagini/knative-flow-diagram.png  used on input line 8.
+[79 <./images/kubebuilder-flow-diagram.png>]) (./src/analisi_progetto/knative.tex
+<images/knative-flow-diagram.png, id=1180, 382.42876pt x 926.46124pt>
+File: images/knative-flow-diagram.png Graphic file (type png)
+<use images/knative-flow-diagram.png>
+Package pdftex.def Info: images/knative-flow-diagram.png  used on input line 8.
 (pdftex.def)             Requested size: 172.09134pt x 416.9037pt.
 
 
 [80]
 
-[81 <./Immagini/knative-flow-diagram.png>]
+[81 <./images/knative-flow-diagram.png>]
 
 [82]
 
@@ -1410,22 +1410,22 @@ Package pdftex.def Info: Immagini/knative-flow-diagram.png  used on input line 8
 [89]
 
 [90]
-<Immagini/kubebuilder-sequence-diagram.png, id=1378, 1003.75pt x 1115.16624pt>
-File: Immagini/kubebuilder-sequence-diagram.png Graphic file (type png)
-<use Immagini/kubebuilder-sequence-diagram.png>
-Package pdftex.def Info: Immagini/kubebuilder-sequence-diagram.png  used on input line 47.
+<images/kubebuilder-sequence-diagram.png, id=1378, 1003.75pt x 1115.16624pt>
+File: images/kubebuilder-sequence-diagram.png Graphic file (type png)
+<use images/kubebuilder-sequence-diagram.png>
+Package pdftex.def Info: images/kubebuilder-sequence-diagram.png  used on input line 47.
 (pdftex.def)             Requested size: 426.59576pt x 473.94789pt.
 
 
 [91]
-<Immagini/knative-sequence-diagram.png, id=1383, 1486.55376pt x 1393.205pt>
-File: Immagini/knative-sequence-diagram.png Graphic file (type png)
-<use Immagini/knative-sequence-diagram.png>
-Package pdftex.def Info: Immagini/knative-sequence-diagram.png  used on input line 54.
+<images/knative-sequence-diagram.png, id=1383, 1486.55376pt x 1393.205pt>
+File: images/knative-sequence-diagram.png Graphic file (type png)
+<use images/knative-sequence-diagram.png>
+Package pdftex.def Info: images/knative-sequence-diagram.png  used on input line 54.
 (pdftex.def)             Requested size: 445.96957pt x 417.96472pt.
 
 
-[92 <./Immagini/kubebuilder-sequence-diagram.png>]
+[92 <./images/kubebuilder-sequence-diagram.png>]
 Overfull \hbox (1.26627pt too wide) in paragraph at lines 67--67
 []|\T1/cmr/m/n/12 infrastructuralLatencyMs|  
  []
@@ -1442,7 +1442,7 @@ Overfull \hbox (2.18408pt too wide) in paragraph at lines 71--71
 
 )
 
-[93 <./Immagini/knative-sequence-diagram.png>] (./src/analisi_progetto/ambiente_di_esecuzione.tex
+[93 <./images/knative-sequence-diagram.png>] (./src/analisi_progetto/ambiente_di_esecuzione.tex
 
 [94])
 
@@ -1544,10 +1544,10 @@ Package pgfplots info on input line 86: boxplot: got upper whisker=2.465e3
 [107]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione_runtime.tex
 
 [108]
-<Immagini/docker-runtime.png, id=1578, 2890.8pt x 1517.67pt>
-File: Immagini/docker-runtime.png Graphic file (type png)
-<use Immagini/docker-runtime.png>
-Package pdftex.def Info: Immagini/docker-runtime.png  used on input line 9.
+<images/docker-runtime.png, id=1578, 2890.8pt x 1517.67pt>
+File: images/docker-runtime.png Graphic file (type png)
+<use images/docker-runtime.png>
+Package pdftex.def Info: images/docker-runtime.png  used on input line 9.
 (pdftex.def)             Requested size: 361.34912pt x 189.70828pt.
 
 Overfull \hbox (4.91432pt too wide) in paragraph at lines 16--17
@@ -1556,21 +1556,21 @@ Overfull \hbox (4.91432pt too wide) in paragraph at lines 16--17
 
 
 
-[109 <./Immagini/docker-runtime.png (PNG copy)>]
+[109 <./images/docker-runtime.png (PNG copy)>]
 
 [110]
 
 [111]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione_mom.tex
-<Immagini/knative-broker-flow-diagram.png, id=1641, 358.33875pt x 1283.79625pt>
-File: Immagini/knative-broker-flow-diagram.png Graphic file (type png)
-<use Immagini/knative-broker-flow-diagram.png>
-Package pdftex.def Info: Immagini/knative-broker-flow-diagram.png  used on input line 14.
+<images/knative-broker-flow-diagram.png, id=1641, 358.33875pt x 1283.79625pt>
+File: images/knative-broker-flow-diagram.png Graphic file (type png)
+<use images/knative-broker-flow-diagram.png>
+Package pdftex.def Info: images/knative-broker-flow-diagram.png  used on input line 14.
 (pdftex.def)             Requested size: 143.33296pt x 513.5094pt.
 
 
 [112]
 
-[113 <./Immagini/knative-broker-flow-diagram.png>]
+[113 <./images/knative-broker-flow-diagram.png>]
 
 [114]
 
@@ -1581,35 +1581,35 @@ Package pdftex.def Info: Immagini/knative-broker-flow-diagram.png  used on input
 [117]
 
 [118]
-<Immagini/nats-diagram.png, id=1687, 970.62625pt x 123.46124pt>
-File: Immagini/nats-diagram.png Graphic file (type png)
-<use Immagini/nats-diagram.png>
-Package pdftex.def Info: Immagini/nats-diagram.png  used on input line 309.
+<images/nats-diagram.png, id=1687, 970.62625pt x 123.46124pt>
+File: images/nats-diagram.png Graphic file (type png)
+<use images/nats-diagram.png>
+Package pdftex.def Info: images/nats-diagram.png  used on input line 309.
 (pdftex.def)             Requested size: 436.77779pt x 55.55704pt.
 
 
-[119 <./Immagini/nats-diagram.png>]
+[119 <./images/nats-diagram.png>]
 
 [120]
 
 [121])) (./src/sperimentazione_e_ottimizzazione/multi_crd.tex
 
 [122]
-<Immagini/multi-resource-kubebuilder.png, id=1757, 503.8825pt x 453.695pt>
-File: Immagini/multi-resource-kubebuilder.png Graphic file (type png)
-<use Immagini/multi-resource-kubebuilder.png>
-Package pdftex.def Info: Immagini/multi-resource-kubebuilder.png  used on input line 6.
+<images/multi-resource-kubebuilder.png, id=1757, 503.8825pt x 453.695pt>
+File: images/multi-resource-kubebuilder.png Graphic file (type png)
+<use images/multi-resource-kubebuilder.png>
+Package pdftex.def Info: images/multi-resource-kubebuilder.png  used on input line 6.
 (pdftex.def)             Requested size: 251.94063pt x 226.84694pt.
-<Immagini/multi_resources_eda.png, id=1759, 717.68124pt x 777.90625pt>
-File: Immagini/multi_resources_eda.png Graphic file (type png)
-<use Immagini/multi_resources_eda.png>
-Package pdftex.def Info: Immagini/multi_resources_eda.png  used on input line 16.
+<images/multi_resources_eda.png, id=1759, 717.68124pt x 777.90625pt>
+File: images/multi_resources_eda.png Graphic file (type png)
+<use images/multi_resources_eda.png>
+Package pdftex.def Info: images/multi_resources_eda.png  used on input line 16.
 (pdftex.def)             Requested size: 251.1922pt x 272.27126pt.
 
 
-[123 <./Immagini/multi-resource-kubebuilder.png>]
+[123 <./images/multi-resource-kubebuilder.png>]
 
-[124 <./Immagini/multi_resources_eda.png>]
+[124 <./images/multi_resources_eda.png>]
 
 [125]
 
@@ -1909,13 +1909,17 @@ Overfull \hbox (17.28606pt too wide) in paragraph at lines 61--61
 
 
 [163]
-runsystem(latexminted cleantemp  --timestamp 20260317180825 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20260317181329 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
 
  (./main.aux (./src/frontespizio.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: DFA65DED3255E424BB0669F256BB3B47;18905.
 Package logreq Info: Writing requests to 'main.run.xml'.
@@ -1924,8 +1928,8 @@ Package logreq Info: Writing requests to 'main.run.xml'.
  ) 
 Here is how much of TeX's memory you used:
  53894 strings out of 473190
- 1266647 string characters out of 5715801
- 2184989 words of memory out of 5000000
+ 1266199 string characters out of 5715801
+ 2184952 words of memory out of 5000000
  75387 multiletter control sequences out of 15000+600000
  582891 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1943,7 +1947,7 @@ pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist,
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbi1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfcc1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb>
-Output written on main.pdf (164 pages, 3122291 bytes).
+Output written on main.pdf (164 pages, 3122294 bytes).
 PDF statistics:
  2670 PDF objects out of 2984 (max. 8388607)
  2371 compressed objects within 24 object streams
