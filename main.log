@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  17 MAR 2026 18:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.1)  17 MAR 2026 18:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1061,7 +1061,7 @@ Package pdftex.def Info: images/cloud_computing.png  used on input line 9.
 <images/iaas-paas-saas.png, id=608, 1644.1425pt x 1049.9225pt>
 File: images/iaas-paas-saas.png Graphic file (type png)
 <use images/iaas-paas-saas.png>
-Package pdftex.def Info: images/iaas-paas-saas.png  used on input line 49.
+Package pdftex.def Info: images/iaas-paas-saas.png  used on input line 48.
 (pdftex.def)             Requested size: 411.03462pt x 262.47998pt.
 )
 
@@ -1457,60 +1457,60 @@ Capitolo 5.
 [98
 
 ]
-Package pgfplots info on input line 47: boxplot: got lower quartile=1.1e2
-Package pgfplots info on input line 47: boxplot: got median=1.67e2
-Package pgfplots info on input line 47: boxplot: got upper quartile=1.8e2
-Package pgfplots info on input line 47: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 47: boxplot: got lower whisker=1.01e2
-Package pgfplots info on input line 47: boxplot: got upper whisker=1.82e2
-Package pgfplots info on input line 67: boxplot: got lower quartile=1.85100021e3
-Package pgfplots info on input line 67: boxplot: got median=2.048e3
-Package pgfplots info on input line 67: boxplot: got upper quartile=2.49300003e3
-Package pgfplots info on input line 67: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 67: boxplot: got lower whisker=1.805e3
-Package pgfplots info on input line 67: boxplot: got upper whisker=2.721e3
+Package pgfplots info on input line 46: boxplot: got lower quartile=1.1e2
+Package pgfplots info on input line 46: boxplot: got median=1.67e2
+Package pgfplots info on input line 46: boxplot: got upper quartile=1.8e2
+Package pgfplots info on input line 46: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 46: boxplot: got lower whisker=1.01e2
+Package pgfplots info on input line 46: boxplot: got upper whisker=1.82e2
+Package pgfplots info on input line 65: boxplot: got lower quartile=1.85100021e3
+Package pgfplots info on input line 65: boxplot: got median=2.048e3
+Package pgfplots info on input line 65: boxplot: got upper quartile=2.49300003e3
+Package pgfplots info on input line 65: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 65: boxplot: got lower whisker=1.805e3
+Package pgfplots info on input line 65: boxplot: got upper whisker=2.721e3
 
 
 [99]
-Package pgfplots info on input line 113: boxplot: got lower quartile=0.0e0
-Package pgfplots info on input line 113: boxplot: got median=0.0e0
-Package pgfplots info on input line 113: boxplot: got upper quartile=0.0e0
-Package pgfplots info on input line 113: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 113: boxplot: got lower whisker=0.0e0
-Package pgfplots info on input line 113: boxplot: got upper whisker=0.0e0
-Package pgfplots info on input line 133: boxplot: got lower quartile=1.6324997e3
-Package pgfplots info on input line 133: boxplot: got median=1.702e3
-Package pgfplots info on input line 133: boxplot: got upper quartile=1.82300034e3
-Package pgfplots info on input line 133: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 133: boxplot: got lower whisker=1.467e3
-Package pgfplots info on input line 133: boxplot: got upper whisker=1.961e3
-Package pgfplots info on input line 183: boxplot: got lower quartile=9.6500015e1
-Package pgfplots info on input line 183: boxplot: got median=1.35e2
-Package pgfplots info on input line 183: boxplot: got upper quartile=3.1e2
-Package pgfplots info on input line 183: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 183: boxplot: got lower whisker=5.8e1
-Package pgfplots info on input line 183: boxplot: got upper whisker=3.18e2
-Package pgfplots info on input line 203: boxplot: got lower quartile=5.5e0
-Package pgfplots info on input line 203: boxplot: got median=1.4e1
-Package pgfplots info on input line 203: boxplot: got upper quartile=2.5e1
-Package pgfplots info on input line 203: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 203: boxplot: got lower whisker=4.0e0
-Package pgfplots info on input line 203: boxplot: got upper whisker=2.7e1
+Package pgfplots info on input line 111: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 111: boxplot: got median=0.0e0
+Package pgfplots info on input line 111: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 111: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 111: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 111: boxplot: got upper whisker=0.0e0
+Package pgfplots info on input line 131: boxplot: got lower quartile=1.6324997e3
+Package pgfplots info on input line 131: boxplot: got median=1.702e3
+Package pgfplots info on input line 131: boxplot: got upper quartile=1.82300034e3
+Package pgfplots info on input line 131: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 131: boxplot: got lower whisker=1.467e3
+Package pgfplots info on input line 131: boxplot: got upper whisker=1.961e3
+Package pgfplots info on input line 178: boxplot: got lower quartile=9.6500015e1
+Package pgfplots info on input line 178: boxplot: got median=1.35e2
+Package pgfplots info on input line 178: boxplot: got upper quartile=3.1e2
+Package pgfplots info on input line 178: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 178: boxplot: got lower whisker=5.8e1
+Package pgfplots info on input line 178: boxplot: got upper whisker=3.18e2
+Package pgfplots info on input line 197: boxplot: got lower quartile=5.5e0
+Package pgfplots info on input line 197: boxplot: got median=1.4e1
+Package pgfplots info on input line 197: boxplot: got upper quartile=2.5e1
+Package pgfplots info on input line 197: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 197: boxplot: got lower whisker=4.0e0
+Package pgfplots info on input line 197: boxplot: got upper whisker=2.7e1
 
 
 [100]
-Package pgfplots info on input line 264: boxplot: got lower quartile=1.09000015e2
-Package pgfplots info on input line 264: boxplot: got median=1.67e2
-Package pgfplots info on input line 264: boxplot: got upper quartile=1.8e2
-Package pgfplots info on input line 264: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 264: boxplot: got lower whisker=1.01e2
-Package pgfplots info on input line 264: boxplot: got upper whisker=1.82e2
-Package pgfplots info on input line 284: boxplot: got lower quartile=1.6800003e2
-Package pgfplots info on input line 284: boxplot: got median=2.54e2
-Package pgfplots info on input line 284: boxplot: got upper quartile=5.7600021e2
-Package pgfplots info on input line 284: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 284: boxplot: got lower whisker=1.11e2
-Package pgfplots info on input line 284: boxplot: got upper whisker=9.69e2
+Package pgfplots info on input line 257: boxplot: got lower quartile=1.09000015e2
+Package pgfplots info on input line 257: boxplot: got median=1.67e2
+Package pgfplots info on input line 257: boxplot: got upper quartile=1.8e2
+Package pgfplots info on input line 257: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 257: boxplot: got lower whisker=1.01e2
+Package pgfplots info on input line 257: boxplot: got upper whisker=1.82e2
+Package pgfplots info on input line 276: boxplot: got lower quartile=1.6800003e2
+Package pgfplots info on input line 276: boxplot: got median=2.54e2
+Package pgfplots info on input line 276: boxplot: got upper quartile=5.7600021e2
+Package pgfplots info on input line 276: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 276: boxplot: got lower whisker=1.11e2
+Package pgfplots info on input line 276: boxplot: got upper whisker=9.69e2
 
 
 [101]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione.tex (./src/sperimentazione_e_ottimizzazione/ottimizzazione_oci.tex
@@ -1527,18 +1527,18 @@ LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10.95> not available
 [105] (./src/sperimentazione_e_ottimizzazione/ottimizzazione_image_caching.tex
 
 [106]
-Package pgfplots info on input line 74: boxplot: got lower quartile=2.0074997e3
-Package pgfplots info on input line 74: boxplot: got median=2.44850006e3
-Package pgfplots info on input line 74: boxplot: got upper quartile=2.68199997e3
-Package pgfplots info on input line 74: boxplot: got sample size=2.5e1
-Package pgfplots info on input line 74: boxplot: got lower whisker=1.737e3
-Package pgfplots info on input line 74: boxplot: got upper whisker=3.309e3
-Package pgfplots info on input line 86: boxplot: got lower quartile=1.26350021e3
-Package pgfplots info on input line 86: boxplot: got median=1.66299973e3
-Package pgfplots info on input line 86: boxplot: got upper quartile=1.99400024e3
-Package pgfplots info on input line 86: boxplot: got sample size=1.5e1
-Package pgfplots info on input line 86: boxplot: got lower whisker=1.117e3
-Package pgfplots info on input line 86: boxplot: got upper whisker=2.465e3
+Package pgfplots info on input line 73: boxplot: got lower quartile=2.0074997e3
+Package pgfplots info on input line 73: boxplot: got median=2.44850006e3
+Package pgfplots info on input line 73: boxplot: got upper quartile=2.68199997e3
+Package pgfplots info on input line 73: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 73: boxplot: got lower whisker=1.737e3
+Package pgfplots info on input line 73: boxplot: got upper whisker=3.309e3
+Package pgfplots info on input line 84: boxplot: got lower quartile=1.26350021e3
+Package pgfplots info on input line 84: boxplot: got median=1.66299973e3
+Package pgfplots info on input line 84: boxplot: got upper quartile=1.99400024e3
+Package pgfplots info on input line 84: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 84: boxplot: got lower whisker=1.117e3
+Package pgfplots info on input line 84: boxplot: got upper whisker=2.465e3
 
 
 [107]) (./src/sperimentazione_e_ottimizzazione/ottimizzazione_runtime.tex
@@ -1584,7 +1584,7 @@ Package pdftex.def Info: images/knative-broker-flow-diagram.png  used on input l
 <images/nats-diagram.png, id=1687, 970.62625pt x 123.46124pt>
 File: images/nats-diagram.png Graphic file (type png)
 <use images/nats-diagram.png>
-Package pdftex.def Info: images/nats-diagram.png  used on input line 309.
+Package pdftex.def Info: images/nats-diagram.png  used on input line 302.
 (pdftex.def)             Requested size: 436.77779pt x 55.55704pt.
 
 
@@ -1666,118 +1666,118 @@ Overfull \hbox (6.7206pt too wide) in paragraph at lines 89--89
 
 
 [132]
-Overfull \hbox (6.7206pt too wide) in paragraph at lines 149--149
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 148--148
  [][]\T1/cmr/m/n/12 Kubebuilder 
  []
 
-Package pgfplots info on input line 186: boxplot: got lower quartile=0.0e0
-Package pgfplots info on input line 186: boxplot: got median=0.0e0
-Package pgfplots info on input line 186: boxplot: got upper quartile=0.0e0
-Package pgfplots info on input line 186: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 186: boxplot: got lower whisker=0.0e0
-Package pgfplots info on input line 186: boxplot: got upper whisker=0.0e0
-Package pgfplots info on input line 197: boxplot: got lower quartile=1.6324997e3
-Package pgfplots info on input line 197: boxplot: got median=1.702e3
-Package pgfplots info on input line 197: boxplot: got upper quartile=1.82300034e3
-Package pgfplots info on input line 197: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 197: boxplot: got lower whisker=1.467e3
-Package pgfplots info on input line 197: boxplot: got upper whisker=1.961e3
-Package pgfplots info on input line 210: boxplot: got lower quartile=1.60800018e3
-Package pgfplots info on input line 210: boxplot: got median=1.73349991e3
-Package pgfplots info on input line 210: boxplot: got upper quartile=2.07450027e3
-Package pgfplots info on input line 210: boxplot: got sample size=2.5e1
-Package pgfplots info on input line 210: boxplot: got lower whisker=1.419e3
-Package pgfplots info on input line 210: boxplot: got upper whisker=2.718e3
-Package pgfplots info on input line 222: boxplot: got lower quartile=9.2850037e2
-Package pgfplots info on input line 222: boxplot: got median=1.0050003e3
-Package pgfplots info on input line 222: boxplot: got upper quartile=1.23050003e3
-Package pgfplots info on input line 222: boxplot: got sample size=1.5e1
-Package pgfplots info on input line 222: boxplot: got lower whisker=7.58e2
-Package pgfplots info on input line 222: boxplot: got upper whisker=1.474e3
-Package pgfplots info on input line 233: boxplot: got lower quartile=1.00550003e3
-Package pgfplots info on input line 233: boxplot: got median=1.382e3
-Package pgfplots info on input line 233: boxplot: got upper quartile=1.85e3
-Package pgfplots info on input line 233: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 233: boxplot: got lower whisker=6.93e2
-Package pgfplots info on input line 233: boxplot: got upper whisker=2.001e3
+Package pgfplots info on input line 185: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 185: boxplot: got median=0.0e0
+Package pgfplots info on input line 185: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 185: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 185: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 185: boxplot: got upper whisker=0.0e0
+Package pgfplots info on input line 196: boxplot: got lower quartile=1.6324997e3
+Package pgfplots info on input line 196: boxplot: got median=1.702e3
+Package pgfplots info on input line 196: boxplot: got upper quartile=1.82300034e3
+Package pgfplots info on input line 196: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 196: boxplot: got lower whisker=1.467e3
+Package pgfplots info on input line 196: boxplot: got upper whisker=1.961e3
+Package pgfplots info on input line 209: boxplot: got lower quartile=1.60800018e3
+Package pgfplots info on input line 209: boxplot: got median=1.73349991e3
+Package pgfplots info on input line 209: boxplot: got upper quartile=2.07450027e3
+Package pgfplots info on input line 209: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 209: boxplot: got lower whisker=1.419e3
+Package pgfplots info on input line 209: boxplot: got upper whisker=2.718e3
+Package pgfplots info on input line 221: boxplot: got lower quartile=9.2850037e2
+Package pgfplots info on input line 221: boxplot: got median=1.0050003e3
+Package pgfplots info on input line 221: boxplot: got upper quartile=1.23050003e3
+Package pgfplots info on input line 221: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 221: boxplot: got lower whisker=7.58e2
+Package pgfplots info on input line 221: boxplot: got upper whisker=1.474e3
+Package pgfplots info on input line 232: boxplot: got lower quartile=1.00550003e3
+Package pgfplots info on input line 232: boxplot: got median=1.382e3
+Package pgfplots info on input line 232: boxplot: got upper quartile=1.85e3
+Package pgfplots info on input line 232: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 232: boxplot: got lower whisker=6.93e2
+Package pgfplots info on input line 232: boxplot: got upper whisker=2.001e3
 
-Overfull \hbox (6.7206pt too wide) in paragraph at lines 235--235
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 234--234
  [][]\T1/cmr/m/n/12 Kubebuilder 
  []
 
 
 
 [133]
-Package pgfplots info on input line 279: boxplot: got lower quartile=1.14e2
-Package pgfplots info on input line 279: boxplot: got median=2.0e2
-Package pgfplots info on input line 279: boxplot: got upper quartile=4.26e2
-Package pgfplots info on input line 279: boxplot: got sample size=6.0e1
-Package pgfplots info on input line 279: boxplot: got lower whisker=8.0e1
-Package pgfplots info on input line 279: boxplot: got upper whisker=8.89e2
-Package pgfplots info on input line 290: boxplot: got lower quartile=1.6800003e2
-Package pgfplots info on input line 290: boxplot: got median=2.54e2
-Package pgfplots info on input line 290: boxplot: got upper quartile=5.7600021e2
-Package pgfplots info on input line 290: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 290: boxplot: got lower whisker=1.11e2
-Package pgfplots info on input line 290: boxplot: got upper whisker=9.69e2
-Package pgfplots info on input line 303: boxplot: got lower quartile=2.44000015e2
-Package pgfplots info on input line 303: boxplot: got median=6.0800018e2
-Package pgfplots info on input line 303: boxplot: got upper quartile=7.0950012e2
-Package pgfplots info on input line 303: boxplot: got sample size=2.5e1
-Package pgfplots info on input line 303: boxplot: got lower whisker=1.51e2
-Package pgfplots info on input line 303: boxplot: got upper whisker=1.094e3
-Package pgfplots info on input line 315: boxplot: got lower quartile=2.1300003e2
-Package pgfplots info on input line 315: boxplot: got median=4.84000015e2
-Package pgfplots info on input line 315: boxplot: got upper quartile=8.6350021e2
-Package pgfplots info on input line 315: boxplot: got sample size=1.5e1
-Package pgfplots info on input line 315: boxplot: got lower whisker=1.43e2
-Package pgfplots info on input line 315: boxplot: got upper whisker=1.033e3
-Package pgfplots info on input line 326: boxplot: got lower quartile=0.0e0
-Package pgfplots info on input line 326: boxplot: got median=0.0e0
-Package pgfplots info on input line 326: boxplot: got upper quartile=0.0e0
-Package pgfplots info on input line 326: boxplot: got sample size=8.0e0
-Package pgfplots info on input line 326: boxplot: got lower whisker=0.0e0
-Package pgfplots info on input line 326: boxplot: got upper whisker=0.0e0
+Package pgfplots info on input line 278: boxplot: got lower quartile=1.14e2
+Package pgfplots info on input line 278: boxplot: got median=2.0e2
+Package pgfplots info on input line 278: boxplot: got upper quartile=4.26e2
+Package pgfplots info on input line 278: boxplot: got sample size=6.0e1
+Package pgfplots info on input line 278: boxplot: got lower whisker=8.0e1
+Package pgfplots info on input line 278: boxplot: got upper whisker=8.89e2
+Package pgfplots info on input line 289: boxplot: got lower quartile=1.6800003e2
+Package pgfplots info on input line 289: boxplot: got median=2.54e2
+Package pgfplots info on input line 289: boxplot: got upper quartile=5.7600021e2
+Package pgfplots info on input line 289: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 289: boxplot: got lower whisker=1.11e2
+Package pgfplots info on input line 289: boxplot: got upper whisker=9.69e2
+Package pgfplots info on input line 302: boxplot: got lower quartile=2.44000015e2
+Package pgfplots info on input line 302: boxplot: got median=6.0800018e2
+Package pgfplots info on input line 302: boxplot: got upper quartile=7.0950012e2
+Package pgfplots info on input line 302: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 302: boxplot: got lower whisker=1.51e2
+Package pgfplots info on input line 302: boxplot: got upper whisker=1.094e3
+Package pgfplots info on input line 314: boxplot: got lower quartile=2.1300003e2
+Package pgfplots info on input line 314: boxplot: got median=4.84000015e2
+Package pgfplots info on input line 314: boxplot: got upper quartile=8.6350021e2
+Package pgfplots info on input line 314: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 314: boxplot: got lower whisker=1.43e2
+Package pgfplots info on input line 314: boxplot: got upper whisker=1.033e3
+Package pgfplots info on input line 325: boxplot: got lower quartile=0.0e0
+Package pgfplots info on input line 325: boxplot: got median=0.0e0
+Package pgfplots info on input line 325: boxplot: got upper quartile=0.0e0
+Package pgfplots info on input line 325: boxplot: got sample size=8.0e0
+Package pgfplots info on input line 325: boxplot: got lower whisker=0.0e0
+Package pgfplots info on input line 325: boxplot: got upper whisker=0.0e0
 
-Overfull \hbox (6.7206pt too wide) in paragraph at lines 328--328
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 327--327
  [][]\T1/cmr/m/n/12 Kubebuilder 
  []
 
 
 
 [134]
-Package pgfplots info on input line 379: boxplot: got lower quartile=1.65e2
-Package pgfplots info on input line 379: boxplot: got median=9.69e2
-Package pgfplots info on input line 379: boxplot: got upper quartile=1.0633e4
-Package pgfplots info on input line 379: boxplot: got sample size=6.0e1
-Package pgfplots info on input line 379: boxplot: got lower whisker=5.8e1
-Package pgfplots info on input line 379: boxplot: got upper whisker=2.6044e4
-Package pgfplots info on input line 390: boxplot: got lower quartile=5.5e0
-Package pgfplots info on input line 390: boxplot: got median=1.4e1
-Package pgfplots info on input line 390: boxplot: got upper quartile=2.5e1
-Package pgfplots info on input line 390: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 390: boxplot: got lower whisker=4.0e0
-Package pgfplots info on input line 390: boxplot: got upper whisker=2.7e1
-Package pgfplots info on input line 403: boxplot: got lower quartile=7.0e0
-Package pgfplots info on input line 403: boxplot: got median=1.3e1
-Package pgfplots info on input line 403: boxplot: got upper quartile=3.5e1
-Package pgfplots info on input line 403: boxplot: got sample size=2.5e1
-Package pgfplots info on input line 403: boxplot: got lower whisker=5.0e0
-Package pgfplots info on input line 403: boxplot: got upper whisker=5.6e1
-Package pgfplots info on input line 415: boxplot: got lower quartile=7.5e0
-Package pgfplots info on input line 415: boxplot: got median=1.45e1
-Package pgfplots info on input line 415: boxplot: got upper quartile=2.9e1
-Package pgfplots info on input line 415: boxplot: got sample size=1.5e1
-Package pgfplots info on input line 415: boxplot: got lower whisker=5.0e0
-Package pgfplots info on input line 415: boxplot: got upper whisker=3.0e1
-Package pgfplots info on input line 426: boxplot: got lower quartile=4.5199997e2
-Package pgfplots info on input line 426: boxplot: got median=5.45e2
-Package pgfplots info on input line 426: boxplot: got upper quartile=6.449997e2
-Package pgfplots info on input line 426: boxplot: got sample size=1.0e1
-Package pgfplots info on input line 426: boxplot: got lower whisker=3.34e2
-Package pgfplots info on input line 426: boxplot: got upper whisker=7.85e2
+Package pgfplots info on input line 378: boxplot: got lower quartile=1.65e2
+Package pgfplots info on input line 378: boxplot: got median=9.69e2
+Package pgfplots info on input line 378: boxplot: got upper quartile=1.0633e4
+Package pgfplots info on input line 378: boxplot: got sample size=6.0e1
+Package pgfplots info on input line 378: boxplot: got lower whisker=5.8e1
+Package pgfplots info on input line 378: boxplot: got upper whisker=2.6044e4
+Package pgfplots info on input line 389: boxplot: got lower quartile=5.5e0
+Package pgfplots info on input line 389: boxplot: got median=1.4e1
+Package pgfplots info on input line 389: boxplot: got upper quartile=2.5e1
+Package pgfplots info on input line 389: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 389: boxplot: got lower whisker=4.0e0
+Package pgfplots info on input line 389: boxplot: got upper whisker=2.7e1
+Package pgfplots info on input line 402: boxplot: got lower quartile=7.0e0
+Package pgfplots info on input line 402: boxplot: got median=1.3e1
+Package pgfplots info on input line 402: boxplot: got upper quartile=3.5e1
+Package pgfplots info on input line 402: boxplot: got sample size=2.5e1
+Package pgfplots info on input line 402: boxplot: got lower whisker=5.0e0
+Package pgfplots info on input line 402: boxplot: got upper whisker=5.6e1
+Package pgfplots info on input line 414: boxplot: got lower quartile=7.5e0
+Package pgfplots info on input line 414: boxplot: got median=1.45e1
+Package pgfplots info on input line 414: boxplot: got upper quartile=2.9e1
+Package pgfplots info on input line 414: boxplot: got sample size=1.5e1
+Package pgfplots info on input line 414: boxplot: got lower whisker=5.0e0
+Package pgfplots info on input line 414: boxplot: got upper whisker=3.0e1
+Package pgfplots info on input line 425: boxplot: got lower quartile=4.5199997e2
+Package pgfplots info on input line 425: boxplot: got median=5.45e2
+Package pgfplots info on input line 425: boxplot: got upper quartile=6.449997e2
+Package pgfplots info on input line 425: boxplot: got sample size=1.0e1
+Package pgfplots info on input line 425: boxplot: got lower whisker=3.34e2
+Package pgfplots info on input line 425: boxplot: got upper whisker=7.85e2
 
-Overfull \hbox (6.7206pt too wide) in paragraph at lines 428--428
+Overfull \hbox (6.7206pt too wide) in paragraph at lines 427--427
  [][]\T1/cmr/m/n/12 Kubebuilder 
  []
 
@@ -1909,17 +1909,13 @@ Overfull \hbox (17.28606pt too wide) in paragraph at lines 61--61
 
 
 [163]
-runsystem(latexminted cleantemp  --timestamp 20260317181329 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20260317182245 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
 
  (./main.aux (./src/frontespizio.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: DFA65DED3255E424BB0669F256BB3B47;18905.
 Package logreq Info: Writing requests to 'main.run.xml'.
@@ -1927,10 +1923,10 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 53894 strings out of 473190
- 1266199 string characters out of 5715801
- 2184952 words of memory out of 5000000
- 75387 multiletter control sequences out of 15000+600000
+ 53896 strings out of 473190
+ 1266229 string characters out of 5715801
+ 2184989 words of memory out of 5000000
+ 75389 multiletter control sequences out of 15000+600000
  582891 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  95i,19n,101p,1892b,2848s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1947,7 +1943,7 @@ pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist,
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbi1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfcc1728.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb>
-Output written on main.pdf (164 pages, 3122294 bytes).
+Output written on main.pdf (164 pages, 3122284 bytes).
 PDF statistics:
  2670 PDF objects out of 2984 (max. 8388607)
  2371 compressed objects within 24 object streams

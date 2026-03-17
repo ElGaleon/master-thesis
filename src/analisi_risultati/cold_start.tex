@@ -13,9 +13,9 @@ La Figura \ref{fig:boxplot-final-optimizations} sintetizza l'efficacia delle div
             xtick={1, 2, 3, 4, 5},
             ylabel style={yshift=0.5cm},
             xticklabels={Kubebuilder, Knative Func, Knative Static, Knative Cache, Knative Wasm},
-            xticklabel style={align=center, text width=2cm}, % Inclina le etichette per non sovrapporle
+            xticklabel style={align=center, text width=2cm}, 
             ymin=0, ymax=4000,
-            width=15cm, % Allargato per ospitare 5 boxplot comodamente
+            width=15cm,
             height=9cm,
             title={\textbf{Distribuzione della Latenza Totale con ottimizzazioni}},
             ymajorgrids=true,
@@ -121,12 +121,11 @@ Il primo fattore abilitante per l'abbattimento del ritardo è visibile nella Fig
                 align=center, text width=2cm
             },
             nodes near coords,
-            % nodes near coords style={font=\bfseries\footnotesize, /pgf/number format/fixed},
             ymin=0, ymax=1300, 
             ymajorgrids=true,
             grid style=dashed,
             bar width=1.2cm, 
-            enlarge x limits=0.15, % Leggermente aumentato per distanziare la prima e l'ultima barra dai bordi
+            enlarge x limits=0.15, 
             axis line style={-},
             tick align=outside,
         ]
@@ -344,7 +343,7 @@ La valutazione dei tempi di esecuzione pura (Figura \ref{fig:boxplot-app-exec-op
         \begin{axis}[
             boxplot/draw direction=y,
             ylabel style={yshift=0.5cm},
-            ymode=log, % Scala logaritmica essenziale per questi dati
+            ymode=log, 
             log basis y={10},
             axis background/.style={fill=white},
             ytick={1, 10, 100, 1000, 10000, 100000},

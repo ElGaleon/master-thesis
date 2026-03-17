@@ -19,12 +19,12 @@ Questo sovrapprezzo in termini di risorse rappresenta un trade-off architettural
         xmode=log,
         log ticks with fixed point,
         xmin=400, xmax=60000,
-        ymin=0, ymax=300, % Alzato per contenere il picco di Kubebuilder a 265
+        ymin=0, ymax=300, 
         xtick={500, 1000, 5000, 10000, 25000, 50000},
         scaled x ticks=false,
         x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
         legend pos=north west,
-        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        legend style={font=\footnotesize}, 
         ymajorgrids=true,
         grid style=dashed,
         width=0.9\textwidth, 
@@ -86,7 +86,7 @@ A 50.000 risorse si nota un picco anomalo di Kubebuilder (265 millicore) che pre
         xmode=log,
         log ticks with fixed point,
         xmin=400, xmax=60000,
-        ymin=0, ymax=350, % Alzato per contenere i 287 MiB del totale serverless
+        ymin=0, ymax=350,
         xtick={500, 1000, 5000, 10000, 25000, 50000},
         scaled x ticks=false,
         x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},

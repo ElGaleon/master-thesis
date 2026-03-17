@@ -18,7 +18,7 @@ I grafici seguenti illustrano l'andamento delle performance in uno scenario \tex
             xtick={1, 2},
             ylabel style={yshift=0.5cm},
             xticklabels={Kubebuilder, Knative},
-            ymin=0, ymax=3000, % Asse Y adattato per contenere i dati di Knative
+            ymin=0, ymax=3000,
             width=12cm,
             height=8cm,
             title={Distribuzione della Latenza Totale},
@@ -26,12 +26,11 @@ I grafici seguenti illustrano l'andamento delle performance in uno scenario \tex
             grid style=dashed
         ]
         
-        % Dati Kubebuilder (Boxplot 1)
         \addplot+[
             fill=blue!20,
             draw=blue,
             boxplot,
-            mark=*, mark options={fill=blue} % Stile per eventuali outlier
+            mark=*, mark options={fill=blue}
         ] table [row sep=\\, y index=0] {
             data\\
             543\\
@@ -46,7 +45,6 @@ I grafici seguenti illustrano l'andamento delle performance in uno scenario \tex
             115\\
         };
         
-        % Dati Knative (Boxplot 2)
         \addplot+[
             fill=orange!20,
             draw=orange!80!black,
@@ -79,12 +77,12 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
     \begin{tikzpicture}
         \begin{axis}[
             boxplot/draw direction=y,
-            axis background/.style={fill=white}, % Sfondo bianco pulito
-            ylabel={Latenza Infrastrutturale (ms)}, % Corretto in millisecondi
+            axis background/.style={fill=white},
+            ylabel={Latenza Infrastrutturale (ms)},
             xtick={1, 2},
             ylabel style={yshift=0.5cm},
             xticklabels={Kubebuilder, Knative},
-            ymin=-100, ymax=3000, % Range lineare adattato ai dati
+            ymin=-100, ymax=3000,
             width=10cm,
             height=7.5cm,
             title={Distribuzione della Latenza Infrastrutturale},
@@ -92,7 +90,7 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
             grid style=dashed
         ]
         
-        % Dati Kubebuilder (Boxplot 1)
+       
         \addplot+[
             fill=blue!20,
             draw=blue,
@@ -112,7 +110,7 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
             0\\
         };
         
-        % Dati Knative (Boxplot 2)
+       
         \addplot+[
             fill=orange!20,
             draw=orange!80!black,
@@ -143,14 +141,12 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
     \begin{tikzpicture}
         \begin{axis}[
             boxplot/draw direction=y,
-            ymode=log, % Mantiene la scala logaritmica per le proporzioni
+            ymode=log, 
             log basis y={10},
-            ylabel style={yshift=0.5cm},
-            % --- MODIFICHE PER NUMERI INTERI E SFONDO BIANCO ---
-            axis background/.style={fill=white}, % Forza lo sfondo bianco
-            ytick={1, 10, 100, 1000, 10000, 100000}, % Definisce le tacche
-            yticklabels={1, 10, 100, 1000, 10000, 100000}, % Scrive i numeri per intero
-            % ---------------------------------------------------
+            ylabel style={yshift=0.5cm},  
+            axis background/.style={fill=white}, 
+            ytick={1, 10, 100, 1000, 10000, 100000}, 
+            yticklabels={1, 10, 100, 1000, 10000, 100000}, 
             ylabel={Latenza Esecuzione ($\mu$s)},
             xtick={1, 2},
             xticklabels={Kubebuilder, Knative},
@@ -162,7 +158,6 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
             grid style=dashed
         ]
         
-        % Dati Kubebuilder (Boxplot 1)
         \addplot+[
             fill=blue!20,
             draw=blue,
@@ -182,7 +177,6 @@ Il grafico sovrastante mostra i risultati ottenuti istanziando una singola Custo
             2231\\
         };
         
-        % Dati Knative (Boxplot 2)
         \addplot+[
             fill=orange!20,
             draw=orange!80!black,
@@ -230,12 +224,12 @@ Analizzando nel dettaglio la composizione del tempo di attesa in coda, notiamo c
     \begin{tikzpicture}
         \begin{axis}[
             boxplot/draw direction=y,
-            axis background/.style={fill=white}, % Sfondo bianco per massima leggibilità
-            ylabel={Latenza di Inizializzazione (ms)}, % Corretto rispetto allo script Python
+            axis background/.style={fill=white},
+            ylabel={Latenza di Inizializzazione (ms)}, 
             xtick={1, 2},
             ylabel style={yshift=0.5cm},
             xticklabels={Kubebuilder, Knative},
-            ymin=0, ymax=1100, % Range adattato al valore massimo (969 ms)
+            ymin=0, ymax=1100,
             width=10cm,
             height=8cm,
             title={Distribuzione della Latenza di Inizializzazione},
@@ -243,7 +237,6 @@ Analizzando nel dettaglio la composizione del tempo di attesa in coda, notiamo c
             grid style=dashed
         ]
         
-        % Dati Kubebuilder (Boxplot 1)
         \addplot+[
             fill=blue!20,
             draw=blue,
@@ -263,7 +256,6 @@ Analizzando nel dettaglio la composizione del tempo di attesa in coda, notiamo c
             113\\
         };
         
-        % Dati Knative (Boxplot 2)
         \addplot+[
             fill=orange!20,
             draw=orange!80!black,
@@ -289,41 +281,4 @@ Analizzando nel dettaglio la composizione del tempo di attesa in coda, notiamo c
     \label{fig:boxplot-init-latency}
 \end{figure}
 
-\begin{comment}
-\begin{figure}[H]
-    \centering
-\begin{tikzpicture}
-    \begin{axis}[
-        ybar,
-        ylabel near ticks,
-        width=12cm, height=7.5cm,
-        title={\textbf{Durata totale}},
-        ylabel={Millisecondi},        
-        symbolic x coords={Kubebuilder - Tempo in coda, Knative - Latenza App},
-        xtick=data,
-        % Forza la visualizzazione di tutte le etichette simboliche
-        xticklabels={Kubebuilder - Tempo in coda, Knative - Latenza App},
-        nodes near coords,
-        nodes near coords style={font=\bfseries},
-        ymin=0, ymax=1000,
-        ymajorgrids=true,
-        grid style=dashed,
-        bar width=2cm,
-        enlarge x limits=0.5,
-        axis line style={-},
-        tick align=outside,
-        bar shift=0pt,
-        cycle list={
-            {fill=blue!40, draw=blue!80!black},
-            {fill=red!40, draw=red!80!black}    
-        },
-    ]
-    
-    \addplot coordinates {(Kubebuilder - Tempo in coda, 290)};
-    \addplot coordinates {(Knative - Latenza App, 754)};
-
-    \end{axis}
-\end{tikzpicture}
-\end{figure}
-\end{comment}
 Analizzando la composizione dei tempi medi di attesa, emerge un dato critico: la latenza di inizializzazione dell'applicazione nell'architettura Knative (circa $420\text{ ms}$) supera in modo significativo il tempo di elaborazione in coda richiesto da Kubebuilder (circa $208\text{ ms}$). Questo marcato divario quantifica in modo inequivocabile il costo architetturale del \textit{cold start}. È ragionevole dedurre che una frazione preponderante di questa latenza sia direttamente imputabile all'\textit{overhead} legato alla gestione dell'immagine del \textit{container} (operazioni di \textit{pulling} dal \textit{registry} ed estrazione dei \textit{layer} su disco) e al tempo fisiologico di avvio del \textit{runtime}. Tale evidenza empirica motiva la necessità di implementare interventi mirati volti alla drastica riduzione delle dimensioni dell'artefatto e all'adozione di strategie di \textit{caching}, tematiche che verranno analizzate in dettaglio nella sezione successiva.

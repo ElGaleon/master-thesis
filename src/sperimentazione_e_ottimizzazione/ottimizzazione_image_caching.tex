@@ -52,7 +52,7 @@ I risultati empirici emersi dalla nuova configurazione architetturale evidenzian
           ylabel style={yshift=0.5cm},
           xtick={1, 2},
           xticklabels={Knative Static, Knative con Image Cache},
-          ymin=0, ymax=4000, % Adattato per contenere il valore massimo (~3734)
+          ymin=0, ymax=4000,
           width=12cm,
           height=8cm,
           title={Distribuzione della Latenza Totale: Static vs Cache},
@@ -60,7 +60,6 @@ I risultati empirici emersi dalla nuova configurazione architetturale evidenzian
           grid style=dashed
       ]
       
-      % 1. Dati Knative Static (Rosso)
       \addplot+[
           fill=red!20,
           draw=red!80!black,
@@ -73,7 +72,6 @@ I risultati empirici emersi dalla nuova configurazione architetturale evidenzian
           2464\\ 1948\\ 3734\\ 3058\\ 2089\\
       };
 
-      % 2. Dati Knative Cache (Verde)
       \addplot+[
           fill=green!20,
           draw=green!60!black,

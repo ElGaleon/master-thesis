@@ -18,33 +18,30 @@ L'estensione dell'analisi a uno scenario operativo Multi-CRD mette in luce il ve
         xmode=log,
         log ticks with fixed point,
         xmin=1, xmax=22,
-        ymin=0.1, ymax=12, % Alzato per contenere il picco di Kubebuilder a 265
+        ymin=0.1, ymax=12,
         xtick={1, 5, 10, 15, 20},
         scaled x ticks=false,
         x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
         legend pos=north west,
-        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        legend style={font=\footnotesize},
         ymajorgrids=true,
         grid style=dashed,
         width=0.9\textwidth, 
         height=7.5cm
     ]
 
-    % Dati Kubebuilder
     \addplot[color=blue, mark=square, thick]
     coordinates {
         (1,0.272)(5,1.36)(10,2.72)(15,4.08)(20,5.44)
     };
     \addlegendentry{Kubebuilder}
 
-    % Dati Func
     \addplot[color=red, mark=triangle, thick]
     coordinates {
         (1,1.679)(5,3.523)(10,5.828)(15,8.133)(20,10.438)
     };
     \addlegendentry{EDA senza \textit{zero-scale}}
 
-    % Dati CRD Watcher
     \addplot[color=green!70!black, mark=circle, thick]
     coordinates {
         (1,3.32605)(5,3.32605)(10,3.32605)(15,3.32605)(20,3.32605)
@@ -83,28 +80,25 @@ Proiettando il comportamento a 20 CRD in stato di \textit{idle}, l'architettura 
         scaled x ticks=false,
         x tick label style={/pgf/number format/fixed, /pgf/number format/1000 sep={.}},
         legend pos=north west,
-        legend style={font=\footnotesize}, % Legenda rimpicciolita per non coprire i dati
+        legend style={font=\footnotesize}, 
         ymajorgrids=true,
         grid style=dashed,
         width=0.9\textwidth, 
         height=7.5cm
     ]
 
-    % Dati Kubebuilder
     \addplot[color=blue, mark=square, thick]
     coordinates {
         (1,30)(5,150)(10,300)(15,450)(20,600)
     };
     \addlegendentry{Kubebuilder}
 
-    % Dati Func
     \addplot[color=red, mark=triangle, thick]
     coordinates {
         (1,44)(5,84)(10,134)(15,184)(20,234)
     };
     \addlegendentry{EDA senza \textit{zero-scale}}
 
-    % Dati CRD Watcher
     \addplot[color=green!70!black, mark=circle, thick]
     coordinates {
         (1,171)(5,171)(10,171)(15,171)(20,171)
@@ -149,14 +143,12 @@ I risultati ottenuti, illustrati nelle figure seguenti, confermano una divergenz
         height=7.5cm
     ]
 
-    % Dati Kubebuilder
     \addplot[color=blue, mark=square, thick]
     coordinates {
         (1,2.86)(5,14.3)(10,28.6)(15,42.9)(20,57.2)    
     };
     \addlegendentry{Kubebuilder}
 
-    % Dati CRD Watcher
     \addplot[color=green!70!black, mark=circle, thick]
     coordinates {
         (1,36.54)(5,36.54)(10,36.54)(15,36.54)(20,36.54)
@@ -197,14 +189,12 @@ Il sistema \textit{event-driven} centralizzato, al contrario, agisce come un imb
         height=7.5cm
     ]
 
-    % Dati Kubebuilder
     \addplot[color=blue, mark=square, thick]
     coordinates {
         (1,45)(5,225)(10,450)(15,675)(20,900)
     };
     \addlegendentry{Kubebuilder}
 
-    % Dati CRD Watcher
     \addplot[color=green!70!black, mark=circle, thick]
     coordinates {
         (1,176.7)(5,188.7)(10,203.7)(15,218.7)(20,233.7)
